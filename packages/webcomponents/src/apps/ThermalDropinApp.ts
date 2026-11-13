@@ -6,7 +6,6 @@ import type { PropertyValues } from "lit";
 import { css, html } from "lit";
 import { property, state } from "lit/decorators.js";
 import { repeat } from "lit/directives/repeat.js";
-import { publicIpv4 } from "public-ip";
 import type { IElementWithFileController } from "../controllers/FileController";
 import { FileController } from "../controllers/FileController";
 import type { IElementWithGroupController } from "../controllers/GroupController";
@@ -103,9 +102,6 @@ export class ThermalDropinAppElement
     }
 
     @state()
-    protected ip?: string;
-
-    @state()
     public toDisplay: ThermalFileInstance[] = [];
 
     @provide({ context: localeContext })
@@ -114,12 +110,6 @@ export class ThermalDropinAppElement
 
     connectedCallback(): void {
         super.connectedCallback();
-        try {
-            publicIpv4().then(ip => this.ip = ip);
-        } catch (error) {
-            console.error("Failed to get public IPv4 address:", error);
-        }
-
         const listener = async (
             files: ThermalFileInstance[]
         ) => {

@@ -12,15 +12,16 @@ import {
 	SelectControl,
 	TextControl,
 } from '@wordpress/components';
-import { useCallback, useEffect, useMemo } from '@wordpress/element';
+import { useCallback, useEffect } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { AppearencePanel } from '../utils/appearence/AppearencePanel';
+import { useIdentificator } from '../utils/useIdentificator';
 import { useRegisterIframeScript } from '../utils/useRegisterIframeScript';
-import { useFiles } from './hooks/useFiles';
 import Empty from './components/empty';
 import GroupFile from './components/file';
 import GroupPreview from './components/preview';
 import './editor.scss';
+import { useFiles } from './hooks/useFiles';
 
 const paletteOptions = [
 	{ label: 'Iron', value: 'iron' },
@@ -34,8 +35,9 @@ const paletteOptions = [
 ];
 
 export default function EditGroup( { attributes, setAttributes } ) {
-	const ID = useMemo( () => Math.random().toString(), [] );
+	const ID = useIdentificator();
 	useRegisterIframeScript();
+	console.log("registring script");
 
 	const {
 		files,

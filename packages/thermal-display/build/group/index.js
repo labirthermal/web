@@ -1,1 +1,1249 @@
-(()=>{"use strict";var e={402(){const e=window.wp.blocks,l=window.wp.blockEditor,t=window.wp.components,a=window.wp.element,i=window.wp.i18n,o=window.ReactJSXRuntime,r=({skin:e,lines:l,corners:a,setter:i})=>(0,o.jsxs)(o.Fragment,{children:[(0,o.jsx)(t.SelectControl,{label:"Skin",value:e,options:[{label:"Default",value:"default"},{label:"Dark",value:"dark"},{label:"Dark HC",value:"darkhc"},{label:"Solarized",value:"solarized"},{label:"System",value:"system"}],onChange:e=>i({skin:e})}),(0,o.jsx)(t.SelectControl,{label:"Corners",value:a,options:[{label:"Default",value:"default"},{label:"Narrow",value:"narrow"}],onChange:e=>i({corners:e})}),(0,o.jsx)(t.SelectControl,{label:"Lines",value:l,options:[{label:"Default",value:"default"},{label:"Big",value:"big"}],onChange:e=>i({lines:e})})]}),n="labir_embed_lib_dynamical",s=window.location.origin,c=e=>{const l=e.createElement("script");return l.type="module",l.id=n,l.innerHTML=`import '${s}/wp-content/plugins/thermal-display/assets/labirthermal.iife.js'`,l},h=e=>!!e.getElementById(n),d=e=>e?Object.fromEntries(e.split(";").map(e=>{const l={};return e.split("|").forEach(e=>{const t=e.indexOf("~");if(t<0)return;const a=e.slice(0,t).trim(),i=e.slice(t+1).trim();a&&i&&(l[a]=i)}),l.thermal?[l.thermal,l]:void 0}).filter(Boolean)):{};function p({onSelect:e}){return(0,o.jsx)(t.Placeholder,{label:(0,i.__)("Group of IR images","thermal-display"),instructions:(0,i.__)("Select one or more thermal files in the sidebar or add them here.","thermal-display"),children:(0,o.jsx)(l.MediaUpload,{allowedTypes:["application/octet-stream"],multiple:!0,onSelect:e,render:({open:e})=>(0,o.jsx)(t.Button,{onClick:e,variant:"primary",children:(0,i.__)("Select thermal files","thermal-display")})})})}function m({file:e,updateFileLabel:a,updateFileVisible:r,removeFile:n}){const s=e.label||e.thermal.split("/").pop();return(0,o.jsxs)(t.PanelBody,{title:s,initialOpen:!1,children:[(0,o.jsx)(t.TextControl,{label:(0,i.__)("Label","thermal-display"),value:e.label||"",onChange:l=>a(e.thermal,l)}),e.visible&&(0,o.jsx)("img",{src:e.visible,alt:"",style:{display:"block",maxWidth:"100%",marginBottom:"0.5rem"}}),(0,o.jsx)(l.MediaUpload,{allowedTypes:["image"],onSelect:l=>r(e.thermal,l.url),render:({open:l})=>(0,o.jsx)(t.Button,{onClick:l,variant:"secondary",size:"compact",children:e.visible?(0,i.__)("Change visible image","thermal-display"):(0,i.__)("Add visible image","thermal-display")})}),e.visible&&(0,o.jsx)(t.Button,{onClick:()=>r(e.thermal,void 0),variant:"tertiary",size:"compact",children:(0,i.__)("Remove visible image","thermal-display")}),(0,o.jsx)("div",{style:{marginTop:"0.75rem"},children:(0,o.jsx)(t.Button,{onClick:()=>n(e.thermal),variant:"secondary",isDestructive:!0,size:"compact",children:(0,i.__)("Remove file","thermal-display")})})]})}function u({ID:e,attributes:l,setAttributes:r}){const n=(e=>{const l=(0,a.useRef)();return(0,a.useCallback)(t=>{if(l.current?.(),l.current=void 0,!t)return;const a=e(t);"function"==typeof a&&(l.current=a)},[l,e])})((0,a.useCallback)(l=>{const t=l.managerController.managerObject.palette,a=l.managerController.managerObject.unit,i=l.registryController.registryObject.range,o=`${e}_palette`,n=`${e}_unit`,s=`${e}_range`;return t.addListener(o,e=>r({palette:e})),a.addListener(n,e=>r({unit:e})),i.addListener(s,e=>{r(e?{from:l.managerController.toCurrentUnit(e.from),to:l.managerController.toCurrentUnit(e.to)}:{from:void 0,to:void 0})}),()=>{t.removeListener(o),a.removeListener(n),i.removeListener(s)}},[e,r]));return(0,o.jsx)(t.Tooltip,{text:(0,i.__)("Click to edit","thermal-display"),delay:300,hideOnClick:!1,children:(0,o.jsx)("div",{children:(0,o.jsxs)("div",{className:"thermal__content-editor__container",children:[(0,o.jsx)("div",{children:(0,o.jsx)("thermal-group-app",{ref:n,"group-files":l.files,label:l.label,author:l.author,license:l.license,palette:l.palette,unit:l.unit,from:l.from,to:l.to,opacity:l.opacity,tool:l.tool,autohighlight:l.autohighlight,"show-fullscreen":l.showfullscreen,"smooth-thermograms":l.smooththermograms,"smooth-graph":l.smoothgraph,"advanced-palettes":!0,"autoclear-group":!0,skin:l.skin,lines:l.lines,corners:l.corners,analysis1:l.analysis1,analysis2:l.analysis2,analysis3:l.analysis3,analysis4:l.analysis4,analysis5:l.analysis5,analysis6:l.analysis6,analysis7:l.analysis7})}),(0,o.jsx)("div",{className:"thermal__content-editor__wrapper",children:(0,o.jsx)("div",{children:(0,i.__)("Edit parameters in the sidebar.","thermal-display")})})]})})})}const b=[{label:"Iron",value:"iron"},{label:"Jet",value:"jet"},{label:"White hot",value:"white_hot"},{label:"Black hot",value:"black_hot"},{label:"Lava",value:"lava"},{label:"Arctic",value:"arctic"},{label:"Rainbow",value:"rainbow"},{label:"Rainbow high contrast",value:"rainbow_hc"}],v=JSON.parse('{"UU":"thermal-display/group"}');(()=>{const e=c(document);document.head.appendChild(e)})(),(0,e.registerBlockType)(v.UU,{edit:function({attributes:e,setAttributes:n}){const s=(0,a.useMemo)(()=>Math.random().toString(),[]);(0,a.useEffect)(()=>{const e=document.querySelectorAll("iframe");for(let l=0;l<e.length;l++){const t=e[l];if("editor-canvas"===t.name){const e=t.contentWindow.document;if(!h(e)){const l=c(e);e.head.appendChild(l)}}}},[]);const{files:v,parsed:f,removeFile:y,syncUrls:x,updateFileLabel:_,updateFileVisible:g}=(e=>{const[l,t]=(0,a.useState)(()=>d(e));(0,a.useEffect)(()=>{t(d(e))},[e]);const i=(0,a.useMemo)(()=>(e=>{const l=Object.values(e).map(e=>{if(e.thermal)return[`thermal~${e.thermal}`,e.visible&&`visible~${e.visible}`,e.label&&`label~${e.label}`].filter(Boolean).join("|")}).filter(Boolean);return l.length>0?l.join(";"):void 0})(l),[l]),o=(0,a.useCallback)(e=>{t(l=>Object.fromEntries(e.filter(e=>"string"==typeof e&&e.length>0).map(e=>[e,l[e]??{thermal:e}])))},[]),r=(0,a.useCallback)(e=>{t(l=>{const t={...l};return delete t[e],t})},[]),n=(0,a.useCallback)((e,l)=>{t(t=>{const a=t[e];return a?{...t,[e]:{...a,...l}}:t})},[]),s=(0,a.useCallback)((e,l)=>{n(e,{label:l})},[n]),c=(0,a.useCallback)((e,l)=>{n(e,{visible:l})},[n]);return{files:l,parsed:i,removeFile:r,syncUrls:o,updateFileLabel:s,updateFileVisible:c}})(e.files);(0,a.useEffect)(()=>{f!==e.files&&n({files:f})},[f,e.files,n]);const j=(0,a.useCallback)(e=>{Array.isArray(e)&&x(e.map(e=>e.url))},[x]),C=(0,a.useCallback)((l,t)=>{if(""===t)return void n({from:void 0,to:void 0});const a=Number(t),i="from"===l?e.to:e.from;n({from:"from"===l?a:i??a,to:"to"===l?a:i??a})},[e.from,e.to,n]);return(0,o.jsxs)(o.Fragment,{children:[(0,o.jsx)(l.MediaUploadCheck,{children:(0,o.jsxs)(l.InspectorControls,{children:[(0,o.jsxs)(t.PanelBody,{title:(0,i.__)("Thermal files","thermal-display"),initialOpen:!0,children:[(0,o.jsx)(l.MediaUpload,{allowedTypes:["application/octet-stream"],multiple:!0,onSelect:j,render:({open:e})=>(0,o.jsx)(t.Button,{onClick:e,variant:"primary",children:(0,i.__)("Select thermal files","thermal-display")})}),Object.values(v).map(e=>(0,o.jsx)(m,{file:e,updateFileLabel:_,updateFileVisible:g,removeFile:y},e.thermal))]}),(0,o.jsxs)(t.PanelBody,{title:(0,i.__)("Information","thermal-display"),initialOpen:!1,children:[(0,o.jsx)(t.TextControl,{label:(0,i.__)("Label","thermal-display"),value:e.label||"",onChange:e=>n({label:e})}),(0,o.jsx)(t.TextControl,{label:(0,i.__)("Author","thermal-display"),value:e.author||"",onChange:e=>n({author:e})}),(0,o.jsx)(t.TextControl,{label:(0,i.__)("License","thermal-display"),value:e.license||"",onChange:e=>n({license:e})})]}),(0,o.jsxs)(t.PanelBody,{title:(0,i.__)("Application settings","thermal-display"),initialOpen:!1,children:[(0,o.jsx)(t.SelectControl,{label:(0,i.__)("Colour palette","thermal-display"),value:e.palette,options:b,onChange:e=>n({palette:e})}),(0,o.jsx)(t.SelectControl,{label:(0,i.__)("Temperature unit","thermal-display"),value:e.unit,options:[{label:"Celsius",value:"C"},{label:"Fahrenheit",value:"F"},{label:"Kelvin",value:"K"}],onChange:e=>n({unit:e})}),(0,o.jsx)(t.RangeControl,{label:(0,i.__)("Thermogram opacity","thermal-display"),value:e.opacity,min:0,max:1,step:.01,onChange:e=>n({opacity:e})}),(0,o.jsx)(t.TextControl,{type:"number",label:(0,i.__)("Initial range minimum","thermal-display"),help:(0,i.__)("Set both range endpoints to use an initial range.","thermal-display"),value:e.from??"",onChange:e=>C("from",e)}),(0,o.jsx)(t.TextControl,{type:"number",label:(0,i.__)("Initial range maximum","thermal-display"),help:(0,i.__)("Set both range endpoints to use an initial range.","thermal-display"),value:e.to??"",onChange:e=>C("to",e)}),(0,o.jsx)(t.SelectControl,{label:(0,i.__)("Initial analysis tool","thermal-display"),value:e.tool,options:[{label:(0,i.__)("Inspect","thermal-display"),value:"inspect"},{label:(0,i.__)("Add point","thermal-display"),value:"add-point"},{label:(0,i.__)("Add rectangle","thermal-display"),value:"add-rect"},{label:(0,i.__)("Add ellipse","thermal-display"),value:"add-ellipsis"},{label:(0,i.__)("Edit","thermal-display"),value:"edit"}],onChange:e=>n({tool:e})}),(0,o.jsx)(t.CheckboxControl,{label:(0,i.__)("Highlight the selected file on hover","thermal-display"),checked:e.autohighlight,onChange:e=>n({autohighlight:e})}),(0,o.jsx)(t.CheckboxControl,{label:(0,i.__)("Show fullscreen button","thermal-display"),checked:e.showfullscreen,onChange:e=>n({showfullscreen:e})}),(0,o.jsx)(t.CheckboxControl,{label:(0,i.__)("Smooth thermograms","thermal-display"),checked:e.smooththermograms,onChange:e=>n({smooththermograms:e})}),(0,o.jsx)(t.CheckboxControl,{label:(0,i.__)("Smooth analysis graphs","thermal-display"),checked:e.smoothgraph,onChange:e=>n({smoothgraph:e})})]}),(0,o.jsx)(t.PanelBody,{title:(0,i.__)("Appearance settings","thermal-display"),initialOpen:!1,children:(0,o.jsx)(r,{...e,setter:n})})]})}),(0,o.jsx)("div",{...(0,l.useBlockProps)(),children:f?(0,o.jsx)(u,{ID:s,attributes:{...e,files:f},setAttributes:n}):(0,o.jsx)(p,{onSelect:j})})]})},icon:{src:(0,o.jsxs)("svg",{id:"Vrstva_1",xmlns:"http://www.w3.org/2000/svg",viewBox:"0 0 512 512",children:[(0,o.jsx)("defs",{children:(0,o.jsxs)("linearGradient",{id:"Nepojmenovaný_přechod_12","data-name":"Nepojmenovaný přechod 12",x1:"284.42",y1:"36.32",x2:"4.77",y2:"252.5",gradientUnits:"userSpaceOnUse",children:[(0,o.jsx)("stop",{offset:"0","stop-color":"#eae200"}),(0,o.jsx)("stop",{offset:".34","stop-color":"#d42900"}),(0,o.jsx)("stop",{offset:"1","stop-color":"#0007bf"})]})}),(0,o.jsx)("rect",{x:"1",width:"511",height:"406.08",rx:"19.65",ry:"19.65"}),(0,o.jsx)("rect",{x:"25",y:"80.12",width:"219.72",height:"143.62",rx:"7.86",ry:"7.86",fill:"url(#Nepojmenovaný_přechod_12)"}),(0,o.jsx)("rect",{x:"262.54",y:"80.12",width:"219.72",height:"143.62",rx:"7.86",ry:"7.86",fill:"url(#Nepojmenovaný_přechod_12)"}),(0,o.jsx)("rect",{x:"25",y:"238",width:"219.72",height:"143.62",rx:"7.86",ry:"7.86",fill:"url(#Nepojmenovaný_přechod_12)"}),(0,o.jsx)("rect",{x:"262.54",y:"238",width:"219.72",height:"143.62",rx:"7.86",ry:"7.86",fill:"url(#Nepojmenovaný_přechod_12)"}),(0,o.jsx)("line",{x1:"31.36",y1:"30",x2:"100.3",y2:"30",fill:"none",stroke:"#818080","stroke-linecap":"round","stroke-miterlimit":"10","stroke-width":"11.89"}),(0,o.jsxs)("g",{children:[(0,o.jsx)("path",{d:"M481.05,512v-171.78s.02-.09.03-.13c1.15-6.15-2.24-12.25-8.07-14.51l-96.57-37.53c-1.51-.59-3.11-.88-4.71-.88h0c-1.6,0-3.19.29-4.71.88l-95.38,37.05c-5.62,1.44-9.77,6.53-9.77,12.6v174.31h219.17Z",fill:"#fff"}),(0,o.jsx)("polyline",{points:"371.74 300.17 468.3 337.69 468.05 337.69 468.05 512 274.88 512 274.88 337.69 275.13 337.69 371.74 300.17"}),(0,o.jsx)("path",{d:"M351.14,468.3h23.02v-40.9h23.02c5.77,0,9.89,1.26,12.45,3.83,2.57,2.57,4.22,6.54,4.99,12.02.58,4.26,1.02,8.58,1.31,13.18.19,4.05,1.01,8.06,2.36,11.87h-.03l.05.05s-.01-.03-.02-.05h23.03c-1.16-1.65-1.99-3.44-2.42-5.38-.53-2.18-.92-4.41-1.16-6.64-.24-2.42-.44-4.65-.53-6.88s-.19-4.22-.29-5.86c-.19-2.62-.58-5.28-1.11-7.9-.48-2.57-1.36-4.99-2.57-7.27-1.16-2.18-2.71-4.12-4.55-5.72-2.04-1.7-4.46-2.96-7.03-3.59v-.29c5.28-1.89,9.79-5.48,12.7-10.27,2.67-4.89,3.97-10.42,3.83-15.99.05-3.83-.68-7.66-2.13-11.19-1.41-3.44-3.49-6.54-6.15-9.16-2.76-2.67-6.06-4.8-9.64-6.2-3.95-1.51-8.13-2.28-12.31-2.28-.13,0-.25,0-.38,0h-56.4v104.62",fill:"#fff"}),(0,o.jsx)("polyline",{points:"307.91 468.35 330.93 468.35 330.93 363.69 307.91 363.69 307.91 468.35",fill:"#fff"}),(0,o.jsxs)("g",{children:[(0,o.jsx)("path",{d:"M411.27,385.05c-2.62-2.28-6.59-3.44-11.92-3.44h-25.15v29.46h25.2c5.28,0,9.21-1.16,11.92-3.49,2.71-2.33,3.97-6.15,3.97-11.44s-1.36-8.77-4.02-11.05v-.05Z"}),(0,o.jsx)("path",{d:"M399.35,381.61c5.33,0,9.3,1.16,11.92,3.44v.05c2.67,2.28,4.02,5.77,4.02,11.05s-1.26,9.11-3.97,11.44c-2.71,2.33-6.64,3.49-11.92,3.49h-25.2v-29.46h25.15"})]})]}),(0,o.jsx)("line",{x1:"31.36",y1:"59.57",x2:"481.52",y2:"59.57",fill:"none",stroke:"url(#Nepojmenovaný_přechod_12)","stroke-linecap":"round","stroke-miterlimit":"10","stroke-width":"11.89"})]})}})}};const l={};function t(a){const i=l[a];if(void 0!==i)return i.exports;const o=l[a]={exports:{}};return e[a](o,o.exports,t),o.exports}t.m=e,(()=>{const e=[];t.O=(l,a,i)=>{if(!a){for(var o=0;o<e.length;o++){let[a,i]=e[o],n=!0;for(var r=0;r<a.length;r++)t.O.j(a[r])?a.splice(r--,1):n=!1;if(n){e.splice(o--,1);const t=i();void 0!==t&&(l=t)}}return l}e.push([a,i])}})(),t.o=(e,l)=>Object.hasOwn(e,l),(()=>{const e={557:0,985:0};t.O.j=l=>0===e[l];const l=(l,a)=>{let[i,o,r]=a;var n,s,c=0;if(i.some(l=>0!==e[l])){for(n in o)t.o(o,n)&&(t.m[n]=o[n]);if(r)var h=r(t)}for(l&&l(a);c<i.length;c++)s=i[c],t.o(e,s)&&e[s]&&e[s][0](),e[s]=0;return t.O(h)},a=globalThis.webpackChunkthermal_display||=[];a.forEach(l.bind(null,0)),a.push=l.bind(null,a.push.bind(a))})();let a=t.O(void 0,[985],()=>t(402));a=t.O(a)})();
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./src/app/hooks/useWebcomponent.js"
+/*!******************************************!*\
+  !*** ./src/app/hooks/useWebcomponent.js ***!
+  \******************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useWebcomponent: () => (/* binding */ useWebcomponent)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_0__);
+
+
+/**
+ * Creates a React ref callback for a webcomponent
+ * @param {(element: HTMLElement) => (void|(() => void))} onReady Callback invoked when the webcomponent is ready
+ * @return {(element: HTMLElement) => void} React ref callback
+ */
+const useWebcomponent = onReady => {
+  const cleanupRef = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useRef)();
+  return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)(element => {
+    cleanupRef.current?.();
+    cleanupRef.current = undefined;
+    if (!element) {
+      return;
+    }
+    console.log(element, element.constructor.name, element.tagName);
+    const cleanup = onReady(element);
+    if (typeof cleanup === 'function') {
+      cleanupRef.current = cleanup;
+    }
+  }, [cleanupRef, onReady]);
+};
+
+/***/ },
+
+/***/ "./src/group/components/empty.js"
+/*!***************************************!*\
+  !*** ./src/group/components/empty.js ***!
+  \***************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Empty)
+/* harmony export */ });
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
+
+
+function Empty({
+  onSelect
+}) {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Placeholder, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Group of IR images', 'thermal-display'),
+    instructions: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Select one or more thermal files in the sidebar or add them here.', 'thermal-display'),
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.MediaUpload, {
+      allowedTypes: ['application/octet-stream'],
+      multiple: true,
+      onSelect: onSelect,
+      render: ({
+        open
+      }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+        onClick: open,
+        variant: "primary",
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Select thermal files', 'thermal-display')
+      })
+    })
+  });
+}
+
+/***/ },
+
+/***/ "./src/group/components/file.js"
+/*!**************************************!*\
+  !*** ./src/group/components/file.js ***!
+  \**************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ GroupFile)
+/* harmony export */ });
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__);
+
+
+
+
+function GroupFile({
+  file,
+  updateFileLabel,
+  updateFileVisible,
+  removeFile
+}) {
+  const title = file.label || file.thermal.split('/').pop();
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    title: title,
+    initialOpen: false,
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Label', 'thermal-display'),
+      value: file.label || '',
+      onChange: value => updateFileLabel(file.thermal, value)
+    }), file.visible && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("img", {
+      src: file.visible,
+      alt: "",
+      style: {
+        display: 'block',
+        maxWidth: '100%',
+        marginBottom: '0.5rem'
+      }
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.MediaUpload, {
+      allowedTypes: ['image'],
+      onSelect: image => updateFileVisible(file.thermal, image.url),
+      render: ({
+        open
+      }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+        onClick: open,
+        variant: "secondary",
+        size: "compact",
+        children: file.visible ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Change visible image', 'thermal-display') : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Add visible image', 'thermal-display')
+      })
+    }), file.visible && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+      onClick: () => updateFileVisible(file.thermal, undefined),
+      variant: "tertiary",
+      size: "compact",
+      children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove visible image', 'thermal-display')
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("div", {
+      style: {
+        marginTop: '0.75rem'
+      },
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+        onClick: () => removeFile(file.thermal),
+        variant: "secondary",
+        isDestructive: true,
+        size: "compact",
+        children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)('Remove file', 'thermal-display')
+      })
+    })]
+  });
+}
+
+/***/ },
+
+/***/ "./src/group/components/preview.js"
+/*!*****************************************!*\
+  !*** ./src/group/components/preview.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ GroupPreview)
+/* harmony export */ });
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _app_hooks_useWebcomponent__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../app/hooks/useWebcomponent */ "./src/app/hooks/useWebcomponent.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__);
+
+
+
+
+
+function GroupPreview({
+  ID,
+  attributes,
+  setAttributes
+}) {
+  const onReady = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useCallback)(element => {
+    console.log(element.constructor, element.tagName);
+    if (!element) return;
+    const palette = element.managerController.managerObject.palette;
+    const unit = element.managerController.managerObject.unit;
+    const range = element.registryController.registryObject.range;
+    const paletteKey = `${ID}_palette`;
+    const unitKey = `${ID}_unit`;
+    const rangeKey = `${ID}_range`;
+    palette.addListener(paletteKey, value => setAttributes({
+      palette: value
+    }));
+    unit.addListener(unitKey, value => setAttributes({
+      unit: value
+    }));
+    range.addListener(rangeKey, value => {
+      if (value) {
+        setAttributes({
+          from: element.managerController.toCurrentUnit(value.from),
+          to: element.managerController.toCurrentUnit(value.to)
+        });
+      } else {
+        setAttributes({
+          from: undefined,
+          to: undefined
+        });
+      }
+    });
+    return () => {
+      palette.removeListener(paletteKey);
+      unit.removeListener(unitKey);
+      range.removeListener(rangeKey);
+    };
+  }, [ID, setAttributes]);
+  const webcomponentRef = (0,_app_hooks_useWebcomponent__WEBPACK_IMPORTED_MODULE_3__.useWebcomponent)(onReady);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.Tooltip, {
+    text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Click to edit', 'thermal-display'),
+    delay: 300,
+    hideOnClick: false,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "thermal__content-editor__container",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("thermal-group-app", {
+            "group-files": attributes.files,
+            label: attributes.label,
+            author: attributes.author,
+            license: attributes.license,
+            palette: attributes.palette,
+            unit: attributes.unit,
+            from: attributes.from,
+            to: attributes.to,
+            opacity: attributes.opacity,
+            tool: attributes.tool,
+            autohighlight: attributes.autohighlight,
+            "show-fullscreen": attributes.showfullscreen,
+            "smooth-thermograms": attributes.smooththermograms,
+            "smooth-graph": attributes.smoothgraph,
+            "advanced-palettes": true,
+            "autoclear-group": true,
+            skin: attributes.skin,
+            lines: attributes.lines,
+            corners: attributes.corners,
+            analysis1: attributes.analysis1,
+            analysis2: attributes.analysis2,
+            analysis3: attributes.analysis3,
+            analysis4: attributes.analysis4,
+            analysis5: attributes.analysis5,
+            analysis6: attributes.analysis6,
+            analysis7: attributes.analysis7,
+            ref: webcomponentRef
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+          className: "thermal__content-editor__wrapper",
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+            children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Edit parameters in the sidebar.', 'thermal-display')
+          })
+        })]
+      })
+    })
+  });
+}
+
+/***/ },
+
+/***/ "./src/group/edit.js"
+/*!***************************!*\
+  !*** ./src/group/edit.js ***!
+  \***************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ EditGroup)
+/* harmony export */ });
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _utils_appearence_AppearencePanel__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/appearence/AppearencePanel */ "./src/utils/appearence/AppearencePanel.js");
+/* harmony import */ var _utils_useIdentificator__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../utils/useIdentificator */ "./src/utils/useIdentificator.js");
+/* harmony import */ var _utils_useRegisterIframeScript__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../utils/useRegisterIframeScript */ "./src/utils/useRegisterIframeScript.js");
+/* harmony import */ var _components_empty__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./components/empty */ "./src/group/components/empty.js");
+/* harmony import */ var _components_file__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./components/file */ "./src/group/components/file.js");
+/* harmony import */ var _components_preview__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./components/preview */ "./src/group/components/preview.js");
+/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./editor.scss */ "./src/group/editor.scss");
+/* harmony import */ var _hooks_useFiles__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ./hooks/useFiles */ "./src/group/hooks/useFiles.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__);
+
+
+
+
+
+
+
+
+
+
+
+
+
+const paletteOptions = [{
+  label: 'Iron',
+  value: 'iron'
+}, {
+  label: 'Jet',
+  value: 'jet'
+}, {
+  label: 'White hot',
+  value: 'white_hot'
+}, {
+  label: 'Black hot',
+  value: 'black_hot'
+}, {
+  label: 'Lava',
+  value: 'lava'
+}, {
+  label: 'Arctic',
+  value: 'arctic'
+}, {
+  label: 'Rainbow',
+  value: 'rainbow'
+}, {
+  label: 'Rainbow high contrast',
+  value: 'rainbow_hc'
+}];
+function EditGroup({
+  attributes,
+  setAttributes
+}) {
+  const ID = (0,_utils_useIdentificator__WEBPACK_IMPORTED_MODULE_5__.useIdentificator)();
+  (0,_utils_useRegisterIframeScript__WEBPACK_IMPORTED_MODULE_6__.useRegisterIframeScript)();
+  console.log("registring script");
+  const {
+    files,
+    parsed,
+    removeFile,
+    syncUrls,
+    updateFileLabel,
+    updateFileVisible
+  } = (0,_hooks_useFiles__WEBPACK_IMPORTED_MODULE_11__.useFiles)(attributes.files);
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useEffect)(() => {
+    if (parsed !== attributes.files) {
+      setAttributes({
+        files: parsed
+      });
+    }
+  }, [parsed, attributes.files, setAttributes]);
+  const onFilesSelect = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useCallback)(selectedFiles => {
+    if (Array.isArray(selectedFiles)) {
+      syncUrls(selectedFiles.map(file => file.url));
+    }
+  }, [syncUrls]);
+  const updateRangeEndpoint = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useCallback)((key, value) => {
+    if (value === '') {
+      setAttributes({
+        from: undefined,
+        to: undefined
+      });
+      return;
+    }
+    const numericValue = Number(value);
+    const otherEndpoint = key === 'from' ? attributes.to : attributes.from;
+    setAttributes({
+      from: key === 'from' ? numericValue : otherEndpoint ?? numericValue,
+      to: key === 'to' ? numericValue : otherEndpoint ?? numericValue
+    });
+  }, [attributes.from, attributes.to, setAttributes]);
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.Fragment, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.MediaUploadCheck, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.InspectorControls, {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Thermal files', 'thermal-display'),
+          initialOpen: true,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.MediaUpload, {
+            allowedTypes: ['application/octet-stream'],
+            multiple: true,
+            onSelect: onFilesSelect,
+            render: ({
+              open
+            }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.Button, {
+              onClick: open,
+              variant: "primary",
+              children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Select thermal files', 'thermal-display')
+            })
+          }), Object.values(files).map(file => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_components_file__WEBPACK_IMPORTED_MODULE_8__["default"], {
+            file: file,
+            updateFileLabel: updateFileLabel,
+            updateFileVisible: updateFileVisible,
+            removeFile: removeFile
+          }, file.thermal))]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Information', 'thermal-display'),
+          initialOpen: false,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Label', 'thermal-display'),
+            value: attributes.label || '',
+            onChange: value => setAttributes({
+              label: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Author', 'thermal-display'),
+            value: attributes.author || '',
+            onChange: value => setAttributes({
+              author: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('License', 'thermal-display'),
+            value: attributes.license || '',
+            onChange: value => setAttributes({
+              license: value
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Application settings', 'thermal-display'),
+          initialOpen: false,
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Colour palette', 'thermal-display'),
+            value: attributes.palette,
+            options: paletteOptions,
+            onChange: value => setAttributes({
+              palette: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Temperature unit', 'thermal-display'),
+            value: attributes.unit,
+            options: [{
+              label: 'Celsius',
+              value: 'C'
+            }, {
+              label: 'Fahrenheit',
+              value: 'F'
+            }, {
+              label: 'Kelvin',
+              value: 'K'
+            }],
+            onChange: value => setAttributes({
+              unit: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Thermogram opacity', 'thermal-display'),
+            value: attributes.opacity,
+            min: 0,
+            max: 1,
+            step: 0.01,
+            onChange: value => setAttributes({
+              opacity: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+            type: "number",
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Initial range minimum', 'thermal-display'),
+            help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Set both range endpoints to use an initial range.', 'thermal-display'),
+            value: attributes.from ?? '',
+            onChange: value => updateRangeEndpoint('from', value)
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.TextControl, {
+            type: "number",
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Initial range maximum', 'thermal-display'),
+            help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Set both range endpoints to use an initial range.', 'thermal-display'),
+            value: attributes.to ?? '',
+            onChange: value => updateRangeEndpoint('to', value)
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Initial analysis tool', 'thermal-display'),
+            value: attributes.tool,
+            options: [{
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Inspect', 'thermal-display'),
+              value: 'inspect'
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Add point', 'thermal-display'),
+              value: 'add-point'
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Add rectangle', 'thermal-display'),
+              value: 'add-rect'
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Add ellipse', 'thermal-display'),
+              value: 'add-ellipsis'
+            }, {
+              label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Edit', 'thermal-display'),
+              value: 'edit'
+            }],
+            onChange: value => setAttributes({
+              tool: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.CheckboxControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Highlight the selected file on hover', 'thermal-display'),
+            checked: attributes.autohighlight,
+            onChange: value => setAttributes({
+              autohighlight: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.CheckboxControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Show fullscreen button', 'thermal-display'),
+            checked: attributes.showfullscreen,
+            onChange: value => setAttributes({
+              showfullscreen: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.CheckboxControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Smooth thermograms', 'thermal-display'),
+            checked: attributes.smooththermograms,
+            onChange: value => setAttributes({
+              smooththermograms: value
+            })
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.CheckboxControl, {
+            label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Smooth analysis graphs', 'thermal-display'),
+            checked: attributes.smoothgraph,
+            onChange: value => setAttributes({
+              smoothgraph: value
+            })
+          })]
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+          title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)('Appearance settings', 'thermal-display'),
+          initialOpen: false,
+          children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_utils_appearence_AppearencePanel__WEBPACK_IMPORTED_MODULE_4__.AppearencePanel, {
+            ...attributes,
+            setter: setAttributes
+          })
+        })]
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)("div", {
+      ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps)(),
+      children: parsed ? /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_components_preview__WEBPACK_IMPORTED_MODULE_9__["default"], {
+        ID: ID,
+        attributes: {
+          ...attributes,
+          files: parsed
+        },
+        setAttributes: setAttributes
+      }) : /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_12__.jsx)(_components_empty__WEBPACK_IMPORTED_MODULE_7__["default"], {
+        onSelect: onFilesSelect
+      })
+    })]
+  });
+}
+
+/***/ },
+
+/***/ "./src/group/hooks/useFiles.js"
+/*!*************************************!*\
+  !*** ./src/group/hooks/useFiles.js ***!
+  \*************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useFiles: () => (/* binding */ useFiles)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_0__);
+
+const parseString = value => {
+  if (!value) {
+    return {};
+  }
+  return Object.fromEntries(value.split(';').map(record => {
+    const file = {};
+    record.split('|').forEach(segment => {
+      const separatorIndex = segment.indexOf('~');
+      if (separatorIndex < 0) {
+        return;
+      }
+      const key = segment.slice(0, separatorIndex).trim();
+      const entryValue = segment.slice(separatorIndex + 1).trim();
+      if (key && entryValue) {
+        file[key] = entryValue;
+      }
+    });
+    return file.thermal ? [file.thermal, file] : undefined;
+  }).filter(Boolean));
+};
+const serializeFiles = files => {
+  const records = Object.values(files).map(file => {
+    if (!file.thermal) {
+      return undefined;
+    }
+    return [`thermal~${file.thermal}`, file.visible && `visible~${file.visible}`, file.label && `label~${file.label}`].filter(Boolean).join('|');
+  }).filter(Boolean);
+  return records.length > 0 ? records.join(';') : undefined;
+};
+const useFiles = initialValue => {
+  const [files, setFiles] = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useState)(() => parseString(initialValue));
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    setFiles(parseString(initialValue));
+  }, [initialValue]);
+  const parsed = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => serializeFiles(files), [files]);
+  const syncUrls = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)(urls => {
+    setFiles(previousFiles => Object.fromEntries(urls.filter(url => typeof url === 'string' && url.length > 0).map(url => [url, previousFiles[url] ?? {
+      thermal: url
+    }])));
+  }, []);
+  const removeFile = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)(url => {
+    setFiles(previousFiles => {
+      const remainingFiles = {
+        ...previousFiles
+      };
+      delete remainingFiles[url];
+      return remainingFiles;
+    });
+  }, []);
+  const updateFile = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)((url, changes) => {
+    setFiles(previousFiles => {
+      const file = previousFiles[url];
+      if (!file) {
+        return previousFiles;
+      }
+      return {
+        ...previousFiles,
+        [url]: {
+          ...file,
+          ...changes
+        }
+      };
+    });
+  }, []);
+  const updateFileLabel = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)((url, label) => {
+    updateFile(url, {
+      label
+    });
+  }, [updateFile]);
+  const updateFileVisible = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)((url, visible) => {
+    updateFile(url, {
+      visible
+    });
+  }, [updateFile]);
+  return {
+    files,
+    parsed,
+    removeFile,
+    syncUrls,
+    updateFileLabel,
+    updateFileVisible
+  };
+};
+
+/***/ },
+
+/***/ "./src/group/index.js"
+/*!****************************!*\
+  !*** ./src/group/index.js ***!
+  \****************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
+/* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "./src/group/style.scss");
+/* harmony import */ var _edit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./edit */ "./src/group/edit.js");
+/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./block.json */ "./src/group/block.json");
+/* harmony import */ var _utils_libScriptElement__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../utils/libScriptElement */ "./src/utils/libScriptElement.js");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__);
+/**
+ * Registers a new block provided a unique name and an object defining its behavior.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
+ */
+
+
+/**
+ * Lets webpack process CSS, SASS or SCSS files referenced in JavaScript files.
+ * All files containing `style` keyword are bundled together. The code used
+ * gets applied both to the front of your site and to the editor.
+ *
+ * @see https://www.npmjs.com/package/@wordpress/scripts#using-css
+ */
+
+
+/**
+ * Internal dependencies
+ */
+
+
+
+
+/**
+ * Load the external JS library for webcomponents
+ * 
+ * Uses ESM variant of the file downloaded from JSfiddle.
+ * 
+ * @todo Export ESM build right from @labir/embed
+ */
+
+const loadExternalLibrary = () => {
+  const el = (0,_utils_libScriptElement__WEBPACK_IMPORTED_MODULE_4__.createLibScriptElement)(document);
+  document.head.appendChild(el);
+};
+loadExternalLibrary();
+
+/**
+ * Every block starts by registering a new block type definition.
+ *
+ * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
+ */
+(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
+  /**
+   * @see ./edit.js
+   */
+  edit: _edit__WEBPACK_IMPORTED_MODULE_2__["default"],
+  icon: {
+    src: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("svg", {
+      id: "Vrstva_1",
+      xmlns: "http://www.w3.org/2000/svg",
+      viewBox: "0 0 512 512",
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("defs", {
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("linearGradient", {
+          id: "Nepojmenovan\xFD_p\u0159echod_12",
+          "data-name": "Nepojmenovan\xFD p\u0159echod 12",
+          x1: "284.42",
+          y1: "36.32",
+          x2: "4.77",
+          y2: "252.5",
+          gradientUnits: "userSpaceOnUse",
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("stop", {
+            offset: "0",
+            "stop-color": "#eae200"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("stop", {
+            offset: ".34",
+            "stop-color": "#d42900"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("stop", {
+            offset: "1",
+            "stop-color": "#0007bf"
+          })]
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("rect", {
+        x: "1",
+        width: "511",
+        height: "406.08",
+        rx: "19.65",
+        ry: "19.65"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("rect", {
+        x: "25",
+        y: "80.12",
+        width: "219.72",
+        height: "143.62",
+        rx: "7.86",
+        ry: "7.86",
+        fill: "url(#Nepojmenovan\xFD_p\u0159echod_12)"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("rect", {
+        x: "262.54",
+        y: "80.12",
+        width: "219.72",
+        height: "143.62",
+        rx: "7.86",
+        ry: "7.86",
+        fill: "url(#Nepojmenovan\xFD_p\u0159echod_12)"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("rect", {
+        x: "25",
+        y: "238",
+        width: "219.72",
+        height: "143.62",
+        rx: "7.86",
+        ry: "7.86",
+        fill: "url(#Nepojmenovan\xFD_p\u0159echod_12)"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("rect", {
+        x: "262.54",
+        y: "238",
+        width: "219.72",
+        height: "143.62",
+        rx: "7.86",
+        ry: "7.86",
+        fill: "url(#Nepojmenovan\xFD_p\u0159echod_12)"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("line", {
+        x1: "31.36",
+        y1: "30",
+        x2: "100.3",
+        y2: "30",
+        fill: "none",
+        stroke: "#818080",
+        "stroke-linecap": "round",
+        "stroke-miterlimit": "10",
+        "stroke-width": "11.89"
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("g", {
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
+          d: "M481.05,512v-171.78s.02-.09.03-.13c1.15-6.15-2.24-12.25-8.07-14.51l-96.57-37.53c-1.51-.59-3.11-.88-4.71-.88h0c-1.6,0-3.19.29-4.71.88l-95.38,37.05c-5.62,1.44-9.77,6.53-9.77,12.6v174.31h219.17Z",
+          fill: "#fff"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("polyline", {
+          points: "371.74 300.17 468.3 337.69 468.05 337.69 468.05 512 274.88 512 274.88 337.69 275.13 337.69 371.74 300.17"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
+          d: "M351.14,468.3h23.02v-40.9h23.02c5.77,0,9.89,1.26,12.45,3.83,2.57,2.57,4.22,6.54,4.99,12.02.58,4.26,1.02,8.58,1.31,13.18.19,4.05,1.01,8.06,2.36,11.87h-.03l.05.05s-.01-.03-.02-.05h23.03c-1.16-1.65-1.99-3.44-2.42-5.38-.53-2.18-.92-4.41-1.16-6.64-.24-2.42-.44-4.65-.53-6.88s-.19-4.22-.29-5.86c-.19-2.62-.58-5.28-1.11-7.9-.48-2.57-1.36-4.99-2.57-7.27-1.16-2.18-2.71-4.12-4.55-5.72-2.04-1.7-4.46-2.96-7.03-3.59v-.29c5.28-1.89,9.79-5.48,12.7-10.27,2.67-4.89,3.97-10.42,3.83-15.99.05-3.83-.68-7.66-2.13-11.19-1.41-3.44-3.49-6.54-6.15-9.16-2.76-2.67-6.06-4.8-9.64-6.2-3.95-1.51-8.13-2.28-12.31-2.28-.13,0-.25,0-.38,0h-56.4v104.62",
+          fill: "#fff"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("polyline", {
+          points: "307.91 468.35 330.93 468.35 330.93 363.69 307.91 363.69 307.91 468.35",
+          fill: "#fff"
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsxs)("g", {
+          children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
+            d: "M411.27,385.05c-2.62-2.28-6.59-3.44-11.92-3.44h-25.15v29.46h25.2c5.28,0,9.21-1.16,11.92-3.49,2.71-2.33,3.97-6.15,3.97-11.44s-1.36-8.77-4.02-11.05v-.05Z"
+          }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("path", {
+            d: "M399.35,381.61c5.33,0,9.3,1.16,11.92,3.44v.05c2.67,2.28,4.02,5.77,4.02,11.05s-1.26,9.11-3.97,11.44c-2.71,2.33-6.64,3.49-11.92,3.49h-25.2v-29.46h25.15"
+          })]
+        })]
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_5__.jsx)("line", {
+        x1: "31.36",
+        y1: "59.57",
+        x2: "481.52",
+        y2: "59.57",
+        fill: "none",
+        stroke: "url(#Nepojmenovan\xFD_p\u0159echod_12)",
+        "stroke-linecap": "round",
+        "stroke-miterlimit": "10",
+        "stroke-width": "11.89"
+      })]
+    })
+  }
+});
+
+/***/ },
+
+/***/ "./src/utils/appearence/AppearencePanel.js"
+/*!*************************************************!*\
+  !*** ./src/utils/appearence/AppearencePanel.js ***!
+  \*************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   AppearencePanel: () => (/* binding */ AppearencePanel)
+/* harmony export */ });
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__);
+
+
+const AppearencePanel = ({
+  skin,
+  lines,
+  corners,
+  setter
+}) => {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.Fragment, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.SelectControl, {
+      label: "Skin",
+      value: skin,
+      options: [{
+        label: "Default",
+        value: "default"
+      }, {
+        label: "Dark",
+        value: "dark"
+      }, {
+        label: "Dark HC",
+        value: "darkhc"
+      }, {
+        label: "Solarized",
+        value: "solarized"
+      }, {
+        label: "System",
+        value: "system"
+      }],
+      onChange: value => setter({
+        skin: value
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.SelectControl, {
+      label: "Corners",
+      value: corners,
+      options: [{
+        label: "Default",
+        value: "default"
+      }, {
+        label: "Narrow",
+        value: "narrow"
+      }],
+      onChange: value => setter({
+        corners: value
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.SelectControl, {
+      label: "Lines",
+      value: lines,
+      options: [{
+        label: "Default",
+        value: "default"
+      }, {
+        label: "Big",
+        value: "big"
+      }],
+      onChange: value => setter({
+        lines: value
+      })
+    })]
+  });
+};
+
+/***/ },
+
+/***/ "./src/utils/libScriptElement.js"
+/*!***************************************!*\
+  !*** ./src/utils/libScriptElement.js ***!
+  \***************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   createLibScriptElement: () => (/* binding */ createLibScriptElement),
+/* harmony export */   documentHasLibScriptElement: () => (/* binding */ documentHasLibScriptElement)
+/* harmony export */ });
+const scriptId = "labir_embed_lib_dynamical";
+const homeUrl = window.location.origin;
+
+/**
+ * Create a script element with the ESM library 
+ * 
+ * It shall be used in block editor.
+ * 
+ * @param {Document} document 
+ */
+const createLibScriptElement = document => {
+  const element = document.createElement("script");
+  element.type = "module";
+  element.id = scriptId;
+  element.innerHTML = `import '${homeUrl}/wp-content/plugins/thermal-display/assets/labirthermal.iife.js'`;
+  return element;
+};
+
+/**
+ * Check if the given document includes the necessary script.
+ * 
+ * @param {Document} document 
+ * @returns {Boolean}
+ */
+const documentHasLibScriptElement = document => {
+  const element = document.getElementById(scriptId);
+  return element ? true : false;
+};
+
+/***/ },
+
+/***/ "./src/utils/useIdentificator.js"
+/*!***************************************!*\
+  !*** ./src/utils/useIdentificator.js ***!
+  \***************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useIdentificator: () => (/* binding */ useIdentificator)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_0__);
+
+const useIdentificator = () => {
+  return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => Math.random().toString(), []);
+};
+
+/***/ },
+
+/***/ "./src/utils/useRegisterIframeScript.js"
+/*!**********************************************!*\
+  !*** ./src/utils/useRegisterIframeScript.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useRegisterIframeScript: () => (/* binding */ useRegisterIframeScript)
+/* harmony export */ });
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/element */ "@wordpress/element");
+/* harmony import */ var _wordpress_element__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_wordpress_element__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _libScriptElement__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./libScriptElement */ "./src/utils/libScriptElement.js");
+
+
+
+/**
+ * Make sure the external library is loaded whenever any instance of this component is being edited
+ */
+const useRegisterIframeScript = () => {
+  (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const allIframes = document.querySelectorAll("iframe");
+    for (let i = 0; i < allIframes.length; i++) {
+      const iframe = allIframes[i];
+      if (iframe.name === "editor-canvas") {
+        const doc = iframe.contentWindow.document;
+        if (!(0,_libScriptElement__WEBPACK_IMPORTED_MODULE_1__.documentHasLibScriptElement)(doc)) {
+          const script = (0,_libScriptElement__WEBPACK_IMPORTED_MODULE_1__.createLibScriptElement)(doc);
+          doc.head.appendChild(script);
+        }
+      }
+    }
+  }, []);
+};
+
+/***/ },
+
+/***/ "./src/group/editor.scss"
+/*!*******************************!*\
+  !*** ./src/group/editor.scss ***!
+  \*******************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ },
+
+/***/ "./src/group/style.scss"
+/*!******************************!*\
+  !*** ./src/group/style.scss ***!
+  \******************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ },
+
+/***/ "react/jsx-runtime"
+/*!**********************************!*\
+  !*** external "ReactJSXRuntime" ***!
+  \**********************************/
+(module) {
+
+module.exports = window["ReactJSXRuntime"];
+
+/***/ },
+
+/***/ "@wordpress/block-editor"
+/*!*************************************!*\
+  !*** external ["wp","blockEditor"] ***!
+  \*************************************/
+(module) {
+
+module.exports = window["wp"]["blockEditor"];
+
+/***/ },
+
+/***/ "@wordpress/blocks"
+/*!********************************!*\
+  !*** external ["wp","blocks"] ***!
+  \********************************/
+(module) {
+
+module.exports = window["wp"]["blocks"];
+
+/***/ },
+
+/***/ "@wordpress/components"
+/*!************************************!*\
+  !*** external ["wp","components"] ***!
+  \************************************/
+(module) {
+
+module.exports = window["wp"]["components"];
+
+/***/ },
+
+/***/ "@wordpress/element"
+/*!*********************************!*\
+  !*** external ["wp","element"] ***!
+  \*********************************/
+(module) {
+
+module.exports = window["wp"]["element"];
+
+/***/ },
+
+/***/ "@wordpress/i18n"
+/*!******************************!*\
+  !*** external ["wp","i18n"] ***!
+  \******************************/
+(module) {
+
+module.exports = window["wp"]["i18n"];
+
+/***/ },
+
+/***/ "./src/group/block.json"
+/*!******************************!*\
+  !*** ./src/group/block.json ***!
+  \******************************/
+(module) {
+
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"thermal-display/group","version":"0.1.0","title":"Group of IR images","category":"thermal","icon":"file:./assets/icon.svg","description":"Upload multiple IR images and analyse them in the browser.","example":{},"supports":{"interactivity":false,"html":false,"anchor":true,"lock":true,"align":["wide","full"],"spacing":{"padding":true,"margin":true}},"textdomain":"thermal-display","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js","keywords":["webcomponent","IR Camera","embed","LRC"],"attributes":{"layout":{"type":"object","default":{"type":"constrained"}},"files":{"type":"string"},"palette":{"type":"string","default":"iron"},"unit":{"type":"string","default":"C"},"opacity":{"type":"number","default":1},"from":{"type":"number"},"to":{"type":"number"},"tool":{"type":"string","default":"inspect"},"autohighlight":{"type":"boolean","default":false},"label":{"type":"string"},"author":{"type":"string"},"license":{"type":"string","default":"CC BY-SA 4.0"},"showfullscreen":{"type":"boolean","default":false},"smooththermograms":{"type":"boolean","default":false},"smoothgraph":{"type":"boolean","default":false},"analysis1":{"type":"string"},"analysis2":{"type":"string"},"analysis3":{"type":"string"},"analysis4":{"type":"string"},"analysis5":{"type":"string"},"analysis6":{"type":"string"},"analysis7":{"type":"string"},"skin":{"type":"string","default":"default"},"lines":{"type":"string","default":"default"},"corners":{"type":"string","default":"default"}}}');
+
+/***/ }
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	const __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		if (!(moduleId in __webpack_modules__)) {
+/******/ 			delete __webpack_module_cache__[moduleId];
+/******/ 			const e = new Error("Cannot find module '" + moduleId + "'");
+/******/ 			e.code = 'MODULE_NOT_FOUND';
+/******/ 			throw e;
+/******/ 		}
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	(() => {
+/******/ 		const deferred = [];
+/******/ 		__webpack_require__.O = (result, chunkIds, fn) => {
+/******/ 			if(chunkIds) {
+/******/ 				deferred.push([chunkIds, fn]);
+/******/ 				return;
+/******/ 			}
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				let [chunkIds, fn] = deferred[i];
+/******/ 				let fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if (__webpack_require__.O.j(chunkIds[j])) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					const r = fn();
+/******/ 					if (r !== undefined) result = r;
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/compat get default export */
+/******/ 	// getDefaultExport function for compatibility with non-harmony modules
+/******/ 	__webpack_require__.n = (module) => {
+/******/ 		const getter = module && module.__esModule ?
+/******/ 			() => (module['default']) :
+/******/ 			() => (module);
+/******/ 		__webpack_require__.d(getter, { a: getter });
+/******/ 		return getter;
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	// define getter/value functions for harmony exports
+/******/ 	__webpack_require__.d = (exports, definition) => {
+/******/ 		for(var key in definition) {
+/******/ 			if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 				Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 			}
+/******/ 		}
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	__webpack_require__.o = (obj, prop) => (Object.hasOwn(obj, prop));
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	// define __esModule on exports
+/******/ 	__webpack_require__.r = (exports) => {
+/******/ 		Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 	};
+/******/ 	
+/******/ 	/* webpack/runtime/jsonp chunk loading */
+/******/ 	(() => {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded and loading chunks
+/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
+/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
+/******/ 		const installedChunks = {
+/******/ 			"group/index": 0,
+/******/ 			"group/style-index": 0
+/******/ 		};
+/******/ 		
+/******/ 		// no chunk on demand loading
+/******/ 		
+/******/ 		// no prefetching
+/******/ 		
+/******/ 		// no preloaded
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 		
+/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
+/******/ 		
+/******/ 		// install a JSONP callback for chunk loading
+/******/ 		const webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
+/******/ 			let [chunkIds, moreModules, runtime] = data;
+/******/ 			// add "moreModules" to the modules object,
+/******/ 			// then flag all "chunkIds" as loaded and fire callback
+/******/ 			var moduleId, chunkId, i = 0;
+/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
+/******/ 				for(moduleId in moreModules) {
+/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 					}
+/******/ 				}
+/******/ 				if(runtime) var result = runtime(__webpack_require__);
+/******/ 			}
+/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
+/******/ 			for(;i < chunkIds.length; i++) {
+/******/ 				chunkId = chunkIds[i];
+/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
+/******/ 					installedChunks[chunkId][0]();
+/******/ 				}
+/******/ 				installedChunks[chunkId] = 0;
+/******/ 			}
+/******/ 			return __webpack_require__.O(result);
+/******/ 		}
+/******/ 		
+/******/ 		const chunkLoadingGlobal = globalThis["webpackChunkthermal_display"] ||= [];
+/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
+/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
+/******/ 	let __webpack_exports__ = __webpack_require__.O(undefined, ["group/style-index"], () => (__webpack_require__("./src/group/index.js")))
+/******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 	
+/******/ })()
+;
+//# sourceMappingURL=index.js.map

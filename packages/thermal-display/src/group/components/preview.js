@@ -6,6 +6,8 @@ import { useWebcomponent } from '../../app/hooks/useWebcomponent';
 export default function GroupPreview( { ID, attributes, setAttributes } ) {
 	const onReady = useCallback(
 		( element ) => {
+			console.log(element.constructor, element.tagName);
+			if (!element) return;
 			const palette = element.managerController.managerObject.palette;
 			const unit = element.managerController.managerObject.unit;
 			const range = element.registryController.registryObject.range;
@@ -53,7 +55,6 @@ export default function GroupPreview( { ID, attributes, setAttributes } ) {
 				<div className="thermal__content-editor__container">
 					<div>
 						<thermal-group-app
-							ref={ webcomponentRef }
 							group-files={ attributes.files }
 							label={ attributes.label }
 							author={ attributes.author }
@@ -80,6 +81,7 @@ export default function GroupPreview( { ID, attributes, setAttributes } ) {
 							analysis5={ attributes.analysis5 }
 							analysis6={ attributes.analysis6 }
 							analysis7={ attributes.analysis7 }
+							ref={ webcomponentRef }
 						></thermal-group-app>
 					</div>
 					<div className="thermal__content-editor__wrapper">

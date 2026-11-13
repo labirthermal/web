@@ -17,6 +17,8 @@ export const useWebcomponent = ( onReady ) => {
 				return;
 			}
 
+			console.log(element, element.constructor.name, element.tagName);
+
 			const cleanup = onReady( element );
 			if ( typeof cleanup === 'function' ) {
 				cleanupRef.current = cleanup;

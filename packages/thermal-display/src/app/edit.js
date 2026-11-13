@@ -3,6 +3,7 @@ import {
 	MediaUploadCheck,
 	useBlockProps,
 } from '@wordpress/block-editor';
+import { useIdentificator } from '../utils/useIdentificator';
 import {
 	Button,
 	ButtonGroup,
@@ -44,7 +45,7 @@ import './editor.scss';
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const ID = useMemo( () => Math.random().toString(), [] );
+	const ID = useIdentificator();
 
 	/** Register the webcomponents if not already */
 	useRegisterIframeScript();

@@ -58,7 +58,6 @@
     "lit-code": "^0.1.12",
     "lit-i18n": "^4.1.0",
     "mediabunny": "^1.65.1",
-    "public-ip": "^8.0.0",
     "uuid": "^14.0.3"
   },
   "devDependencies": {

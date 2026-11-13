@@ -9,6 +9,19 @@ Author:             Jan Jáchim
 
 Display and analyse IR images in the browser!
 
+== Dropin analyser ==
+
+The dropin block uses thermal-dropin-app. Its editor is split into settings and
+preview components, with a hook for isolated preview managers and Lit boolean
+attributes. The sidebar configures the title, palette, temperature unit, opacity,
+analysis tool, advanced palettes, hover highlighting and smoothing, alongside
+the shared appearance controls.
+
+Usage statistics are no longer collected. The statistics setting, upload logger,
+REST endpoint, admin page, CSV export and database setup have been removed.
+Existing statistics tables are left untouched; no historical data is deleted.
+Upload events retain file names and sizes, but no longer contain browser or IP data.
+
 == Description ==
 
 This is the long description. No limit, and you can use Markdown (as well as in the following sections).

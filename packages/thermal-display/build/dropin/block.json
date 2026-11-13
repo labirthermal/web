@@ -40,9 +40,40 @@
         "type": "constrained"
       }
     },
-    "statistics": {
+    "label": {
+      "type": "string"
+    },
+    "palette": {
+      "type": "string",
+      "default": "iron"
+    },
+    "unit": {
+      "type": "string",
+      "default": "C"
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "tool": {
+      "type": "string",
+      "default": "inspect"
+    },
+    "advancedpalettes": {
       "type": "boolean",
-      "default": "false"
+      "default": false
+    },
+    "autohighlight": {
+      "type": "boolean",
+      "default": false
+    },
+    "smooththermograms": {
+      "type": "boolean",
+      "default": false
+    },
+    "smoothgraph": {
+      "type": "boolean",
+      "default": false
     },
     "skin": {
       "type": "string",
