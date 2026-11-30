@@ -18,10 +18,11 @@ __webpack_require__.r(__webpack_exports__);
 
 /**
  * Creates a React ref callback for a webcomponent
- * @param {(element: HTMLElement) => (void|(() => void))} onReady Callback invoked when the webcomponent is ready
+ * @param {(element: HTMLElement) => (void|(() => void))} onReady   Callback invoked when the webcomponent is ready
+ * @param {string}                                        [tagName] Custom element to wait for in the element's own window.
  * @return {(element: HTMLElement) => void} React ref callback
  */
-const useWebcomponent = onReady => {
+const useWebcomponent = (onReady, tagName) => {
   const cleanupRef = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useRef)();
   return (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_0__.useCallback)(element => {
     cleanupRef.current?.();
@@ -29,12 +30,38 @@ const useWebcomponent = onReady => {
     if (!element) {
       return;
     }
-    console.log(element, element.constructor.name, element.tagName);
-    const cleanup = onReady(element);
-    if (typeof cleanup === 'function') {
-      cleanupRef.current = cleanup;
+    if (!tagName) {
+      const cleanup = onReady(element);
+      if (typeof cleanup === 'function') {
+        cleanupRef.current = cleanup;
+      }
+      return;
     }
-  }, [cleanupRef, onReady]);
+    const registry = element.ownerDocument.defaultView.customElements;
+    let cancelled = false;
+    let cleanup;
+    cleanupRef.current = () => {
+      cancelled = true;
+      if (typeof cleanup === 'function') {
+        cleanup();
+      }
+    };
+    const initialize = () => {
+      if (cancelled) {
+        return;
+      }
+      registry.upgrade(element);
+      cleanup = onReady(element);
+    };
+    if (registry.get(tagName)) {
+      initialize();
+    } else {
+      registry.whenDefined(tagName).then(initialize).catch(error => {
+        // eslint-disable-next-line no-console
+        console.error(`Failed to initialize ${tagName} preview:`, error);
+      });
+    }
+  }, [cleanupRef, onReady, tagName]);
 };
 
 /***/ },
@@ -191,8 +218,6 @@ function GroupPreview({
   setAttributes
 }) {
   const onReady = (0,_wordpress_element__WEBPACK_IMPORTED_MODULE_2__.useCallback)(element => {
-    console.log(element.constructor, element.tagName);
-    if (!element) return;
     const palette = element.managerController.managerObject.palette;
     const unit = element.managerController.managerObject.unit;
     const range = element.registryController.registryObject.range;
@@ -224,7 +249,7 @@ function GroupPreview({
       range.removeListener(rangeKey);
     };
   }, [ID, setAttributes]);
-  const webcomponentRef = (0,_app_hooks_useWebcomponent__WEBPACK_IMPORTED_MODULE_3__.useWebcomponent)(onReady);
+  const webcomponentRef = (0,_app_hooks_useWebcomponent__WEBPACK_IMPORTED_MODULE_3__.useWebcomponent)(onReady, 'thermal-group-app');
   return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_0__.Tooltip, {
     text: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('Click to edit', 'thermal-display'),
     delay: 300,
@@ -574,7 +599,8 @@ const parseString = value => {
         return;
       }
       const key = segment.slice(0, separatorIndex).trim();
-      const entryValue = segment.slice(separatorIndex + 1).trim();
+      const rawValue = segment.slice(separatorIndex + 1);
+      const entryValue = key === 'label' ? rawValue : rawValue.trim();
       if (key && entryValue) {
         file[key] = entryValue;
       }

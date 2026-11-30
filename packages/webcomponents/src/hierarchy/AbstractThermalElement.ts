@@ -7,6 +7,7 @@ import { T } from "../translations/Languages";
 import { localeContext } from "../translations/localeContext";
 import { generateShortId } from "../utils/shortId";
 import { HierarchyUpdatesHub } from "../controllers/HierarchyUpdatesHub";
+import { CallbacksManager } from "@labirthermal/core/src/properties/callbacksManager";
 
 /** 
  * All the webcomponents of \@labirthermal/webcomponents (and its extensions) should be based on the abstract class `AbstractThermalElement`. 
@@ -40,6 +41,24 @@ export abstract class AbstractThermalElement extends LitElement {
             this._hierarchy = new HierarchyUpdatesHub();
         }
         return this._hierarchy;
+    }
+
+    private _onConnect?: CallbacksManager<() => void>;
+
+    private _onDisconnect?: CallbacksManager<() => void>;
+
+    public get onDisconnect(): CallbacksManager<() => void> {
+        if (!this._onDisconnect) {
+            this._onDisconnect = new CallbacksManager();
+        }
+        return this._onDisconnect;
+    }
+
+    public get onConnect(): CallbacksManager<() => void> {
+        if (!this._onConnect) {
+            this._onConnect = new CallbacksManager();
+        }
+        return this._onConnect;
     }
 
 
@@ -85,17 +104,26 @@ export abstract class AbstractThermalElement extends LitElement {
     };
 
     connectedCallback(): void {
+
         super.connectedCallback();
         // Sync the locale context from the global to this webcomponent
         this._locale = i18next.language;
         // Subscribe to global language changes to keep the locale context updated.
         i18next.on("languageChanged", this.languageChanged);
+
+        this.onConnect?.call();
     }
 
     disconnectedCallback(): void {
+
         // Unsubscribe from global language changes to avoid memory leaks
         i18next.off("languageChanged", this.languageChanged);
+
+        // Call the super disconnectedCallback to ensure proper cleanup
         super.disconnectedCallback();
+
+        // Execute the onDisconnect event if present
+        this._onDisconnect?.call();
     }
 
     /** 

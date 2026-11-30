@@ -3028,5 +3028,5 @@ export declare class TimeRound extends TimeUtilsBase {
   static pick: (value: AcceptableDateInput, period: TimePeriod) => Date[];
   static modify: (value: AcceptableDateInput, amount: number, period: TimePeriod) => Date;
 }
-export type { AnalysisDataStateValue, AvailableThermalPalette, IParserObject, ParsedTimelineFrame, PlaybackSpeeds, SlotNumber, SlotUnion, ThermalCursorPositionOrUndefined, ThermalManagerOptions, ThermalMinmaxOrUndefined, ThermalPaletteType, ThermalRangeOrUndefined, ThermalRegistryOptions, ThermalTool, ThermalUnitDefinition };
+export type { AnalysisDataStateValue, AvailableThermalPalette, IParserObject, ParsedTimelineFrame, PlaybackSpeeds, SlotNumber, SlotUnion, ThermalCursorPositionOrUndefined, ThermalFileRequest, ThermalManagerOptions, ThermalMinmaxOrUndefined, ThermalPaletteType, ThermalRangeOrUndefined, ThermalRegistryOptions, ThermalTool, ThermalUnitDefinition };
 //# sourceMappingURL=index.d.mts.map

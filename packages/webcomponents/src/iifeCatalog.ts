@@ -4,6 +4,7 @@ import { AatAppElement } from "./apps/AustralianApparentTemperature";
 import { ThermalDropinAppElement } from "./apps/ThermalDropinApp";
 import { ThermalFileAppElement } from "./apps/ThermalFileApp";
 import { ThermalGroupAppElement } from "./apps/ThermalGroupApp";
+import { ThermalRegistryAppElement } from "./apps/ThermalRegistryApp";
 import { ThermalSlottedAppElement } from "./apps/ThermalSlottedApp";
 import { ThermalChartElement } from "./controls/file/analysis/chart/chart";
 import { AnalysisColorDropdown } from "./controls/file/analysis/edit/analysisColorDropdown";
@@ -193,7 +194,8 @@ const elementsApplications = {
     "thermal-dropin-app": ThermalDropinAppElement,
     "thermal-file-app": ThermalFileAppElement,
     "thermal-group-app": ThermalGroupAppElement,
-    "thermal-simple-app": ThermalSlottedAppElement
+    "thermal-simple-app": ThermalSlottedAppElement,
+    "thermal-registry-app": ThermalRegistryAppElement
 } as const;
 
 /** 

@@ -12,6 +12,24 @@
 
 <body style="padding: 1rem; background: #ffffff">
 
+  <thermal-registry-app
+    label-tooltip="Toto je tooltip k labelu"
+    label-variant="primary"
+    label-icon="folder"
+    label-icon-style="micro"
+  >
+    <thermal-group slug="prvni-skupina" label="Popiska první skupiny">
+      <thermal-file thermal="/flir/flir_03.jpg"></thermal-file>
+      <thermal-file thermal="/flir/flir_02.jpg"></thermal-file>
+      <thermal-file thermal="/flir/flir_01.jpg"></thermal-file>
+    </thermal-group>
+    <thermal-group slug="druha-skupina" label="Popiska druhé skupiny">
+      <thermal-file thermal="/flir/flir_03.jpg"></thermal-file>
+      <thermal-file thermal="/flir/flir_02.jpg"></thermal-file>
+      <thermal-file thermal="/flir/flir_01.jpg"></thermal-file>
+    </thermal-group>
+  </thermal-registry-app>
+
   <thermal-file-app thermal="/flir/flir_03.jpg" palette="white_hot" label="Lekce o něčem"
     author="Jan Jáchim" license="CC BY-SA 4.0" smooth-thermograms="true" manager-slug="main-manager"
     registry-slug="registry-sample" group-slug="smrt" tool="edit" advanced-palettes="false" opacity="0.3"

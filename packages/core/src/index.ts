@@ -37,6 +37,7 @@ export { ThermalGroup } from "./hierarchy/ThermalGroup";
 export type { ThermalCursorPositionOrUndefined } from "./properties/cursor/CursorPositionDrive";
 
 // Instance
+export type { ThermalFileRequest } from "./loading/ThermalRequest";
 export { AbstractFileResult } from "./loading/workers/AbstractFileResult";
 export { ThermalFileFailure } from "./loading/workers/ThermalFileFailure";
 export { ThermalFileReader } from "./loading/workers/ThermalFileReader";

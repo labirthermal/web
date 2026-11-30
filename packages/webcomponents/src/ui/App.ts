@@ -41,6 +41,9 @@ export class ThermalAppElement extends AbstractThermalElement {
     @property({ type: Boolean, reflect: true, attribute: "show-fullscreen" })
     showFullscreen: boolean = false;
 
+    @property({type: Object, reflect: false, attribute: "wrapper-fn"})
+    public wrapperFn?: (content: unknown) => unknown;
+
     @property()
     author?: string;
 
@@ -169,7 +172,7 @@ export class ThermalAppElement extends AbstractThermalElement {
         }
     }
 
-    willUpdate(changedProperties: PropertyValues): void {
+    willUpdate(changedProperties: PropertyValues<this>): void {
         super.willUpdate(changedProperties);
         this._syncSlotFlags();
     }
@@ -285,7 +288,7 @@ export class ThermalAppElement extends AbstractThermalElement {
         }
     }
 
-    updated(changedProperties: PropertyValues): void {
+    updated(changedProperties: PropertyValues<this>): void {
         super.updated(changedProperties);
         if (!this.isConnected) return;
 
@@ -633,11 +636,20 @@ export class ThermalAppElement extends AbstractThermalElement {
 
     }
 
+    private renderWrapped(
+        content: unknown
+    ): unknown {
+        if (this.wrapperFn) {
+            return this.wrapperFn(content);
+        }
+        return content;
+    }
+
 
 
     protected render(): unknown {
 
-        return html`<header ${ref(this.headerRef)} class="app-header">
+        return this.renderWrapped(html`<header ${ref(this.headerRef)} class="app-header">
 
         <div class="bar">
 
@@ -696,6 +708,7 @@ export class ThermalAppElement extends AbstractThermalElement {
         <slot name="content" @slotchange=${this._onSlotChange}></slot>
     </div>
 `
+        );
     }
 
 }

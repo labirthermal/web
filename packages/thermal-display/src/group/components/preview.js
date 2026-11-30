@@ -6,8 +6,6 @@ import { useWebcomponent } from '../../app/hooks/useWebcomponent';
 export default function GroupPreview( { ID, attributes, setAttributes } ) {
 	const onReady = useCallback(
 		( element ) => {
-			console.log(element.constructor, element.tagName);
-			if (!element) return;
 			const palette = element.managerController.managerObject.palette;
 			const unit = element.managerController.managerObject.unit;
 			const range = element.registryController.registryObject.range;
@@ -43,7 +41,7 @@ export default function GroupPreview( { ID, attributes, setAttributes } ) {
 		[ ID, setAttributes ]
 	);
 
-	const webcomponentRef = useWebcomponent( onReady );
+	const webcomponentRef = useWebcomponent( onReady, 'thermal-group-app' );
 
 	return (
 		<Tooltip

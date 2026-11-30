@@ -18,9 +18,9 @@ const parseString = ( value ) => {
 					}
 
 					const key = segment.slice( 0, separatorIndex ).trim();
-					const entryValue = segment
-						.slice( separatorIndex + 1 )
-						.trim();
+					const rawValue = segment.slice( separatorIndex + 1 );
+					const entryValue =
+						key === 'label' ? rawValue : rawValue.trim();
 					if ( key && entryValue ) {
 						file[ key ] = entryValue;
 					}
