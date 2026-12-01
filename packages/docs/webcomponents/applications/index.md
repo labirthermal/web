@@ -30,6 +30,11 @@ In contrast with standard controls, which need to be nested in their respective 
             <td>Display a group of files by their URLs</td>
             <td><code>thermal-group-app</code></td>
         </tr>
+        <tr>
+            <td>Registry of groups</td>
+            <td>Display groups and files defined by nested HTML elements</td>
+            <td><code>thermal-registry-app</code></td>
+        </tr>
     </tbody>
 </table>
 

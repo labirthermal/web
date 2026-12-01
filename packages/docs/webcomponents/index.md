@@ -40,6 +40,7 @@ Self-contained editors that do not need any context providers. See the [overview
 - [thermal-dropin-app](./applications/thermal-dropin-app) – lets users drop and analyse their own LRC files.
 - [thermal-file-app](./applications/thermal-file-app) – viewer and editor of one thermal file loaded from a URL.
 - [thermal-group-app](./applications/thermal-group-app) – viewer of a group of thermal files loaded from URLs.
+- [thermal-registry-app](./applications/thermal-registry-app) – browser of groups and files defined by nested HTML elements.
 
 ### UI components
 

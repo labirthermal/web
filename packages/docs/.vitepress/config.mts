@@ -184,7 +184,8 @@ export default defineConfig({
               { text: 'Overview of app components', link: '/webcomponents/applications' },
               { text: 'thermal-dropin-app', link: '/webcomponents/applications/thermal-dropin-app' },
               { text: 'thermal-file-app', link: '/webcomponents/applications/thermal-file-app' },
-              { text: 'thermal-group-app', link: '/webcomponents/applications/thermal-group-app' }
+              { text: 'thermal-group-app', link: '/webcomponents/applications/thermal-group-app' },
+              { text: 'thermal-registry-app', link: '/webcomponents/applications/thermal-registry-app' }
             ]
           },
           {

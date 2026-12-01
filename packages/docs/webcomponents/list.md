@@ -121,3 +121,28 @@ Displays and analyzes one thermal file loaded from a URL.
     style="width: 100%"
     :thermal="withBase('/files/klokan.lrc')"
 ></thermal-file-app>
+
+### [`thermal-registry-app`](./applications/thermal-registry-app.md)
+
+Browses groups and files defined by nested `<thermal-group>` and `<thermal-file>` HTML elements.
+
+<ComponentExample>
+
+```html
+<thermal-registry-app label="Building survey" style="width: 100%">
+    <thermal-group slug="north-wing" label="North wing">
+        <thermal-file
+            thermal="/files/les_thermal.lrc"
+            visible="/files/les_visual.png"
+            label="Outside wall"
+        ></thermal-file>
+        <thermal-file thermal="/files/soustruh.lrc" label="Workshop"></thermal-file>
+    </thermal-group>
+    <thermal-group slug="animals" label="Animal area">
+        <thermal-file thermal="/files/makak.lrc" label="Macaque"></thermal-file>
+        <thermal-file thermal="/files/klokan.lrc" label="Kangaroo"></thermal-file>
+    </thermal-group>
+</thermal-registry-app>
+```
+
+</ComponentExample>

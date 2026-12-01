@@ -182,7 +182,7 @@ describe("ThermalRegistryApp", () => {
         expect(host.registryObject.minmax.value).toEqual({ min: 10, max: 20 });
         expect(host.registryObject.range.value).toEqual({ from: 10, to: 20 });
 
-        host.shadowRoot!.querySelector<HTMLElement>('thermal-btn[tooltip="Zpět do složky"]')!.click();
+        host.shadowRoot!.querySelector<HTMLElement>('thermal-btn[icon="close"]')!.click();
         await settle(host);
 
         expect(activeGroupProvider(host)).not.toBe(detailGroupProvider);
@@ -234,5 +234,75 @@ describe("ThermalRegistryApp", () => {
         expect(registryProviders(host)).toHaveLength(1);
         expect(host.managerObject.registries.value).toHaveLength(2);
         expect(host.managerObject.registries.value[1].id).toBe("first_thumbnail_registry");
+    });
+
+    it("shows the opacity slider beside downloads only when the current files include a visible image", async () => {
+        vi.stubGlobal("ResizeObserver", class {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+        });
+        vi.spyOn(console, "log").mockImplementation(() => {});
+        vi.spyOn(HistogramState.prototype, "recalculateHistogramBufferInWorker").mockImplementation(() => {});
+        vi.spyOn(FilesService.prototype, "loadFile").mockImplementation(async function(this: FilesService, url) {
+            return readerFixture(this, url);
+        });
+
+        const host = new ThermalRegistryAppElement();
+        host.innerHTML = `
+            <thermal-group slug="mixed" label="Mixed">
+                <thermal-file thermal="visible-file.lrc" visible="visible.png" label="Visible file"></thermal-file>
+                <thermal-file thermal="thermal-only-file.lrc" label="Thermal-only file"></thermal-file>
+            </thermal-group>
+            <thermal-group slug="thermal-only" label="Thermal only">
+                <thermal-file thermal="another-file.lrc" label="Another file"></thermal-file>
+            </thermal-group>
+        `;
+        document.body.append(host);
+        await settle(host);
+
+        expect(host.shadowRoot!.querySelector("registry-opacity-slider")).toBeNull();
+
+        const mixedGroup = Array.from(host.shadowRoot!.querySelectorAll(".thumbnail.group .label"))
+            .find(label => label.textContent?.includes("Mixed"))!;
+        mixedGroup.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        await settle(host);
+
+        const groupOpacitySlider = host.shadowRoot!.querySelector("registry-opacity-slider")!;
+        expect(groupOpacitySlider).not.toBeNull();
+        expect(groupOpacitySlider.previousElementSibling).toBe(
+            host.shadowRoot!.querySelector("group-download-dropdown")
+        );
+
+        const thermalOnlyFile = host.shadowRoot!.querySelectorAll(".thumbnail.file .label")[1]!;
+        thermalOnlyFile.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        await settle(host);
+
+        expect(host.shadowRoot!.querySelector("registry-opacity-slider")).toBeNull();
+
+        host.shadowRoot!.querySelector<HTMLElement>('thermal-btn[icon="close"]')!.click();
+        await settle(host);
+
+        const visibleFile = host.shadowRoot!.querySelectorAll(".thumbnail.file .label")[0]!;
+        visibleFile.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        await settle(host);
+
+        const fileOpacitySlider = host.shadowRoot!.querySelector("registry-opacity-slider")!;
+        expect(fileOpacitySlider).not.toBeNull();
+        expect(fileOpacitySlider.previousElementSibling).toBe(
+            host.shadowRoot!.querySelector("file-download-dropdown")
+        );
+
+        host.shadowRoot!.querySelector<HTMLElement>('thermal-btn[icon="close"]')!.click();
+        await settle(host);
+        host.shadowRoot!.querySelector<HTMLElement>('thermal-btn[icon="close"]')!.click();
+        await settle(host);
+
+        const thermalOnlyGroup = Array.from(host.shadowRoot!.querySelectorAll(".thumbnail.group .label"))
+            .find(label => label.textContent?.includes("Thermal only"))!;
+        thermalOnlyGroup.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        await settle(host);
+
+        expect(host.shadowRoot!.querySelector("registry-opacity-slider")).toBeNull();
     });
 });

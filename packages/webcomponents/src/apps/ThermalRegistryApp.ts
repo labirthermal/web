@@ -627,6 +627,9 @@ export class ThermalRegistryAppElement
             this.renderNavigationChunkFile(),
             this.renderNavigationChunkBackButton(),
             html`<file-download-dropdown slot="bar-pre"></file-download-dropdown>`,
+            file.visibleUrl
+                ? html`<registry-opacity-slider slot="bar-pre"></registry-opacity-slider>`
+                : nothing,
             html`<file-info-button slot="bar-pre">Informace o souboru</file-info-button>`,
             this.renderContentFile()
         ];
@@ -640,6 +643,9 @@ export class ThermalRegistryAppElement
             this.renderNavigationChunkGroup(group),
             this.renderNavigationChunkBackButton(),
             html`<group-download-dropdown slot="bar-pre"></group-download-dropdown>`,
+            group.files.some(file => Boolean(file.visibleUrl))
+                ? html`<registry-opacity-slider slot="bar-pre"></registry-opacity-slider>`
+                : nothing,
             this.renderContentGroup(group)
         ];
     }
