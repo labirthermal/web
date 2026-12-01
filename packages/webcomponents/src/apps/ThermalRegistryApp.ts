@@ -98,12 +98,49 @@ export class ThermalRegistryAppElement
 
     static styles = css`
     
-        :host {}
+        :host {
+
+            font-family: var(--thermal-font-family);
+            font-size: var(--thermal-fs);
+
+        }
+
+        .editor {
+
+            &.editor--content {
+                padding-left: 3rem;
+            }
+
+            &.editor--toolbar {
+                display: flex;
+                align-items: center;
+                gap: .5em;
+                width: 100%;
+
+                manager-tool-bar {
+                    display: block;
+                    width: 2em;
+                    height: 2em;
+                }
+
+                .thermal-scale {
+                    flex-grow: 1;
+                }
+            }
+
+        }
+
 
         .list {
             display: grid;
             gap: .5rem;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5em;
         }
 
         .thumbnail {
@@ -117,13 +154,20 @@ export class ThermalRegistryAppElement
 
             overflow: hidden;
 
+            cursor: pointer;
+
             header {
 
                 background-color: var(--thermal-background);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: .5em;
 
                 .label {
                     background-color: yellow;
                     padding: .5rem;
+                    flex-grow: 1;
                 }
 
                 .buttons {
@@ -150,17 +194,7 @@ export class ThermalRegistryAppElement
 
         }
 
-        manager-tool-bar {
-            height: 1em;
-            width: 1em;
-            display: block;
-        }
-
-        .editor {
-
-            padding-left: 1.5em;
-
-        }
+        
     
     `;
 
@@ -205,7 +239,7 @@ export class ThermalRegistryAppElement
         return this.renderThumbnail(
             "group",
             () => html`<div>${definition.label}</div>`,
-            () => nothing,
+            undefined,
             () => this.navigateToGroup(definition)
         );
 
@@ -261,31 +295,35 @@ export class ThermalRegistryAppElement
     }
 
     private renderContentFile(): unknown {
-        return this.renderEditor(html`<file-canvas></file-canvas>`);
+        return this.renderEditor(html`<div class="detail">
+            <div>
+                <file-canvas></file-canvas>
+                <file-timeline></file-timeline>
+            </div>
+            <file-analysis-complex></file-analysis-complex>
+        </div>`);
     }
 
     private renderContentGroup(
         group: StructureGroupManager
     ): unknown {
 
-        return this.renderEditor( html`<div class="list">
+        return this.renderEditor(html`<div class="list">
             ${group.renderFilesWrappedInFileProviders(file => {
-                return this.renderThumbnail(
-                    "file",
-                    () => html`<file-label></file-label>`,
-                    () => html`<file-info-button></file-info-button><file-download-dropdown></file-download-dropdown>`,
-                    () => this.navigateToFile(file)
-                );
-            })}
+            return this.renderThumbnail(
+                "file",
+                () => html`<file-label></file-label>`,
+                () => html`<file-info-button></file-info-button><file-download-dropdown></file-download-dropdown>`,
+                () => this.navigateToFile(file)
+            );
+        })}
         </div>` );
 
     }
 
     private renderContentRegistry(): unknown {
 
-        return html`
-        
-        <div class="list">
+        return html`<div class="list">
             ${this.structureRegistryManager.mapOrderedManagers(group => group.renderGroupThumbnail(this.renderGroupThumbnail.bind(this)))}
         </div>`;
 
@@ -295,15 +333,20 @@ export class ThermalRegistryAppElement
         content: unknown
     ): unknown {
         return html`
-        <manager-tool-bar slot="pre"></manager-tool-bar>
-        <div slot="pre">
-            <registry-histogram></registry-histogram>
-            <registry-range-slider></registry-range-slider>
-            <registry-ticks-bar></registry-ticks-bar>
+        <div class="editor editor--toolbar" slot="pre">
+            <manager-tool-bar></manager-tool-bar>
+            <manager-palette-dropdown></manager-palette-dropdown>
+            <registry-range-form></registry-range-form>
+            <div class="thermal-scale">
+                <registry-histogram expandable height="20px"></registry-histogram>
+                <registry-range-slider></registry-range-slider>
+                <registry-ticks-bar></registry-ticks-bar>
+            </div>
         </div>
-        <div class="editor">
+        <div class="editor editor--content">
             ${content}
-        </div>`;
+        </div>
+        `;
     }
 
 
@@ -329,8 +372,8 @@ export class ThermalRegistryAppElement
     private appWrappersFn(): (content: unknown) => unknown {
 
         if (
-            this.appState === ThermalRegistryAppState.FILE 
-            && this._activeGroup 
+            this.appState === ThermalRegistryAppState.FILE
+            && this._activeGroup
             && this._activeFile
         ) {
 
@@ -353,7 +396,7 @@ export class ThermalRegistryAppElement
         }
 
         else if (
-            this.appState === ThermalRegistryAppState.GROUP 
+            this.appState === ThermalRegistryAppState.GROUP
             && this._activeGroup
         ) {
             return (content: unknown) => html`<group-provider
@@ -426,11 +469,11 @@ export class ThermalRegistryAppElement
 
     private renderNavigationChunkBackButton(): unknown {
 
-        if ( this.appState !== ThermalRegistryAppState.GROUP && this.appState !== ThermalRegistryAppState.FILE ) {
+        if (this.appState !== ThermalRegistryAppState.GROUP && this.appState !== ThermalRegistryAppState.FILE) {
             return nothing;
         }
 
-        let callback = () => {};
+        let callback = () => { };
 
         let tooltip: string | undefined = undefined;
 
@@ -452,7 +495,7 @@ export class ThermalRegistryAppElement
 
     private renderNavigationChunkRange(): unknown {
 
-        if ( this.appState !== ThermalRegistryAppState.GROUP && this.appState !== ThermalRegistryAppState.FILE ) {
+        if (this.appState !== ThermalRegistryAppState.GROUP && this.appState !== ThermalRegistryAppState.FILE) {
             return nothing;
         }
 
@@ -472,8 +515,7 @@ export class ThermalRegistryAppElement
             slot="bar-pre"
         >
             <file-label></file-label>
-        </thermal-btn>
-        <file-info-button slot="bar-pre"></file-info-button>`;
+        </thermal-btn>`;
     }
 
     private renderFile(
@@ -484,7 +526,8 @@ export class ThermalRegistryAppElement
             this.renderNavigationChunkGroup(group),
             this.renderNavigationChunkFile(group, file),
             this.renderNavigationChunkBackButton(),
-            this.renderNavigationChunkRange(),
+            html`<file-download-dropdown slot="bar-pre"></file-download-dropdown>`,
+            html`<file-info-button slot="bar-pre">Informace o souboru</file-info-button>`,
             this.renderContentFile()
         ];
     }
@@ -495,7 +538,7 @@ export class ThermalRegistryAppElement
         return [
             this.renderNavigationChunkGroup(group),
             this.renderNavigationChunkBackButton(),
-            this.renderNavigationChunkRange(),
+            html`<group-download-dropdown slot="bar-pre"></group-download-dropdown>`,
             this.renderContentGroup(group)
         ];
     }
