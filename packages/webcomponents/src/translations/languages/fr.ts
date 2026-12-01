@@ -39,6 +39,7 @@ export const fr: Translation = {
 
 
     file: "fichier",
+    countfiles: "{{count}} fichiers",
     detail: "Détail",
 
     showeverything: "Montrer tout",

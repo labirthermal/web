@@ -36,6 +36,7 @@ export const en: Translation = {
     temperature: "Temperature",
 
     file: "File",
+    countfiles: "{{count}} files",
     upload: "Upload",
     uploadafile: "Upload a file",
     selectfile: "Select a file",

@@ -29,6 +29,7 @@ export enum T {
     remotefoldersbrowseraddfolderhint = "remotefoldersbrowseraddfolderhint",
 
     file = "file",
+    countfiles = "countfiles",
 
     layout_simple = "layout_simple",
     layout_advanced = "layout_advanced",

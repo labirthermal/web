@@ -215,28 +215,31 @@ export class StructureGroupManager {
             return nothing;
         }
 
-        const reqistrySlug = this.slug + "_thumbnail_registry";
+        const registrySlug = this.slug + "_thumbnail_registry";
 
         const previewFile = this._previewFile;
 
         const style = styleMap(StructureGroupManager.INVISIBLE_ELEMENT_STYLE_MAP);
 
-        return html`<registry-provider
-            registry-slug="${reqistrySlug}"
-            autoclear
-            style=${style}
-        >
+        return keyed(
+            `${registrySlug}:${previewFile.thermalUrl}`,
+            html`<registry-provider
+                registry-slug="${registrySlug}"
+                .autoclear=${true}
+                style=${style}
+            >
 
-            ${this.renderThisGroupProvider(() => html`<file-provider
-                    thermal=${previewFile.thermalUrl}
-                    visible=${ifDefined(previewFile.visibleUrl)}
-                    label=${ifDefined(previewFile.label)}
-                    style=${style}
-                >
-                    ${renderer(this, previewFile)}
-                </file-provider>`, true)}
+                ${this.renderThisGroupProvider(() => html`<file-provider
+                        thermal=${previewFile.thermalUrl}
+                        visible=${ifDefined(previewFile.visibleUrl)}
+                        label=${ifDefined(previewFile.label)}
+                        style=${style}
+                    >
+                        ${renderer(this, previewFile)}
+                    </file-provider>`, true)}
 
-        </registry-provider>`;
+            </registry-provider>`
+        );
 
     }
 

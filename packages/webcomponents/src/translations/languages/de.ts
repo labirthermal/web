@@ -46,6 +46,7 @@ export const de: Translation = {
     analysissync: "Analysen synchronisieren",
 
     file: "Datei",
+    countfiles: "{{count}} Dateien",
     detail: "Detail",
 
     showeverything: "Alles anzeigen",

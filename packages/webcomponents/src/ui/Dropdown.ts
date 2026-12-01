@@ -95,7 +95,7 @@ export class ThermalDropdownElement extends AbstractThermalElement {
 
     }
 
-    updated(_changedProperties: PropertyValueMap<this> | Map<PropertyKey, unknown>): void {
+    updated(_changedProperties: PropertyValueMap<this>): void {
         super.updated(_changedProperties);
         if (_changedProperties.has("isOpen")) {
             this.placeOptions();
@@ -103,7 +103,7 @@ export class ThermalDropdownElement extends AbstractThermalElement {
 
     }
 
-    firstUpdated(_changedProperties: PropertyValueMap<this> | Map<PropertyKey, unknown>): void {
+    firstUpdated(_changedProperties: PropertyValueMap<this>): void {
         super.firstUpdated(_changedProperties);
         this._options.forEach(option => {
             option.childNodes.forEach(child => child.addEventListener("click", () => {

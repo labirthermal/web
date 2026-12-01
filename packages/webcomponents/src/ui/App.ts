@@ -68,8 +68,8 @@ export class ThermalAppElement extends AbstractThermalElement {
     @property()
     labelVariant: BtnVariants = "foreground";
 
-    @property({type: Object})
-    onlabel?: () => void;
+    @property({type: Object, attribute: false})
+    onlabel?: (() => void ) | undefined;
 
 
 
@@ -374,7 +374,7 @@ export class ThermalAppElement extends AbstractThermalElement {
         .bar-label {
             flex: 0 1 auto;
             min-width: 50px;
-            overflow: hidden;
+            
             display: flex;
             align-items: center;
         }
@@ -534,7 +534,8 @@ export class ThermalAppElement extends AbstractThermalElement {
     iconStyle=${ifDefined(this.labelIconStyle)}
     tooltip=${ifDefined(this.labelTooltip)}
     @click=${this.onlabel}
->${this.label}</thermal-btn>`
+>${this.label}
+</thermal-btn>`
             : nothing;
 
         return html`
@@ -655,6 +656,7 @@ export class ThermalAppElement extends AbstractThermalElement {
 
             <div class="bar-label">
                 ${ this.renderLabel() }
+                
             </div>
 
             <div class="bar-header" ?hidden=${!this._hasBarHeader}>

@@ -43,6 +43,7 @@ export const cs: Translation = {
     dragorselectfile: "Přetáhněte LRC soubor nebo jej vyberte z disku",
 
     file: "soubor",
+    countfiles: "{{count}} souborů",
     detail: "Detail",
 
     showeverything: "Zobrazit vše",

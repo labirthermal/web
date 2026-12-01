@@ -138,8 +138,11 @@ export abstract class AbstractThermalElement extends LitElement {
      * Returns a translated string 
      * @see {@link T}
      */
-    public t(key: keyof typeof T): string {
-        return t(T[key]);
+    public t(
+        key: keyof typeof T,
+        options?: Record<string, unknown>
+    ): string {
+        return t(T[key], options);
     }
 
     willUpdate(changedProperties: PropertyValues<AbstractThermalElement>): void {

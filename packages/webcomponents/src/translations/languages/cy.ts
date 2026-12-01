@@ -41,6 +41,7 @@ export const cy: Translation = {
     analysissync: "Cydamseru dadansoddiadau",
 
     file: "ffeil",
+    countfiles: "{{count}} ffeiliau",
     detail: "Manylder",
 
     open: "Agor",
