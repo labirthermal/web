@@ -709,18 +709,6 @@ export class GroupListingController extends AbstractHierarchyController<IElement
         options: GroupListingRenderOptions = {}
     ): unknown {
 
-        const divStyles: StyleInfo = {
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "flex-start",
-            alignItems: "center",
-            boxSizing: "border-box",
-            // background: "var(--thermal-background)",
-            // borderRadius: "var(--thermal-radius)",
-            // padding: "0.5em",
-            gap: "0.5em"
-        };
-
         const isSingular = !options.onCloseDetail && this.backup.size <= 1;
         const fileCount = options.onCloseDetail ? this.group.files.value.length : this.backup.size;
 

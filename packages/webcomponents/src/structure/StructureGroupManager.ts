@@ -2,10 +2,12 @@ import type { ThermalFileRequest } from "@labirthermal/core";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
-import { StyleInfo, styleMap } from "lit/directives/style-map.js";
+import type { StyleInfo} from "lit/directives/style-map.js";
+import { styleMap } from "lit/directives/style-map.js";
 import { html, nothing } from "lit/html.js";
-import { IElementWithRegistryController } from "../index.export";
-import { FilesOrder, FilesOrderby, GroupDefinition, StructureExtractor } from "./StructureExtractor";
+import type { IElementWithRegistryController } from "../index.export";
+import type { GroupDefinition} from "./StructureExtractor";
+import { FilesOrder, FilesOrderby, StructureExtractor } from "./StructureExtractor";
 
 export class StructureGroupManager {
 
@@ -79,7 +81,7 @@ export class StructureGroupManager {
         this._previewFile = this._sortedFiles.length > 0 ? this._sortedFiles[0] : undefined;
 
         // Append mutation observer to watch for changes in the group definition attributes
-        this._groupMutationObserver = new MutationObserver((list) => {
+        this._groupMutationObserver = new MutationObserver(() => {
 
             this.scheduleRescan();
 
@@ -109,7 +111,7 @@ export class StructureGroupManager {
             return item;
 
 
-        } catch (error) {
+        } catch (error) { //eslint-disable-line @typescript-eslint/no-unused-vars
             return undefined;
         }
 

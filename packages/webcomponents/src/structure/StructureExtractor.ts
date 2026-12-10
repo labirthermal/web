@@ -1,4 +1,4 @@
-import { ThermalFileRequest } from "@labirthermal/core";
+import type { ThermalFileRequest } from "@labirthermal/core";
 
 export class StructureExtractor {
 
@@ -51,7 +51,7 @@ export class StructureExtractor {
 
     }
 
-    private static extractAttribute<T extends unknown>(
+    private static extractAttribute<T>(
         element: HTMLElement,
         attributeName: string,
         defaultValue: T
@@ -88,7 +88,7 @@ export class StructureExtractor {
                 try {
                     const fileRequest = StructureExtractor.extractFileDataFromElement(foundElement);
                     fileRequests.push(fileRequest);
-                } catch (error) {
+                } catch (error) { //eslint-disable-line @typescript-eslint/no-unused-vars
                     // Ignore elements that do not have valid file definitions
                 }
             }

@@ -1,4 +1,4 @@
-import { IElementWithRegistryController } from "../controllers/RegistryController";
+import type { IElementWithRegistryController } from "../controllers/RegistryController";
 import { StructureExtractor } from "./StructureExtractor";
 import { StructureGroupManager } from "./StructureGroupManager";
 

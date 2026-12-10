@@ -1,17 +1,18 @@
-import { AvailableThermalPalette, ThermalFileRequest, ThermalManager, ThermalRangeOrUndefined, ThermalRegistry, ThermalUnit } from "@labirthermal/core";
-import { IElementWithManagerController, ManagerController } from "../controllers/ManagerController";
-import { AbstractApp } from "./AbstractApp";
-import { BtnVariants, IElementWithRegistryController, RegistryController } from "../index.export";
-import { StructureRegistryManager } from "../structure/StrucureRegistryManager";
-import { html } from "lit/static-html.js";
-import { StructureGroupManager } from "../structure/StructureGroupManager";
+import type { AvailableThermalPalette, ThermalFileRequest, ThermalManager, ThermalRangeOrUndefined, ThermalRegistry, ThermalUnit } from "@labirthermal/core";
 import { css, nothing } from "lit";
-import { classMap } from "lit/directives/class-map.js";
-import { property } from "lit/decorators/property.js";
 import { state } from "lit/decorators.js";
+import { property } from "lit/decorators/property.js";
+import { classMap } from "lit/directives/class-map.js";
 import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { repeat } from "lit/directives/repeat.js";
+import { html } from "lit/static-html.js";
+import { ManagerController } from "../controllers/ManagerController";
+import type { BtnVariants, IElementWithRegistryController } from "../index.export";
+import { RegistryController } from "../index.export";
+import type { StructureGroupManager } from "../structure/StructureGroupManager";
+import { StructureRegistryManager } from "../structure/StrucureRegistryManager";
+import { AbstractApp } from "./AbstractApp";
 
 
 
@@ -255,8 +256,7 @@ export class ThermalRegistryAppElement
 
 
     private renderGroupThumbnail(
-        definition: StructureGroupManager,
-        file: ThermalFileRequest
+        definition: StructureGroupManager
     ): unknown {
 
         return this.renderThumbnail(
