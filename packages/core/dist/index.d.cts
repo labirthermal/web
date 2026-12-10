@@ -2556,7 +2556,7 @@ declare abstract class AbstractThermalFile extends BaseStructureObject {
   recording: RecordingDrive;
   private _preferWebGl;
   get preferWebGl(): boolean;
-  switchToCPURenderer(): void;
+  switchToCPURenderer(): Promise<void>;
   private _pixels;
   private _pixelsVersion;
   get pixels(): number[];
@@ -2587,7 +2587,7 @@ declare abstract class AbstractThermalFile extends BaseStructureObject {
   private rendererFactory;
   mountToDom(container: HTMLDivElement,
   /** Optionally disable renderer initialization for the purpose of tests */
-  initialiseRenderer?: boolean): void;
+  initialiseRenderer?: boolean): Promise<void>;
   unmountFromDom(): void;
   /**
    * @todo The render needs to be a little delayed. This should be foxed so that the render happens immediately.

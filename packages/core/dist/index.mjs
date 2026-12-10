@@ -5389,14 +5389,14 @@ var AbstractThermalFile = class extends BaseStructureObject {
 	get preferWebGl() {
 		return this._preferWebGl;
 	}
-	switchToCPURenderer() {
+	async switchToCPURenderer() {
 		if (this.renderer instanceof CpuRenderer) return;
 		this.renderer?.destroy();
 		const container = this.dom?.root;
 		this.unmountFromDom();
-		this.mountToDom(container);
 		this.renderer = new CpuRenderer(this, this.dom.canvasLayer.canvas);
 		this.renderer.init();
+		await this.mountToDom(container);
 	}
 	_pixels;
 	_pixelsVersion = 0;
@@ -5445,11 +5445,11 @@ var AbstractThermalFile = class extends BaseStructureObject {
 	}
 	rendererFactory(canvas) {
 		if (this._preferWebGl === true) {
-			if (canvas.getContext("webgl2")) return new GlRenderer(this, canvas);
+			if (canvas.getContext("webgl2", { preserveDrawingBuffer: true })) return new GlRenderer(this, canvas);
 		}
 		return new CpuRenderer(this, canvas);
 	}
-	mountToDom(container, initialiseRenderer = true) {
+	async mountToDom(container, initialiseRenderer = true) {
 		if (this._dom !== void 0) {
 			this._dom.destroy();
 			this._dom = void 0;
@@ -5458,7 +5458,7 @@ var AbstractThermalFile = class extends BaseStructureObject {
 		this._dom.build();
 		if (initialiseRenderer) {
 			this.renderer = this.rendererFactory(this._dom.canvasLayer.canvas);
-			this.renderer.init();
+			await this.renderer.init();
 		}
 		this._dom.hydrate();
 	}
@@ -5812,6 +5812,7 @@ var FilePngExport = class FilePngExport extends AbstractPngExport {
 		manager.palette.setPalette(this.file.group.registry.manager.palette.value);
 		registry.range.imposeRange(this.file.group.registry.range.value);
 		this.localInstance = await this.file.reader.createInstance(group);
+		this.localInstance.setPreferWebGl(false);
 		/** @todo Hotfix - remove visible files */
 		this.localInstance.removeVisibleFile();
 		const relativeTime = this.file.timeline.currentStep.relative;
@@ -5841,7 +5842,8 @@ var FilePngExport = class FilePngExport extends AbstractPngExport {
 				} : void 0;
 				this.container.appendChild(this.buildHorizontalScale(this.container, registryMin, registryMax, this.file.group.registry.range.value.from, this.file.group.registry.range.value.to, this.file.group.registry.palette.currentPalette.gradient, "gray", "black", highlight));
 			}
-			this.localInstance.mountToDom(this.container);
+			this.localInstance.setPreferWebGl(false);
+			await this.localInstance.mountToDom(this.container);
 			if (this.localInstance.dom && this.localInstance.dom.visibleLayer) this.localInstance.dom.visibleLayer.getLayerRoot().style.display = "none";
 			await this.localInstance.draw();
 			if (params.showAnalysis && this.file.analysis.value.length > 0) {
@@ -6041,7 +6043,7 @@ var ThermalFileInstance = class ThermalFileInstance extends AbstractThermalFile 
 		if (this.dom?.root) {
 			const container = this.dom.root;
 			this.unmountFromDom();
-			this.mountToDom(container);
+			await this.mountToDom(container);
 		}
 		this.meta.set(baseInfo);
 		this.setPixels(frameData.pixels);
@@ -7617,8 +7619,8 @@ var GroupExportPNG = class GroupExportPNG extends AbstractPngExport {
 			this.list.appendChild(container);
 			instance.removeVisibleFile();
 			instance.setPreferWebGl(false);
-			instance.mountToDom(wrapper);
-			instance.draw();
+			await instance.mountToDom(wrapper);
+			await instance.draw();
 			if (instance.dom && instance.dom.visibleLayer) instance.dom.visibleLayer.getLayerRoot().style.display = "none";
 			if (showAnalysis) {
 				const referenceInstance = reference;

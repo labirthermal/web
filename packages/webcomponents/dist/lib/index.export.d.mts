@@ -1,6 +1,7 @@
 import { AbstractAnalysis, AbstractAreaAnalysis, AbstractFileResult, AnalysisDataStateValue, AvailableThermalPalette, CallbacksManager, DropinElementListener, PlaybackSpeeds, PointAnalysis, ThermalFileFailure, ThermalFileInstance, ThermalFileReader, ThermalGroup, ThermalManager, ThermalMinmaxOrUndefined, ThermalPaletteType, ThermalRangeOrUndefined, ThermalRegistry, ThermalTool, ThermalUnit, ThermalUnitDefinition } from "@labirthermal/core";
 import { CSSResultGroup, LitElement, PropertyDeclaration, PropertyValueMap, PropertyValues, ReactiveController, html, nothing } from "lit";
 import { ContextProvider } from "@lit/context";
+import { CallbacksManager as CallbacksManager$1 } from "@labirthermal/core/src/properties/callbacksManager";
 import { Ref } from "lit/directives/ref.js";
 import { Placement } from "@floating-ui/dom";
 import { Quality } from "mediabunny";
@@ -1947,6 +1948,10 @@ declare const svg: {
     readonly outline: "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" class=\"size-6\">\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75\" />\n        </svg>";
     readonly mini: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" fill=\"currentColor\" class=\"size-5\">\n            <path d=\"M7 3.5A1.5 1.5 0 0 1 8.5 2h3.879a1.5 1.5 0 0 1 1.06.44l3.122 3.12A1.5 1.5 0 0 1 17 6.622V12.5a1.5 1.5 0 0 1-1.5 1.5h-1v-3.379a3 3 0 0 0-.879-2.121L10.5 5.379A3 3 0 0 0 8.379 4.5H7v-1Z\" />\n            <path d=\"M4.5 6A1.5 1.5 0 0 0 3 7.5v9A1.5 1.5 0 0 0 4.5 18h7a1.5 1.5 0 0 0 1.5-1.5v-5.879a1.5 1.5 0 0 0-.44-1.06L9.44 6.439A1.5 1.5 0 0 0 8.378 6H4.5Z\" />\n        </svg>";
   };
+  readonly left: {
+    readonly outline: "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" class=\"size-6\">\n  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18\" />\n</svg>";
+    readonly micro: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" class=\"size-4\">\n  <path fill-rule=\"evenodd\" d=\"M14 8a.75.75 0 0 1-.75.75H4.56l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 1.06L4.56 7.25h8.69A.75.75 0 0 1 14 8Z\" clip-rule=\"evenodd\" />\n</svg>";
+  };
   readonly right: {
     readonly outline: "<svg xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" class=\"size-6\">\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3\" />\n        </svg>";
     readonly micro: "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" fill=\"currentColor\" class=\"size-4\">\n            <path fill-rule=\"evenodd\" d=\"M2 8a.75.75 0 0 1 .75-.75h8.69L8.22 4.03a.75.75 0 0 1 1.06-1.06l4.5 4.5a.75.75 0 0 1 0 1.06l-4.5 4.5a.75.75 0 0 1-1.06-1.06l3.22-3.22H2.75A.75.75 0 0 1 2 8Z\" clip-rule=\"evenodd\" />\n        </svg>";
@@ -2085,6 +2090,7 @@ declare enum T {
   create = "create",
   remotefoldersbrowseraddfolderhint = "remotefoldersbrowseraddfolderhint",
   file = "file",
+  countfiles = "countfiles",
   layout_simple = "layout_simple",
   layout_advanced = "layout_advanced",
   layout_nogui = "layout_nogui",
@@ -2450,6 +2456,10 @@ export declare abstract class AbstractThermalElement extends LitElement {
    * @internal
    */
   initHierarchy(): HierarchyUpdatesHub;
+  private _onConnect?;
+  private _onDisconnect?;
+  get onDisconnect(): CallbacksManager$1<() => void>;
+  get onConnect(): CallbacksManager$1<() => void>;
   private _UUID?;
   /**
    * A short identifier of this instance, generated lazily.
@@ -2476,7 +2486,7 @@ export declare abstract class AbstractThermalElement extends LitElement {
    * Returns a translated string
    * @see {@link T}
    */
-  t(key: keyof typeof T): string;
+  t(key: keyof typeof T, options?: Record<string, unknown>): string;
   willUpdate(changedProperties: PropertyValues<AbstractThermalElement>): void;
   updated(changedProperties: PropertyValues<AbstractThermalElement>): void;
 }
@@ -3422,6 +3432,7 @@ export declare class ThermalAppElement extends AbstractThermalElement {
   private _hasBarHeader;
   fullscreen: string;
   showFullscreen: boolean;
+  wrapperFn?: (content: unknown) => unknown;
   author?: string;
   recorded?: string;
   license?: string;
@@ -3430,7 +3441,7 @@ export declare class ThermalAppElement extends AbstractThermalElement {
   labelIconStyle?: string;
   labelTooltip?: string;
   labelVariant: BtnVariants;
-  onlabel?: () => void;
+  onlabel?: (() => void) | undefined;
   protected headerRef: Ref<HTMLDivElement>;
   protected contentRef: Ref<HTMLDivElement>;
   protected barItemsRef: Ref<HTMLDivElement>;
@@ -3451,13 +3462,13 @@ export declare class ThermalAppElement extends AbstractThermalElement {
   private _setSlotFlag;
   private _onSlotChange;
   private _syncSlotFlags;
-  willUpdate(changedProperties: PropertyValues): void;
+  willUpdate(changedProperties: PropertyValues<this>): void;
   /** Ignores our own slot redistribution but measures externally changed toolbar contents. */
   private _onBarSlotChange;
   private _scheduleOverflowUpdate;
   private _doOverflowUpdate;
   toggleFullscreen(): void;
-  updated(changedProperties: PropertyValues): void;
+  updated(changedProperties: PropertyValues<this>): void;
   attributeChangedCallback(name: string, _old: string | null, value: string | null): void;
   static styles: import("lit").CSSResult;
   private renderLabel;
@@ -3467,6 +3478,7 @@ export declare class ThermalAppElement extends AbstractThermalElement {
   private renderLanguageSwitcher;
   private renderFullscreenButton;
   private renderOverflowToggle;
+  private renderWrapped;
   protected render(): unknown;
 }
 declare global {
@@ -3547,8 +3559,8 @@ export declare class ThermalDropdownElement extends AbstractThermalElement {
   connectedCallback(): void;
   disconnectedCallback(): void;
   private placeOptions;
-  updated(_changedProperties: PropertyValueMap<this> | Map<PropertyKey, unknown>): void;
-  firstUpdated(_changedProperties: PropertyValueMap<this> | Map<PropertyKey, unknown>): void;
+  updated(_changedProperties: PropertyValueMap<this>): void;
+  firstUpdated(_changedProperties: PropertyValueMap<this>): void;
   attributeChangedCallback(name: string, _old: string | null, value: string | null): void;
   static styles: import("lit").CSSResult;
   render(): import("lit").TemplateResult<1>;
@@ -4881,10 +4893,7 @@ declare global {
   }
 }
 declare abstract class AbstractGroupDropin extends AbstractGroupConsumer {
-  ip?: string;
   onDrop?: (instances: AbstractFileResult$1[]) => Promise<void>;
-  connectedCallback(): void;
-  private _getUserInfo;
   emitMultipleUpload(fileNames?: string[] | undefined): void;
   protected emitSingleUpload(fileName: string, fileSize: number): void;
 }
@@ -5001,9 +5010,9 @@ export declare class FileCanvasElement extends AbstractFileConsumer {
   container: Ref<HTMLDivElement>;
   /** Actual DOM-mounted instance, retained for cleanup even before a pending file update completes. Not reactive. */
   private mountedInstance?;
-  /** Indicates whether the component prefers to use GPU for rendering... */
-  prefersGpu: boolean;
-  onInstanceCreated(): void;
+  /** Disables GPU rendering and uses the CPU renderer instead. */
+  disableGPU: boolean;
+  onInstanceCreated(instance: ThermalFileInstance): void;
   onFailure(): void;
   connectedCallback(): void;
   updated(_changedProperties: PropertyValues<FileCanvasElement>): void;
@@ -6024,7 +6033,6 @@ export declare class ThermalDropinAppElement extends AbstractApp implements IWit
   groupListingController: GroupListingController;
   displayMode: Mode;
   get manager(): ThermalManager;
-  protected ip?: string;
   toDisplay: ThermalFileInstance[];
   locale: Locales;
   connectedCallback(): void;
@@ -6412,6 +6420,92 @@ export declare const defineAllWebcomponents: (name: string, version: string, cat
  * @module @labirthermal/webcomponents
  */
 export declare const defineWebcomponent: (name: string, version: string, tag: string, cls: CustomElementConstructor) => void;
+declare enum ThermalRegistryAppState {
+  LOADING = "loading",
+  ERROR = "error",
+  REGISTRY = "registry",
+  GROUP = "group",
+  FILE = "file"
+}
+declare class ThermalRegistryAppElement extends AbstractApp implements IElementWithRegistryController {
+  static properties: {
+    managerController: import("lit").PropertyDeclaration<unknown, unknown>;
+    registrySlug: import("lit").PropertyDeclaration<unknown, unknown>;
+    registryObject: import("lit").PropertyDeclaration<unknown, unknown>;
+    registryController: import("lit").PropertyDeclaration<unknown, unknown>;
+    opacity: import("lit").PropertyDeclaration<unknown, unknown>;
+    min?: import("lit").PropertyDeclaration<unknown, unknown> | undefined;
+    max?: import("lit").PropertyDeclaration<unknown, unknown> | undefined;
+    from?: import("lit").PropertyDeclaration<unknown, unknown> | undefined;
+    to?: import("lit").PropertyDeclaration<unknown, unknown> | undefined;
+    highlight?: import("lit").PropertyDeclaration<unknown, unknown> | undefined;
+    loading: import("lit").PropertyDeclaration<unknown, unknown>;
+    managerSlug: import("lit").PropertyDeclaration<unknown, unknown>;
+    managerObject: import("lit").PropertyDeclaration<unknown, unknown>;
+    palette: import("lit").PropertyDeclaration<unknown, unknown>;
+    advancedPalettes: import("lit").PropertyDeclaration<unknown, unknown>;
+    smoothThermograms: import("lit").PropertyDeclaration<unknown, unknown>;
+    smoothGraph: import("lit").PropertyDeclaration<unknown, unknown>;
+    tool: import("lit").PropertyDeclaration<unknown, unknown>;
+    unit: import("lit").PropertyDeclaration<unknown, unknown>;
+  };
+  managerSlug: string;
+  managerObject: ThermalManager;
+  managerController: ManagerController;
+  palette: AvailableThermalPalette;
+  advancedPalettes: boolean;
+  smoothThermograms: boolean;
+  smoothGraph: boolean;
+  tool: string;
+  unit: ThermalUnit;
+  registrySlug: string;
+  registryObject: ThermalRegistry;
+  registryController: RegistryController;
+  opacity: number;
+  min?: number | undefined;
+  max?: number | undefined;
+  from?: number | undefined;
+  to?: number | undefined;
+  highlight?: ThermalRangeOrUndefined;
+  loading: boolean;
+  private structureRegistryManager;
+  label?: string;
+  /** The current state of the application is stored as public attribute for the purpose of CSS styling. Not intended to be overriden from the outside. */
+  appState: ThermalRegistryAppState;
+  /** The group that is being currently displayed is an internal state whose setting triggers rerender. */
+  private _activeGroup?;
+  /** The file that is being currently displayed is an internal state whose setting triggers rerender. */
+  private _activeFile?;
+  connectedCallback(): void;
+  static styles: import("lit").CSSResult;
+  private navigateToGroup;
+  private navigateToFile;
+  private navigateBackFromFileToGroup;
+  private navigateBackFromGroupToHome;
+  private clearRouteRange;
+  private renderGroupThumbnail;
+  private renderThumbnail;
+  private renderContentFile;
+  private renderContentGroup;
+  private renderContentRegistry;
+  private renderEditor;
+  private getGroupSlug;
+  private appWrappersFn;
+  private renderContentful;
+  private renderNavigationChunkGroup;
+  private renderGroupFileCount;
+  private renderRegistryFolderCount;
+  private renderCount;
+  private renderSeparator;
+  private renderNavigationChunkBackButton;
+  private renderNavigationChunkFile;
+  private renderFile;
+  private renderGroup;
+  private renderRegistry;
+  private renderRoutedContent;
+  private renderLabel;
+  render(): unknown;
+}
 declare class ManagerUnitDropdownElement extends AbstractManagerConsumer {
   activeVariant: BtnVariants;
   defaultVariant: BtnVariants;
@@ -6441,6 +6535,7 @@ export declare const elementsAll: {
   readonly "thermal-file-app": typeof ThermalFileAppElement;
   readonly "thermal-group-app": typeof ThermalGroupAppElement;
   readonly "thermal-simple-app": typeof ThermalSlottedAppElement;
+  readonly "thermal-registry-app": typeof ThermalRegistryAppElement;
   readonly "file-canvas": typeof FileCanvasElement;
   readonly "file-download-dropdown": typeof FileDownloadButton;
   readonly "file-info-button": typeof FileInfoButton;

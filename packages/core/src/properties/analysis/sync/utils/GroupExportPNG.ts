@@ -156,8 +156,8 @@ export class GroupExportPNG extends AbstractPngExport<GroupExportPNGParams, Grou
             // In case of large groups, webgl execeeds limit of canvases
             instance.setPreferWebGl( false );
 
-            instance.mountToDom(wrapper);
-            instance.draw();
+            await instance.mountToDom(wrapper);
+            await instance.draw();
 
             if (instance.dom && instance.dom.visibleLayer) {
                 instance.dom.visibleLayer.getLayerRoot().style.display = "none";

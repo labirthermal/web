@@ -25,12 +25,19 @@ export class FileCanvasElement extends AbstractFileConsumer {
     /** Actual DOM-mounted instance, retained for cleanup even before a pending file update completes. Not reactive. */
     private mountedInstance?: ThermalFileInstance;
 
-    /** Indicates whether the component prefers to use GPU for rendering... */
-    @property({ type: Boolean, attribute: "prefers-gpu" })
-    public prefersGpu: boolean = true;
+    /** Disables GPU rendering and uses the CPU renderer instead. */
+    @property({ type: Boolean, attribute: "disable-gpu", reflect: true })
+    public disableGPU: boolean = false;
 
-    public onInstanceCreated(): void {
+    public onInstanceCreated(instance: ThermalFileInstance): void {
         this.requestUpdate();
+        instance.onMount.add(
+            this.UUID,
+            () => {
+                this.mountedInstance = instance;
+                instance.draw();
+            }
+        );
     }
 
     public onFailure(): void { }
@@ -50,20 +57,15 @@ export class FileCanvasElement extends AbstractFileConsumer {
         // Do nothing when the component is not connected or the container is not yet available.
         if (!this.isConnected || !this.container.value) return;
 
-        // Synchronize the mount after rendering, including reconnection without a file property change.
-        if (this.mountedInstance !== this.file) {
+        // Renderer preference is applied when mounting, so changes require a remount.
+        if (this.mountedInstance !== this.file || (_changedProperties.has("disableGPU") && this.mountedInstance)) {
             this.unmountInstance();
             if (this.file) {
-                this.file.setPreferWebGl(this.prefersGpu);
-                this.file.mountToDom(this.container.value);
+                this.file.setPreferWebGl(!this.disableGPU);
+                this.file.mountToDom(this.container.value, true);
                 this.mountedInstance = this.file;
                 this.file.draw();
             }
-        } 
-        // Apply GPU changes after rendering without drawing twice when a new file is mounted.
-        else if (_changedProperties.has("prefersGpu") && this.mountedInstance) {
-            this.mountedInstance.setPreferWebGl(this.prefersGpu);
-            this.mountedInstance.draw();
         }
     }
 

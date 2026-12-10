@@ -63,9 +63,7 @@ export class SingleVideoExportLayoutDirective extends Directive {
 
 
         const content: unknown[] = [
-            html`<file-canvas
-                .prefers-gpu=${false}
-            ></file-canvas>`,
+            html`<file-canvas disable-gpu></file-canvas>`,
         ];
 
         if ( props.hasTimeline ) {

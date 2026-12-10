@@ -77,6 +77,8 @@ export class FilePngExport extends AbstractPngExport<FileExportPngParams, FileEx
 
         this.localInstance = await this.file.reader.createInstance(group);
 
+        this.localInstance.setPreferWebGl(false);
+
         /** @todo Hotfix - remove visible files */
         this.localInstance.removeVisibleFile();
 
@@ -144,7 +146,8 @@ export class FilePngExport extends AbstractPngExport<FileExportPngParams, FileEx
 
             // The image itself
 
-            this.localInstance.mountToDom(this.container);
+            this.localInstance.setPreferWebGl(false);
+            await this.localInstance.mountToDom(this.container);
 
             if (this.localInstance.dom && this.localInstance.dom.visibleLayer) {
                 this.localInstance.dom.visibleLayer.getLayerRoot().style.display = "none";

@@ -27,6 +27,7 @@ let i18next_browser_languagedetector = require("i18next-browser-languagedetector
 i18next_browser_languagedetector = __toESM(i18next_browser_languagedetector, 1);
 let _lit_context = require("@lit/context");
 let lit_directives_unsafe_svg_js = require("lit/directives/unsafe-svg.js");
+let _labirthermal_core_src_properties_callbacksManager = require("@labirthermal/core/src/properties/callbacksManager");
 let lit_directives_if_defined_js = require("lit/directives/if-defined.js");
 let lit_directives_ref_js = require("lit/directives/ref.js");
 let lit_directives_repeat_js = require("lit/directives/repeat.js");
@@ -40,10 +41,12 @@ let lit_decorators_property_js = require("lit/decorators/property.js");
 let lit_decorators_state_js = require("lit/decorators/state.js");
 let lit_directives_live_js = require("lit/directives/live.js");
 let lit_directives_guard_js = require("lit/directives/guard.js");
-let public_ip = require("public-ip");
 let date_fns = require("date-fns");
 let lit_directives_when_js = require("lit/directives/when.js");
 let lit_directives_unsafe_html_js = require("lit/directives/unsafe-html.js");
+let lit_directives_keyed_js = require("lit/directives/keyed.js");
+let lit_static_html_js = require("lit/static-html.js");
+let lit_html_js = require("lit/html.js");
 let mediabunny = require("mediabunny");
 let lit_directive_js = require("lit/directive.js");
 // src/utils/converters/numberRangeConverter.ts
@@ -323,6 +326,14 @@ const svg = {
             <path d="M7 3.5A1.5 1.5 0 0 1 8.5 2h3.879a1.5 1.5 0 0 1 1.06.44l3.122 3.12A1.5 1.5 0 0 1 17 6.622V12.5a1.5 1.5 0 0 1-1.5 1.5h-1v-3.379a3 3 0 0 0-.879-2.121L10.5 5.379A3 3 0 0 0 8.379 4.5H7v-1Z" />
             <path d="M4.5 6A1.5 1.5 0 0 0 3 7.5v9A1.5 1.5 0 0 0 4.5 18h7a1.5 1.5 0 0 0 1.5-1.5v-5.879a1.5 1.5 0 0 0-.44-1.06L9.44 6.439A1.5 1.5 0 0 0 8.378 6H4.5Z" />
         </svg>`
+	},
+	left: {
+		outline: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+</svg>`,
+		micro: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4">
+  <path fill-rule="evenodd" d="M14 8a.75.75 0 0 1-.75.75H4.56l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 0 1 1.06 1.06L4.56 7.25h8.69A.75.75 0 0 1 14 8Z" clip-rule="evenodd" />
+</svg>`
 	},
 	right: {
 		outline: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -2754,6 +2765,7 @@ instance.use(lit_i18n.initLitI18n).use(i18next_browser_languagedetector.default)
 			clear: "Smazat",
 			dragorselectfile: "Přetáhněte LRC soubor nebo jej vyberte z disku",
 			file: "soubor",
+			countfiles: "{{count}} souborů",
 			detail: "Detail",
 			showeverything: "Zobrazit vše",
 			next: "Další",
@@ -2983,6 +2995,7 @@ instance.use(lit_i18n.initLitI18n).use(i18next_browser_languagedetector.default)
 			remotefoldersbrowseraddfolderhint: "Os ychwanegwch ffolder arall yn y gadwrfa, fe welwch opsiynau gwerthuso ychwanegol yma.",
 			analysissync: "Cydamseru dadansoddiadau",
 			file: "ffeil",
+			countfiles: "{{count}} ffeiliau",
 			detail: "Manylder",
 			open: "Agor",
 			showeverything: "Dangos popeth",
@@ -3219,6 +3232,7 @@ instance.use(lit_i18n.initLitI18n).use(i18next_browser_languagedetector.default)
 			dragorselectfile: "Ziehen Sie eine LRC-Datei hierher oder wählen Sie sie von der Festplatte aus",
 			analysissync: "Analysen synchronisieren",
 			file: "Datei",
+			countfiles: "{{count}} Dateien",
 			detail: "Detail",
 			showeverything: "Alles anzeigen",
 			next: "Weiter",
@@ -3444,6 +3458,7 @@ instance.use(lit_i18n.initLitI18n).use(i18next_browser_languagedetector.default)
 			config: "Settings",
 			temperature: "Temperature",
 			file: "File",
+			countfiles: "{{count}} files",
 			upload: "Upload",
 			uploadafile: "Upload a file",
 			selectfile: "Select a file",
@@ -3678,6 +3693,7 @@ instance.use(lit_i18n.initLitI18n).use(i18next_browser_languagedetector.default)
 			copy: "Copier",
 			remotefoldersbrowseraddfolderhint: "Si vous ajoutez un autre dossier dans le référentiel, vous verrez ici des options d'évaluation supplémentaires.",
 			file: "fichier",
+			countfiles: "{{count}} fichiers",
 			detail: "Détail",
 			showeverything: "Montrer tout",
 			analysissync: "Synchroniser les analyses",
@@ -4099,6 +4115,7 @@ let T = /* @__PURE__ */ function(T) {
 	T["create"] = "create";
 	T["remotefoldersbrowseraddfolderhint"] = "remotefoldersbrowseraddfolderhint";
 	T["file"] = "file";
+	T["countfiles"] = "countfiles";
 	T["layout_simple"] = "layout_simple";
 	T["layout_advanced"] = "layout_advanced";
 	T["layout_nogui"] = "layout_nogui";
@@ -4564,6 +4581,14 @@ var AbstractThermalElement = class extends lit.LitElement {
 		if (!this._hierarchy) this._hierarchy = new HierarchyUpdatesHub();
 		return this._hierarchy;
 	}
+	get onDisconnect() {
+		if (!this._onDisconnect) this._onDisconnect = new _labirthermal_core_src_properties_callbacksManager.CallbacksManager();
+		return this._onDisconnect;
+	}
+	get onConnect() {
+		if (!this._onConnect) this._onConnect = new _labirthermal_core_src_properties_callbacksManager.CallbacksManager();
+		return this._onConnect;
+	}
 	/** 
 	* A short identifier of this instance, generated lazily. 
 	* It is guaranteed to be unique within the current document.
@@ -4590,10 +4615,12 @@ var AbstractThermalElement = class extends lit.LitElement {
 		super.connectedCallback();
 		this._locale = instance.language;
 		instance.on("languageChanged", this.languageChanged);
+		this.onConnect?.call();
 	}
 	disconnectedCallback() {
 		instance.off("languageChanged", this.languageChanged);
 		super.disconnectedCallback();
+		this._onDisconnect?.call();
 	}
 	/** 
 	* Renders an SVG string safely using the unsafeSVG directive 
@@ -4606,8 +4633,8 @@ var AbstractThermalElement = class extends lit.LitElement {
 	* Returns a translated string 
 	* @see {@link T}
 	*/
-	t(key) {
-		return t$1(T[key]);
+	t(key, options) {
+		return t$1(T[key], options);
 	}
 	willUpdate(changedProperties) {
 		super.willUpdate?.(changedProperties);
@@ -7258,7 +7285,7 @@ var ThermalAppElement = class ThermalAppElement extends AbstractThermalElement {
         .bar-label {
             flex: 0 1 auto;
             min-width: 50px;
-            overflow: hidden;
+            
             display: flex;
             align-items: center;
         }
@@ -7413,7 +7440,8 @@ var ThermalAppElement = class ThermalAppElement extends AbstractThermalElement {
     iconStyle=${(0, lit_directives_if_defined_js.ifDefined)(this.labelIconStyle)}
     tooltip=${(0, lit_directives_if_defined_js.ifDefined)(this.labelTooltip)}
     @click=${this.onlabel}
->${this.label}</thermal-btn>` : lit.nothing;
+>${this.label}
+</thermal-btn>` : lit.nothing;
 		return lit.html`
     <slot name="label">
         ${slotInner}
@@ -7484,13 +7512,18 @@ var ThermalAppElement = class ThermalAppElement extends AbstractThermalElement {
     variant=${variant}
 ></thermal-btn>`;
 	}
+	renderWrapped(content) {
+		if (this.wrapperFn) return this.wrapperFn(content);
+		return content;
+	}
 	render() {
-		return lit.html`<header ${(0, lit_directives_ref_js.ref)(this.headerRef)} class="app-header">
+		return this.renderWrapped(lit.html`<header ${(0, lit_directives_ref_js.ref)(this.headerRef)} class="app-header">
 
         <div class="bar">
 
             <div class="bar-label">
                 ${this.renderLabel()}
+                
             </div>
 
             <div class="bar-header" ?hidden=${!this._hasBarHeader}>
@@ -7543,7 +7576,7 @@ var ThermalAppElement = class ThermalAppElement extends AbstractThermalElement {
     <div class="content ${this._hasContent ? "has-content" : ""}">
         <slot name="content" @slotchange=${this._onSlotChange}></slot>
     </div>
-`;
+`);
 	}
 };
 __decorate([(0, lit_decorators_js.state)(), __decorateMetadata("design:type", String)], ThermalAppElement.prototype, "language", void 0);
@@ -7562,6 +7595,11 @@ __decorate([(0, lit_decorators_js.property)({
 	reflect: true,
 	attribute: "show-fullscreen"
 }), __decorateMetadata("design:type", Boolean)], ThermalAppElement.prototype, "showFullscreen", void 0);
+__decorate([(0, lit_decorators_js.property)({
+	type: Object,
+	reflect: false,
+	attribute: "wrapper-fn"
+}), __decorateMetadata("design:type", Function)], ThermalAppElement.prototype, "wrapperFn", void 0);
 __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type", String)], ThermalAppElement.prototype, "author", void 0);
 __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type", String)], ThermalAppElement.prototype, "recorded", void 0);
 __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type", String)], ThermalAppElement.prototype, "license", void 0);
@@ -7570,7 +7608,10 @@ __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type",
 __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type", String)], ThermalAppElement.prototype, "labelIconStyle", void 0);
 __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type", String)], ThermalAppElement.prototype, "labelTooltip", void 0);
 __decorate([(0, lit_decorators_js.property)(), __decorateMetadata("design:type", Object)], ThermalAppElement.prototype, "labelVariant", void 0);
-__decorate([(0, lit_decorators_js.property)({ type: Object }), __decorateMetadata("design:type", Function)], ThermalAppElement.prototype, "onlabel", void 0);
+__decorate([(0, lit_decorators_js.property)({
+	type: Object,
+	attribute: false
+}), __decorateMetadata("design:type", Object)], ThermalAppElement.prototype, "onlabel", void 0);
 // src/ui/Bar.ts
 var ThermalBarElement = class extends lit.LitElement {
 	constructor(..._args) {
@@ -13039,27 +13080,11 @@ __decorate([
 ], GroupDownloadButtons.prototype, "configController", void 0);
 // src/controls/group/AbstractGroupDropin.ts
 var AbstractGroupDropin = class extends AbstractGroupConsumer {
-	connectedCallback() {
-		super.connectedCallback();
-		(0, public_ip.publicIpv4)().then((ip) => this.ip = ip);
-	}
-	_getUserInfo() {
-		return {
-			ip: this.ip,
-			userAgent: window.navigator.userAgent,
-			windowWidth: window.innerWidth,
-			windowHeight: window.innerHeight,
-			time: (/* @__PURE__ */ new Date()).getTime()
-		};
-	}
 	emitMultipleUpload(fileNames) {
 		const event = new CustomEvent("multiple-upload", {
 			bubbles: true,
 			cancelable: false,
-			detail: {
-				...this._getUserInfo(),
-				fileNames
-			}
+			detail: { fileNames }
 		});
 		this.dispatchEvent(event);
 	}
@@ -13068,7 +13093,6 @@ var AbstractGroupDropin = class extends AbstractGroupConsumer {
 			bubbles: true,
 			cancelable: false,
 			detail: {
-				...this._getUserInfo(),
 				fileName,
 				fileSize
 			}
@@ -13076,7 +13100,6 @@ var AbstractGroupDropin = class extends AbstractGroupConsumer {
 		this.dispatchEvent(event);
 	}
 };
-__decorate([(0, lit_decorators_js.state)(), __decorateMetadata("design:type", String)], AbstractGroupDropin.prototype, "ip", void 0);
 __decorate([(0, lit_decorators_js.property)({ type: Function }), __decorateMetadata("design:type", Function)], AbstractGroupDropin.prototype, "onDrop", void 0);
 // src/controls/group/GroupDropinElement.ts
 var GroupDropinElement = class extends AbstractGroupDropin {
@@ -13959,10 +13982,14 @@ var FileCanvasElement = class extends AbstractFileConsumer {
 	constructor(..._args) {
 		super(..._args);
 		this.container = (0, lit_directives_ref_js.createRef)();
-		this.prefersGpu = true;
+		this.disableGPU = false;
 	}
-	onInstanceCreated() {
+	onInstanceCreated(instance) {
 		this.requestUpdate();
+		instance.onMount.add(this.UUID, () => {
+			this.mountedInstance = instance;
+			instance.draw();
+		});
 	}
 	onFailure() {}
 	connectedCallback() {
@@ -13972,17 +13999,14 @@ var FileCanvasElement = class extends AbstractFileConsumer {
 	updated(_changedProperties) {
 		super.updated(_changedProperties);
 		if (!this.isConnected || !this.container.value) return;
-		if (this.mountedInstance !== this.file) {
+		if (this.mountedInstance !== this.file || _changedProperties.has("disableGPU") && this.mountedInstance) {
 			this.unmountInstance();
 			if (this.file) {
-				this.file.setPreferWebGl(this.prefersGpu);
-				this.file.mountToDom(this.container.value);
+				this.file.setPreferWebGl(!this.disableGPU);
+				this.file.mountToDom(this.container.value, true);
 				this.mountedInstance = this.file;
 				this.file.draw();
 			}
-		} else if (_changedProperties.has("prefersGpu") && this.mountedInstance) {
-			this.mountedInstance.setPreferWebGl(this.prefersGpu);
-			this.mountedInstance.draw();
 		}
 	}
 	/** Releases the actual mount rather than a possibly newer file context value. */
@@ -14122,8 +14146,9 @@ var FileCanvasElement = class extends AbstractFileConsumer {
 };
 __decorate([(0, lit_decorators_js.property)({
 	type: Boolean,
-	attribute: "prefers-gpu"
-}), __decorateMetadata("design:type", Boolean)], FileCanvasElement.prototype, "prefersGpu", void 0);
+	attribute: "disable-gpu",
+	reflect: true
+}), __decorateMetadata("design:type", Boolean)], FileCanvasElement.prototype, "disableGPU", void 0);
 // src/controls/file/FileVideoExportButton.ts
 var FileVideoExportButton = class extends AbstractFileConsumer {
 	constructor(..._args) {
@@ -17420,11 +17445,6 @@ var ThermalDropinAppElement = class extends AbstractApp {
 	}
 	connectedCallback() {
 		super.connectedCallback();
-		try {
-			(0, public_ip.publicIpv4)().then((ip) => this.ip = ip);
-		} catch (error) {
-			console.error("Failed to get public IPv4 address:", error);
-		}
 		const listener = async (files) => {
 			this.log("Files received in listener:", files);
 			if (this.onValueChangeTimeout !== void 0) clearTimeout(this.onValueChangeTimeout);
@@ -17589,7 +17609,6 @@ __decorate([(0, lit_decorators_js.property)({
 	type: String,
 	reflect: true
 }), __decorateMetadata("design:type", String)], ThermalDropinAppElement.prototype, "displayMode", void 0);
-__decorate([(0, lit_decorators_js.state)(), __decorateMetadata("design:type", String)], ThermalDropinAppElement.prototype, "ip", void 0);
 __decorate([(0, lit_decorators_js.state)(), __decorateMetadata("design:type", Array)], ThermalDropinAppElement.prototype, "toDisplay", void 0);
 __decorate([
 	(0, _lit_context.provide)({ context: localeContext }),
@@ -18112,6 +18131,822 @@ __decorate([
 	}),
 	__decorateMetadata("design:type", Object)
 ], AatAppElement.prototype, "locale", void 0);
+// src/structure/StructureExtractor.ts
+var StructureExtractor = class StructureExtractor {
+	static {
+		this.FILE_ELEMENT_NAME = "thermal-file";
+	}
+	static {
+		this.FILE_ATTTRIBUTE_THERMAL = "thermal";
+	}
+	static {
+		this.FILE_ATTRIBUTE_VISIBLE = "visible";
+	}
+	static {
+		this.FILE_ATTRIBUTE_LABEL = "label";
+	}
+	static {
+		this.FILE_ERROR_MSG = "File definition element is not a valid HTML element or does not have the obligatory attribute for thermal file URL.";
+	}
+	static {
+		this.GROUP_ELEMENT_NAME = "thermal-group";
+	}
+	static {
+		this.GROUP_ATTRIBUTE_LABEL = "label";
+	}
+	static {
+		this.GROUP_ATTRIBUTE_SLUG = "slug";
+	}
+	static {
+		this.GROUP_ATTRIBUTE_ORDERBY = "orderby";
+	}
+	static {
+		this.GROUP_ATTRIBUTE_ORDER = "order";
+	}
+	static {
+		this.GROUP_ERROR_MSG = "Group definition element is not a valid HTML element or does not have the obligatory attribute for group label.";
+	}
+	static extractFileDataFromElement(element) {
+		if (element.tagName.toLocaleLowerCase() === StructureExtractor.FILE_ELEMENT_NAME) {
+			const thermal = StructureExtractor.extractAttribute(element, StructureExtractor.FILE_ATTTRIBUTE_THERMAL, void 0);
+			if (thermal) return {
+				thermalUrl: thermal,
+				visibleUrl: StructureExtractor.extractAttribute(element, StructureExtractor.FILE_ATTRIBUTE_VISIBLE, void 0),
+				label: StructureExtractor.extractAttribute(element, StructureExtractor.FILE_ATTRIBUTE_LABEL, void 0)
+			};
+		}
+		throw new Error(this.FILE_ERROR_MSG);
+	}
+	static extractAttribute(element, attributeName, defaultValue) {
+		const value = element.getAttribute(attributeName);
+		if (value === null) return defaultValue;
+		const trimmedValue = value.trim();
+		if (trimmedValue === "") return defaultValue;
+		return trimmedValue;
+	}
+	static findFileDefinitionsInElement(element) {
+		const fileRequests = [];
+		const foundFileDefinitions = [];
+		for (const foundElement of element.children) if (foundElement instanceof HTMLElement && foundElement.tagName.toLowerCase() === StructureExtractor.FILE_ELEMENT_NAME) foundFileDefinitions.push(foundElement);
+		foundFileDefinitions.forEach((foundElement) => {
+			if (foundElement instanceof HTMLElement) try {
+				const fileRequest = StructureExtractor.extractFileDataFromElement(foundElement);
+				fileRequests.push(fileRequest);
+			} catch (error) {}
+		});
+		return fileRequests;
+	}
+	static extractGroupDefinitionFromElement(element) {
+		if (element.tagName.toLocaleLowerCase() === StructureExtractor.GROUP_ELEMENT_NAME) {
+			const result = {
+				label: StructureExtractor.extractAttribute(element, StructureExtractor.GROUP_ATTRIBUTE_LABEL, void 0),
+				slug: StructureExtractor.extractAttribute(element, StructureExtractor.GROUP_ATTRIBUTE_SLUG, void 0),
+				orderby: StructureExtractor.extractAttribute(element, StructureExtractor.GROUP_ATTRIBUTE_ORDERBY, "definition"),
+				order: StructureExtractor.extractAttribute(element, StructureExtractor.GROUP_ATTRIBUTE_ORDER, "asc")
+			};
+			if (!result.slug) {
+				if (result.label) result.slug = result.label.toLowerCase().replace(/\s+/g, "-");
+				else result.slug = Math.random().toString(36).substring(2, 10);
+				element.setAttribute(StructureExtractor.GROUP_ATTRIBUTE_SLUG, result.slug);
+			}
+			return result;
+		}
+		throw new Error(this.GROUP_ERROR_MSG);
+	}
+	static readGroupDefinition(element) {
+		const group = this.extractGroupDefinitionFromElement(element);
+		const files = this.findFileDefinitionsInElement(element);
+		return {
+			...group,
+			files
+		};
+	}
+	static groupDefinitionsEqual(a, b) {
+		return a.slug === b.slug && a.label === b.label && a.orderby === b.orderby && a.order === b.order && JSON.stringify(a.files) === JSON.stringify(b.files);
+	}
+	static getSlottedGroupElements(element) {
+		const result = [];
+		for (const child of Array.from(element.children)) if (child instanceof HTMLElement && child.tagName.toLowerCase() === StructureExtractor.GROUP_ELEMENT_NAME) result.push(child);
+		return result;
+	}
+};
+// src/structure/StructureGroupManager.ts
+var StructureGroupManager = class StructureGroupManager {
+	static {
+		this.INVISIBLE_ELEMENT_STYLE_MAP = { display: "contents" };
+	}
+	get slug() {
+		return this._groupDefinition.slug;
+	}
+	get label() {
+		return this._groupDefinition.label;
+	}
+	get orderby() {
+		return this._groupDefinition.orderby;
+	}
+	get order() {
+		return this._groupDefinition.order;
+	}
+	get files() {
+		return this._sortedFiles;
+	}
+	get previewFile() {
+		return this._previewFile;
+	}
+	get sortedFiles() {
+		return this._sortedFiles;
+	}
+	static {
+		this.OBSERVER_PROPS = {
+			attributes: true,
+			attributeFilter: [
+				StructureExtractor.GROUP_ATTRIBUTE_LABEL,
+				StructureExtractor.GROUP_ATTRIBUTE_SLUG,
+				StructureExtractor.GROUP_ATTRIBUTE_ORDERBY,
+				StructureExtractor.GROUP_ATTRIBUTE_ORDER
+			],
+			childList: true
+		};
+	}
+	constructor(_renderRoot, _groupDefinitionElement, _groupDefinition) {
+		this._renderRoot = _renderRoot;
+		this._groupDefinitionElement = _groupDefinitionElement;
+		this._groupDefinition = _groupDefinition;
+		this._sortedFiles = [];
+		this._rescanScheduled = false;
+		this._revision = 0;
+		this._sortedFiles = StructureGroupManager.getSortedFiles(this._groupDefinition.files ?? [], this._groupDefinition.orderby, this._groupDefinition.order);
+		this._previewFile = this._sortedFiles.length > 0 ? this._sortedFiles[0] : void 0;
+		this._groupMutationObserver = new MutationObserver(() => {
+			this.scheduleRescan();
+		});
+		this._groupMutationObserver.observe(this._groupDefinitionElement, StructureGroupManager.OBSERVER_PROPS);
+	}
+	static fromElement(renderRoot, groupDefinitionElement) {
+		try {
+			const definition = StructureExtractor.readGroupDefinition(groupDefinitionElement);
+			return new StructureGroupManager(renderRoot, groupDefinitionElement, definition);
+		} catch (error) {
+			return;
+		}
+	}
+	beforeDelete() {
+		this._groupMutationObserver.disconnect();
+	}
+	requestRootUpdate() {
+		this._renderRoot.requestUpdate();
+	}
+	scheduleRescan() {
+		if (this._rescanScheduled) return;
+		this._rescanScheduled = true;
+		queueMicrotask(() => {
+			this._rescanScheduled = false;
+			const next = StructureExtractor.readGroupDefinition(this._groupDefinitionElement);
+			if (StructureExtractor.groupDefinitionsEqual(this._groupDefinition, next)) return;
+			this._revision++;
+			this._groupDefinition = next;
+			this._sortedFiles = StructureGroupManager.getSortedFiles(next.files, next.orderby, next.order);
+			this._previewFile = this._sortedFiles[0];
+			console.log("Group definition changed:", this);
+			this.requestRootUpdate();
+		});
+	}
+	/**
+	* Generate a new array of sorted files based on the current files and sort order/orderby.
+	* 
+	* Does not change any internal fields of this object - the cache needs to be assigned manually.
+	*/
+	static getSortedFiles(filesAsDefined, orderby, order) {
+		const sortedFiles = filesAsDefined && filesAsDefined.length ? [...filesAsDefined] : [];
+		if (orderby === "label") {
+			if (order === "asc") sortedFiles.sort((a, b) => (a.label || "").localeCompare(b.label || ""));
+			else sortedFiles.sort((a, b) => (b.label || "").localeCompare(a.label || ""));
+		}
+		if (orderby === "definition") {
+			if (order === "desc") sortedFiles.reverse();
+		}
+		return sortedFiles;
+	}
+	/**
+	* Renders the thumbnail of the group using a provided renderer function.
+	* This method automatically renders the necessary hierarchy of isolated providers of the registry-provider, group-provider, and file-provider. The renderer function can use all webcomponents intended for nested usage within the file-provider context.
+	* All providers are rendered with `display: contents;` style and everything will be cleared automatically whenever whenever the rendered webcomponents are removed from the DOM.
+	*/
+	renderGroupThumbnail(renderer) {
+		if (!this._previewFile) return lit_html_js.nothing;
+		const registrySlug = this.slug + "_thumbnail_registry";
+		const previewFile = this._previewFile;
+		const style = (0, lit_directives_style_map_js.styleMap)(StructureGroupManager.INVISIBLE_ELEMENT_STYLE_MAP);
+		return (0, lit_directives_keyed_js.keyed)(`${registrySlug}:${previewFile.thermalUrl}`, lit_html_js.html`<registry-provider
+                registry-slug="${registrySlug}"
+                .autoclear=${true}
+                style=${style}
+            >
+
+                ${this.renderThisGroupProvider(() => lit_html_js.html`<file-provider
+                        thermal=${previewFile.thermalUrl}
+                        visible=${(0, lit_directives_if_defined_js.ifDefined)(previewFile.visibleUrl)}
+                        label=${(0, lit_directives_if_defined_js.ifDefined)(previewFile.label)}
+                        style=${style}
+                    >
+                        ${renderer(this, previewFile)}
+                    </file-provider>`, true)}
+
+            </registry-provider>`);
+	}
+	/** Renders the list of files using the provided renderer function */
+	renderFilesWrappedInFileProviders(renderer) {
+		if (!this._sortedFiles || !this._sortedFiles.length) return lit_html_js.nothing;
+		const style = (0, lit_directives_style_map_js.styleMap)(StructureGroupManager.INVISIBLE_ELEMENT_STYLE_MAP);
+		return (0, lit_directives_repeat_js.repeat)(this._sortedFiles, (file) => file.thermalUrl, (file) => lit_html_js.html`<file-provider
+            thermal=${file.thermalUrl}
+            visible=${(0, lit_directives_if_defined_js.ifDefined)(file.visibleUrl)}
+            label=${(0, lit_directives_if_defined_js.ifDefined)(file.label)}
+            style=${style}
+        >
+            ${renderer(file)}
+        </file-provider>`);
+	}
+	renderThisGroupProvider(contentRenderer, autoclear = true, inlineStyles) {
+		const mergedStyle = {
+			...StructureGroupManager.INVISIBLE_ELEMENT_STYLE_MAP,
+			...inlineStyles
+		};
+		const styles = (0, lit_directives_style_map_js.styleMap)(mergedStyle);
+		return (0, lit_directives_keyed_js.keyed)(this._revision, lit_html_js.html`<group-provider
+            group-slug=${(0, lit_directives_if_defined_js.ifDefined)(this.slug)}
+            ?autoclear-group=${autoclear}
+            style=${styles}
+        >
+            ${contentRenderer(this)}
+        </group-provider>`);
+	}
+};
+// src/structure/StrucureRegistryManager.ts
+var StructureRegistryManager = class StructureRegistryManager {
+	/** Number of currently tracked group managers */
+	get numGroups() {
+		return this._orderedGroupManagers.length;
+	}
+	static {
+		this.OBSERVER_PROPS = {
+			childList: true,
+			subtree: false
+		};
+	}
+	constructor(_renderRoot, _registryDefinitionElement) {
+		this._renderRoot = _renderRoot;
+		this._registryDefinitionElement = _registryDefinitionElement;
+		this._map = /* @__PURE__ */ new Map();
+		this._orderedGroupManagers = [];
+		this.rescanGroupsDefinitions();
+		this._registryMutationObserver = new MutationObserver(() => {
+			this.rescanGroupsDefinitions();
+		});
+		this._registryMutationObserver.observe(this._registryDefinitionElement, StructureRegistryManager.OBSERVER_PROPS);
+		this._cachedOnConnectCallback = this._onRootConnected.bind(this);
+		this._cachedOnDisconnectCallback = this._onRootDisconnected.bind(this);
+		this._renderRoot.onConnect.add(this._renderRoot.UUID + "__structure_registry", this._cachedOnConnectCallback);
+		this._renderRoot.onDisconnect.add(this._renderRoot.UUID + "__structure_registry", this._cachedOnDisconnectCallback);
+	}
+	static fromElement(renderRoot, registryDefinitionElement) {
+		return new StructureRegistryManager(renderRoot, registryDefinitionElement);
+	}
+	_onRootConnected() {
+		this.rescanGroupsDefinitions();
+		this._registryMutationObserver.observe(this._registryDefinitionElement, StructureRegistryManager.OBSERVER_PROPS);
+	}
+	_onRootDisconnected() {
+		for (const groupManager of this._map.values()) groupManager.beforeDelete();
+		this._map.clear();
+		this._orderedGroupManagers.length = 0;
+		this._registryMutationObserver.disconnect();
+	}
+	rescanGroupsDefinitions() {
+		const groupDefinitionElements = StructureExtractor.getSlottedGroupElements(this._registryDefinitionElement);
+		const existingGroupDefinitionElements = new Set(this._map.keys());
+		for (const groupDefinitionElement of groupDefinitionElements) {
+			if (existingGroupDefinitionElements.has(groupDefinitionElement)) {
+				existingGroupDefinitionElements.delete(groupDefinitionElement);
+				continue;
+			}
+			const groupManager = StructureGroupManager.fromElement(this._renderRoot, groupDefinitionElement);
+			if (groupManager) this._map.set(groupDefinitionElement, groupManager);
+		}
+		for (const obsoleteElement of existingGroupDefinitionElements) {
+			const groupManager = this._map.get(obsoleteElement);
+			if (groupManager) groupManager.beforeDelete();
+			this._map.delete(obsoleteElement);
+		}
+		const nextOrderedGroupManagers = groupDefinitionElements.map((element) => this._map.get(element)).filter((manager) => manager !== void 0);
+		if (nextOrderedGroupManagers.length !== this._orderedGroupManagers.length || nextOrderedGroupManagers.some((manager, index) => manager !== this._orderedGroupManagers[index])) {
+			this._orderedGroupManagers = nextOrderedGroupManagers;
+			this.requestRootUpdate();
+			this._renderRoot.log("Registry ordered group managers changed", this._map);
+		}
+	}
+	requestRootUpdate() {
+		this._renderRoot.requestUpdate();
+	}
+	forEveryOrderedGroupManager(callback) {
+		for (const groupManager of this._orderedGroupManagers) callback(groupManager);
+	}
+	mapOrderedManagers(callback) {
+		return this._orderedGroupManagers.map(callback);
+	}
+};
+// src/apps/ThermalRegistryApp.ts
+var ThermalRegistryAppElement = class extends AbstractApp {
+	constructor(..._args) {
+		super(..._args);
+		this.managerController = new ManagerController(this);
+		this.advancedPalettes = false;
+		this.smoothThermograms = false;
+		this.smoothGraph = false;
+		this.tool = "inspect";
+		this.registryController = new RegistryController(this);
+		this.appState = "registry";
+	}
+	static {
+		this.properties = {
+			...AbstractApp.properties,
+			...ManagerController.HOST_PROPERTIES,
+			...RegistryController.HOST_PROPERTIES
+		};
+	}
+	connectedCallback() {
+		super.connectedCallback();
+		if (!this.structureRegistryManager) this.structureRegistryManager = StructureRegistryManager.fromElement(this, this);
+	}
+	static {
+		this.styles = lit.css`
+    
+        :host {
+
+            font-family: var(--thermal-font-family);
+            font-size: var(--thermal-fs);
+
+        }
+
+        .editor {
+
+            &.editor--content {
+                padding-left: 3em;
+            }
+
+            &.editor--toolbar {
+                display: flex;
+                align-items: center;
+                gap: .5em;
+                width: 100%;
+
+                manager-tool-bar {
+                    display: block;
+                    width: 2em;
+                    height: 2em;
+                }
+
+                .thermal-scale {
+                    flex-grow: 1;
+                }
+            }
+
+        }
+
+
+        .list {
+            display: grid;
+            gap: .5em;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+
+        .detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: .5em;
+        }
+
+        .thumbnail {
+
+            border-radius: var(--thermal-radius) var(--thermal-radius) 0 0;
+            border-color: var(--thermal-slate);
+            border-style: solid;
+            border-width: var(--thermal-border-width);
+
+            background-color: red;
+
+            overflow: hidden;
+
+            cursor: pointer;
+
+            header {
+
+                background-color: var(--thermal-background);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: .5em;
+
+                .label {
+                    padding: .5em;
+                    flex-grow: 1;
+                    display: flex;
+                    align-items: center;
+                    gap: .5em;
+
+                    thermal-icon {
+                        display: inline-block;
+                        width: 1em;
+                        height: 1em;
+                    }
+                }
+
+                .buttons {
+                    display: flex;
+                    gap: .5em;
+                    padding-right: .5em;
+                }
+
+            }
+
+            file-canvas {
+                display: block;
+                margin: 0;
+                padding: 0;
+            }
+
+            &.group {
+
+            }
+
+            &.file {
+
+            }
+
+        }
+
+        .count {
+
+            display: inline-flex;
+            align-items: center;
+            gap: .25em;
+            opacity: .6;
+
+            thermal-icon {
+                width: 1em;
+                height: 1em;
+                display: inline-block;
+            }
+
+        }
+
+        
+    
+    `;
+	}
+	navigateToGroup(definition) {
+		this.clearRouteRange();
+		this._activeGroup = definition;
+		this._activeFile = void 0;
+		this.appState = "group";
+	}
+	navigateToFile(file) {
+		this.clearRouteRange();
+		this._activeFile = file;
+		this.appState = "file";
+	}
+	navigateBackFromFileToGroup() {
+		this.clearRouteRange();
+		this._activeFile = void 0;
+		this.appState = "group";
+	}
+	navigateBackFromGroupToHome() {
+		this.clearRouteRange();
+		this._activeGroup = void 0;
+		this.appState = "registry";
+	}
+	clearRouteRange() {
+		this.registryObject?.range.imposeRange(void 0);
+	}
+	renderGroupThumbnail(definition) {
+		return this.renderThumbnail("group", "folder", "outline", () => lit_static_html_js.html`<div>${definition.label}</div>`, () => this.renderGroupFileCount(definition), () => this.navigateToGroup(definition));
+	}
+	renderThumbnail(scopeClass, icon, iconStyle, labelRenderer, buttonsRenderer, onClick, onEnter, onLeave) {
+		const classes = {
+			thumbnail: true,
+			[scopeClass]: true
+		};
+		const buttons = buttonsRenderer ? lit_static_html_js.html`<nav class="buttons">${buttonsRenderer()}</nav>` : lit.nothing;
+		const onEnterHandler = () => {
+			console.log("mouseenter");
+			onEnter?.();
+			this.requestUpdate();
+		};
+		const onLeaveHandler = () => {
+			console.log("mouseleave");
+			onLeave?.();
+			this.requestUpdate();
+		};
+		return lit_static_html_js.html`<div 
+            class=${(0, lit_directives_class_map_js.classMap)(classes)}
+            @mouseenter=${onEnterHandler}
+            @mouseleave=${onLeaveHandler}
+            @focus=${onEnterHandler}
+            @blur=${onLeaveHandler}
+        >
+            <header>
+                <div 
+                    class="label"
+                    @click=${onClick}
+                >
+                    <thermal-icon
+                        icon=${icon}
+                        variant=${iconStyle}
+                        style="width: 1em; height: 1em;"
+                    ></thermal-icon>
+                    ${labelRenderer()}
+                </div>
+                ${buttons}
+            </header>
+            <file-canvas
+                @click=${onClick}
+            ></file-canvas>
+        </div>`;
+	}
+	renderContentFile() {
+		return this.renderEditor(lit_static_html_js.html`<div class="detail">
+            <div>
+                <file-canvas></file-canvas>
+                <file-timeline></file-timeline>
+            </div>
+            <file-analysis-complex></file-analysis-complex>
+        </div>`);
+	}
+	renderContentGroup(group) {
+		return this.renderEditor(lit_static_html_js.html`<div class="list">
+            ${group.renderFilesWrappedInFileProviders((file) => {
+			return this.renderThumbnail("file", "image", "outline", () => lit_static_html_js.html`<file-label></file-label>`, () => lit_static_html_js.html`<file-info-button size="sm">
+                    <thermal-btn 
+                        slot="invoker" 
+                        size="sm" 
+                        variant="background" 
+                        icon="info" 
+                        iconStyle="outline"
+                        plain
+                        tooltip="Information about the file"
+                    ></thermal-btn>
+                </file-info-button>`, () => this.navigateToFile(file));
+		})}
+        </div>`);
+	}
+	renderContentRegistry() {
+		return lit_static_html_js.html`<div class="list">
+            ${(0, lit_directives_repeat_js.repeat)(this.structureRegistryManager.mapOrderedManagers((group) => group), (group) => group, (group) => group.renderGroupThumbnail(this.renderGroupThumbnail.bind(this)))}
+        </div>`;
+	}
+	renderEditor(content) {
+		return lit_static_html_js.html`
+        <div class="editor editor--toolbar" slot="pre">
+            <manager-tool-bar></manager-tool-bar>
+            <manager-palette-dropdown></manager-palette-dropdown>
+            <registry-range-form></registry-range-form>
+            <div class="thermal-scale">
+                <registry-histogram expandable height="20px"></registry-histogram>
+                <registry-range-slider></registry-range-slider>
+                <registry-ticks-bar></registry-ticks-bar>
+            </div>
+        </div>
+        <div class="editor editor--content">
+            ${content}
+        </div>
+        `;
+	}
+	getGroupSlug(groupManager, scope, file) {
+		const items = [groupManager.slug, scope];
+		if (file) items.push(file.thermalUrl);
+		return items.join("__");
+	}
+	appWrappersFn() {
+		let routeKey = this.appState;
+		if (this.appState === "file" && this._activeGroup && this._activeFile) routeKey = this.getGroupSlug(this._activeGroup, "detail", this._activeFile);
+		else if (this.appState === "group" && this._activeGroup) routeKey = this.getGroupSlug(this._activeGroup, "list");
+		if (this.appState === "file" && this._activeGroup && this._activeFile) return (content) => (0, lit_directives_keyed_js.keyed)(routeKey, lit_static_html_js.html`<group-provider
+                group-slug=${this.getGroupSlug(this._activeGroup, "detail", this._activeFile)}
+                autoclear-group
+                style="display: contents;"
+            >
+                <file-provider
+                    thermal=${this._activeFile.thermalUrl}
+                    visible=${(0, lit_directives_if_defined_js.ifDefined)(this._activeFile.visibleUrl)}
+                    label=${(0, lit_directives_if_defined_js.ifDefined)(this._activeFile.label)}
+                    style="display: contents;"
+                >
+                    ${content}
+                </file-provider>
+            </group-provider>`);
+		else if (this.appState === "group" && this._activeGroup) return (content) => (0, lit_directives_keyed_js.keyed)(routeKey, lit_static_html_js.html`<group-provider
+                group-slug=${this.getGroupSlug(this._activeGroup, "list")}
+                autoclear-group
+                style="display: contents;"
+            >
+                ${content}
+            </group-provider>`);
+		return (content) => (0, lit_directives_keyed_js.keyed)(routeKey, content);
+	}
+	renderContentful(fileDetailRenderer, groupDetailRenderer, registryRenderer, errorOrLoadingRenderer) {
+		if (this.appState === "file" && this._activeFile && this._activeGroup) return fileDetailRenderer(this._activeGroup, this._activeFile);
+		else if (this.appState === "group" && this._activeGroup) return groupDetailRenderer(this._activeGroup);
+		else if (this.appState === "registry") return registryRenderer();
+		return errorOrLoadingRenderer();
+	}
+	renderNavigationChunkGroup(group) {
+		let variant = "background";
+		let tooltip = "Aktuálně zobrazená složka";
+		let interactive = false;
+		let callback = void 0;
+		if (this.appState === "file") {
+			variant = "default";
+			tooltip = `Zpět do složky '${group.label ?? group.slug}'.`;
+			interactive = true;
+			callback = () => this.navigateBackFromFileToGroup();
+		}
+		return lit_static_html_js.html`<thermal-btn
+            icon="folder"
+            iconStyle="micro"
+            variant=${variant}
+            tooltip=${tooltip}
+            slot="bar-pre"
+            ?interactive=${interactive}
+            @click=${callback}
+        >
+            ${group.label ?? group.slug}
+            ${this.renderGroupFileCount(group)}
+        </thermal-btn>`;
+	}
+	renderGroupFileCount(group) {
+		return this.renderCount(group.files.length, "image", "micro");
+	}
+	renderRegistryFolderCount() {
+		return this.renderCount(this.structureRegistryManager.numGroups, "folder", "micro");
+	}
+	renderCount(count, icon, iconStyle) {
+		return lit_static_html_js.html`<span class="count">
+            ${count}x
+            <thermal-icon icon=${icon} variant=${iconStyle}></thermal-icon>
+        </span>`;
+	}
+	renderSeparator() {
+		return lit_static_html_js.html`<thermal-icon
+            icon="right"
+            variant="micro"
+            style="width: 1em; height: 1em;"
+            slot="bar-pre"
+        ></thermal-icon>`;
+	}
+	renderNavigationChunkBackButton() {
+		if (this.appState !== "group" && this.appState !== "file") return lit.nothing;
+		let callback = () => {};
+		let tooltip = void 0;
+		if (this.appState == "group") {
+			callback = () => this.navigateBackFromGroupToHome();
+			tooltip = "Zpět na seznam všech složek";
+		} else if (this.appState == "file") {
+			callback = () => this.navigateBackFromFileToGroup();
+			tooltip = `Zpět do složky '${this._activeGroup?.label ?? this._activeGroup?.slug}'.`;
+		}
+		return lit_static_html_js.html`<thermal-btn
+            variant="foreground"
+            tooltip=${(0, lit_directives_if_defined_js.ifDefined)(tooltip)}
+            @click=${callback}
+            slot="bar-pre"
+            icon="close"
+            iconStyle="micro"
+        >${this.t("close")}</thermal-btn>`;
+	}
+	renderNavigationChunkFile() {
+		return lit_static_html_js.html`<thermal-btn
+            icon="image"
+            iconStyle="micro"
+            variant="background"
+            tooltip="Aktuálně zobrazený soubor"
+            slot="bar-pre"
+        >
+            <file-label></file-label>
+        </thermal-btn>`;
+	}
+	renderFile(group, file) {
+		return [
+			this.renderSeparator(),
+			this.renderNavigationChunkGroup(group),
+			this.renderSeparator(),
+			this.renderNavigationChunkFile(),
+			this.renderNavigationChunkBackButton(),
+			lit_static_html_js.html`<file-download-dropdown slot="bar-pre"></file-download-dropdown>`,
+			file.visibleUrl ? lit_static_html_js.html`<registry-opacity-slider slot="bar-pre"></registry-opacity-slider>` : lit.nothing,
+			lit_static_html_js.html`<file-info-button slot="bar-pre">Informace o souboru</file-info-button>`,
+			this.renderContentFile()
+		];
+	}
+	renderGroup(group) {
+		return [
+			this.renderSeparator(),
+			this.renderNavigationChunkGroup(group),
+			this.renderNavigationChunkBackButton(),
+			lit_static_html_js.html`<group-download-dropdown slot="bar-pre"></group-download-dropdown>`,
+			group.files.some((file) => Boolean(file.visibleUrl)) ? lit_static_html_js.html`<registry-opacity-slider slot="bar-pre"></registry-opacity-slider>` : lit.nothing,
+			this.renderContentGroup(group)
+		];
+	}
+	renderRegistry() {
+		return this.renderContentRegistry();
+	}
+	renderRoutedContent() {
+		return this.renderContentful(this.renderFile.bind(this), this.renderGroup.bind(this), this.renderRegistry.bind(this), () => lit.nothing);
+	}
+	renderLabel() {
+		const label = this.label ?? "IR file collection";
+		if (this.appState === "registry") return lit_static_html_js.html`<thermal-btn
+                slot="label"
+                variant="background"
+                icon="folder"
+                iconStyle="micro"
+                non-interactive
+            >
+                ${label}
+                ${this.renderRegistryFolderCount()}
+            </thermal-btn>`;
+		const options = this.structureRegistryManager.mapOrderedManagers((group) => lit_static_html_js.html`<thermal-btn 
+            icon="folder"
+            iconStyle="micro"
+            variant=${this._activeGroup && this._activeGroup.slug === group.slug ? "background" : "default"}
+            slot="option"
+            align="left"
+            @click=${() => this.navigateToGroup(group)}
+        >
+            ${group.label ?? group.slug}
+            ${this.renderGroupFileCount(group)}
+        </thermal-btn>`);
+		return lit_static_html_js.html`<thermal-dropdown 
+            slot="label"
+            variant="default"
+            icon="folder"
+            iconStyle="micro"
+        >
+            <span slot="invoker">
+                ${label}
+                ${this.renderRegistryFolderCount()}
+            </span>
+
+            <thermal-btn
+                slot="option"
+                variant="foreground"
+                align="left"
+                icon="left"
+                iconStyle="outline"
+                @click=${() => this.navigateBackFromGroupToHome()}
+            >Show all folders</thermal-btn>
+
+            ${options}
+        </thermal-dropdown>`;
+	}
+	render() {
+		const label = this.label ?? "Radiometric files collection";
+		let labelTooltip = void 0;
+		let labelVariant = "background";
+		let labelCallback = void 0;
+		if (this.appState === "group" && this._activeGroup || this.appState === "file" && this._activeFile) {
+			labelVariant = "default";
+			labelCallback = () => this.navigateBackFromGroupToHome();
+			labelTooltip = "Zpět na všechny složky";
+		}
+		return this.appWrappersFn()(lit_static_html_js.html`<thermal-app
+            label=${label}
+            labelVariant=${(0, lit_directives_if_defined_js.ifDefined)(labelVariant)}
+            .onlabel=${labelCallback}
+            labelIcon="folder"
+            labelIconStyle="outline"
+            labelTooltip=${(0, lit_directives_if_defined_js.ifDefined)(labelTooltip)}
+        >
+
+            ${this.renderLabel()}
+
+            ${this.renderRoutedContent()}
+
+        </thermal-app>`);
+	}
+};
+__decorate([(0, lit_decorators_property_js.property)({
+	type: String,
+	reflect: true,
+	attribute: "label"
+}), __decorateMetadata("design:type", String)], ThermalRegistryAppElement.prototype, "label", void 0);
+__decorate([(0, lit_decorators_property_js.property)({
+	type: String,
+	reflect: true,
+	attribute: "app-state"
+}), __decorateMetadata("design:type", String)], ThermalRegistryAppElement.prototype, "appState", void 0);
+__decorate([(0, lit_decorators_js.state)(), __decorateMetadata("design:type", Object)], ThermalRegistryAppElement.prototype, "_activeGroup", void 0);
+__decorate([(0, lit_decorators_js.state)(), __decorateMetadata("design:type", Object)], ThermalRegistryAppElement.prototype, "_activeFile", void 0);
 // src/apps/ThermalSlottedApp.ts
 /**
 * Places left and right slot content beside the canvas, sized to their content.
@@ -19926,9 +20761,7 @@ var SingleVideoExportLayoutDirective = class extends lit_directive_js.Directive 
         </div>`;
 	}
 	renderMainContent(props) {
-		const content = [lit.html`<file-canvas
-                .prefers-gpu=${false}
-            ></file-canvas>`];
+		const content = [lit.html`<file-canvas disable-gpu></file-canvas>`];
 		if (props.hasTimeline) content.push(lit.html`<file-timeline hasplaybutton="false"></file-timeline>`);
 		return lit.html`<div>
             ${content}
@@ -20832,7 +21665,8 @@ const elementsApplications = {
 	"thermal-dropin-app": ThermalDropinAppElement,
 	"thermal-file-app": ThermalFileAppElement,
 	"thermal-group-app": ThermalGroupAppElement,
-	"thermal-simple-app": ThermalSlottedAppElement
+	"thermal-simple-app": ThermalSlottedAppElement,
+	"thermal-registry-app": ThermalRegistryAppElement
 };
 /** 
 * All the webcomponents from the @labirthermal/webcomponents package in a list for the purpose of its registration in `defineAllWebcomponents`.

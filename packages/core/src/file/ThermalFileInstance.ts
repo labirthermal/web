@@ -268,7 +268,7 @@ export class ThermalFileInstance extends AbstractThermalFile {
 
             const container = this.dom.root;
             this.unmountFromDom();
-            this.mountToDom(container);
+            await this.mountToDom(container);
 
         }
 

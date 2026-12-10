@@ -127,7 +127,7 @@ export abstract class AbstractThermalFile extends BaseStructureObject {
     private _preferWebGl: boolean = true;
     public get preferWebGl() { return this._preferWebGl; }
 
-    public switchToCPURenderer(): void {
+    public async switchToCPURenderer(): Promise<void> {
 
         if (this.renderer instanceof CpuRenderer) {
             return;
@@ -139,11 +139,12 @@ export abstract class AbstractThermalFile extends BaseStructureObject {
 
         this.unmountFromDom();
 
-        this.mountToDom(container!);
-
+    
         this.renderer = new CpuRenderer(this, this.dom!.canvasLayer!.canvas);
 
         this.renderer.init();
+
+        await this.mountToDom(container!);
 
     }
 
@@ -242,7 +243,9 @@ export abstract class AbstractThermalFile extends BaseStructureObject {
         if (this._preferWebGl === true) {
 
             // Check if WebGL2 is available
-            const gl = canvas.getContext('webgl2');
+            const gl = canvas.getContext('webgl2', {
+                preserveDrawingBuffer: true
+            });
             if (gl) {
                 return new GlRenderer(this, canvas);
             }
@@ -255,11 +258,11 @@ export abstract class AbstractThermalFile extends BaseStructureObject {
 
 
 
-    public mountToDom(
+    public async mountToDom(
         container: HTMLDivElement,
         /** Optionally disable renderer initialization for the purpose of tests */
         initialiseRenderer: boolean = true
-    ): void {
+    ): Promise<void> {
 
         // Delete any existing DOM binding
         if (this._dom !== undefined) {
@@ -274,7 +277,7 @@ export abstract class AbstractThermalFile extends BaseStructureObject {
 
         if (initialiseRenderer) {
             this.renderer = this.rendererFactory(this._dom.canvasLayer!.canvas);
-            this.renderer.init();
+            await this.renderer.init();
         }
 
         this._dom.hydrate();

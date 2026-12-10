@@ -426,6 +426,43 @@ describe("FileAnalysisTable", () => {
         row.remove();
     });
 
+    it("reflects disable-gpu and remounts with the corresponding renderer preference", async () => {
+        const canvas = new FileCanvasElement();
+        const preferences: boolean[] = [];
+        const mount = vi.spyOn(instance, "mountToDom").mockImplementation(() => {
+            preferences.push(instance.preferWebGl);
+        });
+        const unmount = vi.spyOn(instance, "unmountFromDom").mockImplementation(() => {});
+        vi.spyOn(instance, "draw").mockResolvedValue(undefined);
+
+        expect(canvas.disableGPU).toBe(false);
+        expect(canvas.hasAttribute("disable-gpu")).toBe(false);
+        provider.append(canvas);
+        await canvas.updateComplete;
+        expect(preferences).toEqual([true]);
+
+        canvas.setAttribute("disable-gpu", "false");
+        await canvas.updateComplete;
+        expect(canvas.disableGPU).toBe(true);
+        expect(preferences).toEqual([true, false]);
+        expect(unmount).toHaveBeenCalledTimes(1);
+
+        canvas.disableGPU = false;
+        await canvas.updateComplete;
+        expect(canvas.hasAttribute("disable-gpu")).toBe(false);
+        expect(preferences).toEqual([true, false, true]);
+        expect(mount).toHaveBeenCalledTimes(3);
+
+        canvas.disableGPU = true;
+        await canvas.updateComplete;
+        expect(canvas.hasAttribute("disable-gpu")).toBe(true);
+        canvas.removeAttribute("disable-gpu");
+        await canvas.updateComplete;
+        expect(canvas.disableGPU).toBe(false);
+        expect(preferences).toEqual([true, false, true, false, true]);
+        canvas.remove();
+    });
+
     it("publishes loading independently of the old file and supplies it to late consumers", async () => {
         const canvas = new FileCanvasElement();
         const mount = vi.spyOn(instance, "mountToDom").mockImplementation(() => {});
@@ -459,20 +496,20 @@ describe("FileAnalysisTable", () => {
         expect(canvas.shadowRoot?.querySelector(".is-success")).not.toBeNull();
 
         draw.mockClear();
-        canvas.prefersGpu = false;
+        canvas.disableGPU = true;
         expect(await canvas.updateComplete).toBe(true);
         expect(draw).toHaveBeenCalledTimes(1);
         canvas.remove();
         expect(unmount).toHaveBeenCalled();
         provider.append(canvas);
         expect(await canvas.updateComplete).toBe(true);
-        expect(mount).toHaveBeenCalledTimes(3);
+        expect(mount).toHaveBeenCalledTimes(4);
         canvas.remove();
     });
 
     it("preserves Lit child parts across real canvas mounting, replacement and reconnect", async () => {
         const canvas = new FileCanvasElement();
-        canvas.prefersGpu = false;
+        canvas.disableGPU = true;
         vi.spyOn(instance, "draw").mockResolvedValue(undefined);
         provider.append(canvas);
         await settle();

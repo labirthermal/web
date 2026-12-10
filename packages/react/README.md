@@ -93,7 +93,7 @@ or another HTTP server. Cross-origin URLs require suitable CORS headers.
 **React component parameters are the same as the underlying webcomponents'
 JavaScript properties.** Use camelCase property names rather than HTML attribute
 names: for example, `filesString`, `managerSlug`, `showFullscreen` and
-`prefersGpu`. Pass booleans, arrays and objects as JavaScript values.
+`disableGPU`. Pass booleans, arrays and objects as JavaScript values.
 
 The [webcomponents reference](https://labirthermal.github.io/web/webcomponents/)
 documents the underlying behavior, provider requirements, slots and configuration.
