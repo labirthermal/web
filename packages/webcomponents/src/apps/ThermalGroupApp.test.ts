@@ -86,7 +86,7 @@ describe("ThermalGroupApp", () => {
         expect(root.querySelector("file-analysis-complex")).not.toBeNull();
         expect(root.querySelector("file-provider")).toBeNull();
         expect(root.querySelector('[icon="trash"]')).toBeNull();
-        expect(root.querySelector('[icon="back"]')?.parentElement?.getAttribute("slot")).toBe("bar-header");
+        expect(root.querySelector('[icon="back"]')?.getAttribute("slot")).toBe("bar-pre");
         root.querySelector<HTMLElement>('[icon="back"]')!.click();
         await settle(host);
 
