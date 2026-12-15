@@ -19,29 +19,6 @@ import './style.scss';
  */
 import Edit from './edit';
 import metadata from './block.json';
-import { createLibScriptElement } from '../utils/libScriptElement';
-
-
-/**
- * Load the external JS library for webcomponents
- * 
- * Uses ESM variant of the file downloaded from JSfiddle.
- * 
- * @todo Export ESM build right from @labir/embed
- */
-const loadExternalLibrary = () => {
-
-	const el = createLibScriptElement( document );
-
-	document.head.appendChild( el );
-
-}
-
-loadExternalLibrary();
-
-
-
-
 
 /**
  * Every block starts by registering a new block type definition.

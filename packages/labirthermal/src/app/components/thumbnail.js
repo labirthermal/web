@@ -44,6 +44,8 @@ export default function Thumbnail({
 
         const controller = node.fileController;
 
+        console.log(node);
+
         const onSuccess = instance => {
             setFileName(instance.fileName);
             setFileType(instance.reader.parser.name);

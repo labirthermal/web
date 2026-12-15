@@ -1,5 +1,5 @@
 {
-	"name": "thermal-display",
+	"name": "labirthermal",
 	"version": "2.0.4",
 	"author": "Jan Jáchim <jachim@ntc.zcu.cz>",
 	"description": "A Wordpress integration of @labirthermal/webcomponents.",
@@ -23,7 +23,7 @@
 		"build",
 		"assets",
 		"lib",
-		"thermal-display.php",
+		"labirthermal.php",
 		"languages"
 	],
 	"dependencies": {

@@ -62,15 +62,6 @@ export default defineConfig({
                     name: "closeBundle",
                     closeBundle() {
 
-                        /** Job 1: Copy IIFE into WP package */
-
-                        fs.copyFileSync(
-                            path.resolve("./dist/iife/embed.iife.js"),
-                            path.resolve("../thermal-display/assets/embed.iife.js")
-                        );
-
-                        console.log("IIFE build: @labirthermal/webcomponents build copied into @labir/wordpress");
-
                     }
                 },
 

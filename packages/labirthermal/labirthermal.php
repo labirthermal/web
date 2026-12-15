@@ -4,14 +4,14 @@
  * Description:       Collection of blocks displaying various formats of IR images and recordings in interactive editors.
  * Requires at least: 6.6
  * Requires PHP:      7.2
- * Version:           1.3.5
+ * Version:           2.0.4
  * Author:            Jan Jáchim, University of West Bohemia in Pilsen
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       labirthermal
  * Domain Path:       /languages
  *
- * @package ThermalDisplay
+ * @package Labirthermal
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -21,25 +21,35 @@ if ( ! defined( 'ABSPATH' ) ) {
 require( __DIR__ . '/lib/dependencies.php' );
 require( __DIR__ . '/lib/uploads.php' );
 
-/**
- * Load the textdomain for frontend and backend
- */
-add_action( 'init', 'labirthermal_textromain' );
-function labirthermal_textromain() {
-	load_plugin_textdomain( 'labirthermal', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' ); 
+if ( ! function_exists( 'labirthermal_load_textdomain' ) ) {
+	/**
+	 * Load the textdomain for frontend and backend.
+	 */
+	function labirthermal_load_textdomain() {
+		load_plugin_textdomain( 'labirthermal', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+
+	add_action( 'init', 'labirthermal_load_textdomain' );
 }
 
-/**
- * Load the textdomain for wordpress.org
- */
-function labirthermal_i18n_textdomain( $mofile, $domain ) {
-	if ( 'labirthermal' === $domain && false !== strpos( $mofile, WP_LANG_DIR . '/plugins/' ) ) {
-		$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
-		$mofile = WP_PLUGIN_DIR . '/' . dirname( plugin_basename( __FILE__ ) ) . '/languages/' . $domain . '-' . $locale . '.mo';
+if ( ! function_exists( 'labirthermal_i18n_textdomain' ) ) {
+	/**
+	 * Load translations bundled with this plugin instead of WordPress.org language packs.
+	 *
+	 * @param string $mofile Path to the translation file.
+	 * @param string $domain Text domain.
+	 * @return string
+	 */
+	function labirthermal_i18n_textdomain( $mofile, $domain ) {
+		if ( 'labirthermal' === $domain && false !== strpos( $mofile, WP_LANG_DIR . '/plugins/' ) ) {
+			$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
+			$mofile = WP_PLUGIN_DIR . '/' . dirname( plugin_basename( __FILE__ ) ) . '/languages/' . $domain . '-' . $locale . '.mo';
+		}
+		return $mofile;
 	}
-	return $mofile;
+
+	add_filter( 'load_textdomain_mofile', 'labirthermal_i18n_textdomain', 10, 2 );
 }
-add_filter( 'load_textdomain_mofile', 'labirthermal_i18n_textdomain', 10, 2 );
 
 
 /**
@@ -64,13 +74,16 @@ add_filter( 'block_categories_all' , function( $categories ) {
  *
  * @see https://developer.wordpress.org/reference/functions/register_block_type/
  */
-function labirthermal_display_init_blocks() {
-	register_block_type( __DIR__ . '/build/wind-chill' );
-	register_block_type( __DIR__ . '/build/app' );
-	register_block_type( __DIR__ . '/build/group' );
-	register_block_type( __DIR__ . '/build/dropin' );
+if ( ! function_exists( 'labirthermal_display_init_blocks' ) ) {
+	function labirthermal_display_init_blocks() {
+		register_block_type( __DIR__ . '/build/wind-chill' );
+		register_block_type( __DIR__ . '/build/app' );
+		register_block_type( __DIR__ . '/build/group' );
+		register_block_type( __DIR__ . '/build/dropin' );
+	}
+
+	add_action( 'init', 'labirthermal_display_init_blocks' );
 }
-add_action( 'init', 'labirthermal_display_init_blocks' );
 
 
 

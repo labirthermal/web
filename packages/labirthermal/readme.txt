@@ -1,69 +1,58 @@
-=== Copyright Date Block ===
+=== LabIR Thermal - IR Files ===
 Contributors:      LabIR Thermal - IR Files Blocks
-Tags:              block
+Tags:              block, infrared, thermal-imaging, thermography
 Tested up to:      6.6
-Stable tag:        0.1.0
+Stable tag:        2.0.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
-Author:             Jan Jáchim
+Author:            Jan Jáchim
 
-Display and analyse IR images in the browser!
+Display and analyse radiometric thermal images and recordings in WordPress.
 
-== Dropin analyser ==
+== Supported file types ==
 
-The dropin block uses thermal-dropin-app. Its editor is split into settings and
-preview components, with a hook for isolated preview managers and Lit boolean
-attributes. The sidebar configures the title, palette, temperature unit, opacity,
-analysis tool, advanced palettes, hover highlighting and smoothing, alongside
-the shared appearance controls.
+* **LabIR Recording (`.lrc`)** — thermal still images and recordings with sequences. Supported by the IR File, IR File Group and Visitor IR File Inspector blocks.
+* **FLIR radiometric JPEG (`.jpg`, `.jpeg`)** — single images containing FLIR thermal data. Supported by the IR File block. Ordinary JPEGs without embedded FLIR radiometric data are not thermal inputs.
+* **Visible-light images** — optional reference images, such as PNG or JPEG, can accompany a thermal file. They are displayed as visual context and are not analysed as thermal data.
 
-Usage statistics are no longer collected. The statistics setting, upload logger,
-REST endpoint, admin page, CSV export and database setup have been removed.
-Existing statistics tables are left untouched; no historical data is deleted.
-Upload events retain file names and sizes, but no longer contain browser or IP data.
+Files are identified by their contents, not only by their filename extension. FLIR sequences and ordinary JPEG photographs are not supported as thermal files.
 
 == Description ==
 
-This is the long description. No limit, and you can use Markdown (as well as in the following sections).
+LabIR Thermal adds four blocks for displaying and analysing infrared files and calculating apparent temperature. The thermal viewers run in the browser; the plugin does not require a separate LabIR account or service.
 
-For backwards compatibility, if this section is missing, the full length of the short description will be used, and
-Markdown parsed.
+The plugin uses the [LabIR Thermal webcomponents](https://labirthermal.github.io/web/webcomponents/). Their source code and this WordPress integration are available in the [LabIR Thermal GitHub repository](https://github.com/labirthermal/web/tree/main/packages/labirthermal). See the [webcomponents documentation in GitHub](https://github.com/labirthermal/web/tree/main/packages/docs/webcomponents) for the component reference.
+
+== Blocks and features ==
+
+* **IR File** (`labirthermal/file`, `<thermal-file-app>`) — displays one LRC file or FLIR radiometric JPEG. Inspect temperatures, change the palette, units and thermal range, play LRC sequences, and use the analysis tools. An optional visible-light image can be shown alongside the thermogram.
+* **IR File Group** (`labirthermal/group`, `<thermal-group-app>`) — displays a collection of LRC files for comparison. Add labels and optional visible-light images, compare files with shared palette and range controls, and analyse individual files.
+* **Visitor IR File Inspector** (`labirthermal/dropin`, `<thermal-dropin-app>`) — lets visitors select or upload their own LRC files for in-browser analysis. Site owners can configure its palette, units, initial tool and appearance.
+* **Wind Chill Calculator** (`labirthermal/wind-chill`, `<apparent-temperature-aat>`) — calculates Australian Apparent Temperature from air temperature, wind speed and relative humidity.
+
+Depending on the block, controls include colour palettes, Celsius/Fahrenheit/Kelvin units, thermal range, playback, point and area analysis, graphs, smoothing and fullscreen display.
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
-
-e.g.
-
-1. Upload the plugin files to the `/wp-content/plugins/copyright-date-block` directory, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the 'Plugins' screen in WordPress
-
+1. Install the plugin through **Plugins > Add New Plugin > Upload Plugin**, or upload the plugin folder to `/wp-content/plugins/`.
+2. Activate **LabIR Thermal - IR Files** through the **Plugins** screen.
+3. Add one of the LabIR Thermal blocks in the block editor and configure it in the block settings.
 
 == Frequently Asked Questions ==
 
-= A question that someone might have =
+= Can I use an ordinary JPEG photograph as a thermal file? =
 
-An answer to that question.
+No. JPEG input must contain supported FLIR radiometric data. Ordinary JPEGs can only be used as optional visible-light reference images.
 
-= What about foo bar? =
+= Does the Visitor IR File Inspector accept FLIR JPEG files? =
 
-Answer to foo bar dilemma.
+The Visitor IR File Inspector is for LRC files. Use the IR File block for a single FLIR radiometric JPEG.
 
-== Screenshots ==
+== Licensing ==
 
-1. This screen shot description corresponds to screenshot-1.(png|jpg|jpeg|gif). Note that the screenshot is taken from
-the /assets directory or the directory that contains the stable readme.txt (tags or trunk). Screenshots in the /assets
-directory take precedence. For example, `/assets/screenshot-1.png` would win over `/tags/4.3/screenshot-1.png`
-(or jpg, jpeg, gif).
-2. This is the second screen shot
+The LabIR Thermal core, webcomponents and client packages are MIT licensed. The WordPress plugin distribution also uses GPL-licensed WordPress packages, including `@wordpress/ui`; the complete plugin is therefore distributed as GPL-2.0-or-later. Third-party components retain their respective licenses.
 
 == Changelog ==
 
-= 0.1.0 =
-* Release
-
-== Arbitrary section ==
-
-You may provide arbitrary sections, in the same format as the ones above. This may be of use for extremely complicated
-plugins where more information needs to be conveyed that doesn't fit into the categories of "description" or
-"installation." Arbitrary sections will be shown below the built-in sections outlined above.
+= 2.0.4 =
+* Updated plugin documentation and WordPress integration.

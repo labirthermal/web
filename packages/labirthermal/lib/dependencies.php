@@ -1,83 +1,37 @@
 <?php
 
 /**
- * Registering and enqueuing assets for both admin and frontend
+ * Register and enqueue the frontend webcomponents runtime.
  * 
  * @package Labirthermal
  */
 
-$styles_name = "thermal_display_styles";
-$scripts_name_cjs = "thermal_display_embed_library_cjs";
-$scripts_name_es = "thermal_display_embed_library_es";
-$script_name_iife = "thermal_display_embed_library_iife";
-
-$version = "1.2.69";
-
-
-
+$script_name_iife = "labirthermal_iife_build";
 
 if (! function_exists("labirthermal_display_register_assets")) {
 
     /**
-     * Register assets
-     * 
-     * Uses @labirthermal/webcomponents package copied to the plugins's assets folder.
-     * Once registered, styles may be enqueued separately on frontend and backend
+     * Register the webcomponents runtime.
      */
     function labirthermal_display_register_assets()
     {
 
-        global $styles_name;
-        global $scripts_name_cjs;
-        global $scripts_name_es;
         global $script_name_iife;
-        global $version;
-        global $dev;
 
-        wp_register_script(
-            $scripts_name_cjs,
-            plugin_dir_url(__DIR__) . 'assets/embed.js?v=' . $version,
-            array(),
-            time()
-        );
-
-
-        wp_register_script_module(
-            $scripts_name_es,
-            plugin_dir_url(__DIR__) . 'assets/embed.esm.js?v=' . $version,
-            array(),
-            time()
-        );
-
+        $script_path = plugin_dir_path(__DIR__) . 'assets/labirthermal.iife.js';
         wp_register_script(
             $script_name_iife,
-            plugin_dir_url(__DIR__) . 'assets/labirthermal.iife.js?v=' . $version,
+            plugin_dir_url(__DIR__) . 'assets/labirthermal.iife.js',
             array(),
-            time(),
+            filemtime($script_path),
             [
                 "strategy" => "defer"
             ]
         );
-
-
-
-        wp_register_style(
-            "wp_thermal_display_core_styles",
-            plugin_dir_url(__DIR__) . 'lib/styles.css?v=' . $version,
-            array(),
-            time()
-        );
-
-        wp_enqueue_style("wp_thermal_display_core_styles");
-        wp_enqueue_style($styles_name);
     }
 
     add_action('init', 'labirthermal_display_register_assets');
 }
-
-
-
-
 
 
 if (! function_exists("labirthermal_display_enqueue_frontend_assets")) {
@@ -90,8 +44,6 @@ if (! function_exists("labirthermal_display_enqueue_frontend_assets")) {
 
         global $script_name_iife;
 
-        wp_enqueue_script_module( $script_name_iife );
-
         /** 
          * Need to check whether the current content has blocks from this plugin. 
          * The embed library conflicts somehow with other Wordpress plugins such as Leaflet.
@@ -99,63 +51,34 @@ if (! function_exists("labirthermal_display_enqueue_frontend_assets")) {
         if (
             has_block("labirthermal/file")
             || has_block("labirthermal/group")
-            || has_block("labirthermal/remote-browser")
-            || has_block("labirthermal/remote-group")
             || has_block("labirthermal/wind-chill")
             || has_block( "labirthermal/dropin" )
         ) {
-            global $styles_name;
-            global $scripts_name_es;
-
             wp_enqueue_script( $script_name_iife );
-
-            wp_enqueue_style("thermal_display_wp_styles");
         }
     }
 
     add_action('wp_enqueue_scripts', 'labirthermal_display_enqueue_frontend_assets');
 }
 
-
-
-if (! function_exists("labirthermal_display_enqueue_editor_assets")) {
-
-
+if ( ! function_exists( 'labirthermal_display_set_editor_script_url' ) ) {
     /**
-     * Enqueue editor assets (not content)
-     * 
-     * In this moment, we use only styles. JS shall be added in a different way.
+     * Expose the plugin-local IIFE URL to the block editor.
      */
-    function labirthermal_display_enqueue_editor_assets()
-    {
-
-        global $styles_name;
-        global $scripts_name_es;
-
-        if (is_admin()) {
-
-            wp_enqueue_style($styles_name);
-        }
-    }
-
-    add_action('enqueue_block_assets', 'labirthermal_display_enqueue_editor_assets', 40);
-}
-
-if (! function_exists("labirthermal_display_head")) {
-
-    function labirthermal_display_head()
-    {
-
-    ?>
-
+    function labirthermal_display_set_editor_script_url() {
+        $plugin_file = dirname( __DIR__ ) . '/labirthermal.php';
+        $script_path = plugin_dir_path( __DIR__ ) . 'assets/labirthermal.iife.js';
+        $script_url  = add_query_arg(
+            'ver',
+            filemtime( $script_path ),
+            plugins_url( 'assets/labirthermal.iife.js', $plugin_file )
+        );
+        ?>
         <script>
-            window.thermal_display_script_url = "<?= plugin_dir_url(__DIR__) . 'assets/embed.es.js'; ?>";
+            window.labirthermalScriptUrl = <?php echo wp_json_encode( $script_url ); ?>;
         </script>
-
-    <?php
-
+        <?php
     }
 
-    add_action('admin_head', 'labirthermal_display_head');
-
+    add_action( 'admin_head', 'labirthermal_display_set_editor_script_url', 1 );
 }
