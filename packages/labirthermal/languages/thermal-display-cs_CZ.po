@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"POT-Creation-Date: 2026-11-12 12:36+0100\n"
+"POT-Creation-Date: 2026-12-15 15:28+0100\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -17,74 +17,80 @@ msgstr ""
 "X-Poedit-SearchPath-2: labirthermal.php\n"
 "X-Poedit-SearchPathExcluded-0: build\n"
 
-#: src/app/components/change.js:36 src/app/components/visible.js:45
+#: src/app/components/change.js:37 src/app/components/visible.js:46
 msgid "Change file"
 msgstr "Změnit soubor"
 
-#: src/app/components/change.js:36
+#: src/app/components/change.js:37
 msgid "Upload or select a radiometric file"
 msgstr "Nahrát či vybrat radiometrický soubor"
 
-#: src/app/components/empty.js:28
+#: src/app/components/empty.js:29
 msgid "IR image"
 msgstr "IR soubor"
 
-#: src/app/components/empty.js:29
+#: src/app/components/empty.js:30
 msgid ""
 "Upload or select a thermal file to see an advanced analyser application here."
 msgstr ""
 "Nahrajte či vyberte radiometrický soubor a zde uvidíte pokročilé analytické "
 "rozhraní."
 
-#: src/app/components/empty.js:73
+#: src/app/components/empty.js:74
 msgid "Upload or select a radiometric file (LRC / FLIR JPEG)"
 msgstr "Nahrajte či zvolte radiometrický soubor (LRC / FLIR JPEG)"
 
-#: src/app/components/ms.js:133
+#: src/app/components/ms.js:134
 msgid "Time in MS"
 msgstr "Čas v MS"
 
-#: src/app/components/ms.js:144
+#: src/app/components/ms.js:145
 msgid "Frame number"
 msgstr "Číslo snímku"
 
-#: src/app/components/ms.js:176
+#: src/app/components/ms.js:177
 msgid "Enter the frame number from 1 to"
 msgstr "Udejte číslo snímku od 1 do"
 
-#: src/app/components/preview.js:80
+#: src/app/components/preview.js:55 src/dropin/components/preview.js:10
+#: src/group/components/preview.js:48
+msgid "Click to edit"
+msgstr "Klikněte pro editaci"
+
+#: src/app/components/preview.js:99 src/dropin/components/preview.js:34
+#: src/group/components/preview.js:88
 msgid "Edit parameters in the sidebar."
 msgstr "Upravte parametry v sidebaru."
 
-#: src/app/components/speed.js:8
+#: src/app/components/speed.js:9
 msgid "Playback Speed"
 msgstr "Rychlost přehrávání"
 
-#: src/app/components/visible.js:45
+#: src/app/components/visible.js:46
 msgid "Upload or select a visible image"
 msgstr "Nahrajte či zvolte obrázek ve viditelném spektru"
 
-#: src/app/components/visible.js:50
+#: src/app/components/visible.js:51
 msgid "Remove"
 msgstr "Odstranit"
 
-#: src/app/edit.js:93
+#: src/app/edit.js:96
 msgid "Thermal file"
 msgstr "Radiometrický soubor"
 
-#: src/app/edit.js:122
+#: src/app/edit.js:130
 msgid "Editor"
 msgstr "Editor"
 
-#: src/app/edit.js:132
+#: src/app/edit.js:138
 msgid "Visible file"
 msgstr "Obrázek ve viditelném spektru"
 
-#: src/app/edit.js:151
+#: src/app/edit.js:155
 msgid "IR image opacity"
 msgstr "Průhlednost termogramu"
 
-#: src/app/edit.js:152
+#: src/app/edit.js:159
 msgid ""
 "If a visible file is provided, you can set the initial transparency of the "
 "thermal file."
@@ -92,227 +98,311 @@ msgstr ""
 "Pokud jste nahrálo obrázek ve viditelném spektru, můžete zde nastavit "
 "výchozí průhlednost termogramu."
 
-#: src/app/edit.js:165
+#: src/app/edit.js:175 src/group/edit.js:123
 msgid "Information"
 msgstr "Informace"
 
-#: src/app/edit.js:171 src/group/edit.js:303
-#: src/utils/editor/EditorModal.js:283
+#: src/app/edit.js:179 src/dropin/components/settings.js:13
+#: src/group/components/file.js:16 src/group/edit.js:127
+#: src/utils/editor/EditorModal.js:195
 msgid "Label"
 msgstr "Popiska"
 
-#: src/app/edit.js:174
+#: src/app/edit.js:181
 msgid "Label appears on the black button on top & left of the app."
 msgstr "Popiska se objeví v černém tlačítku v levém horním okraji aplikace."
 
-#: src/app/edit.js:183
-msgid "Label tooltip"
-msgstr "Tooltip popisky"
-
-#: src/app/edit.js:187
-msgid ""
-"Label tooltip appears when the user hovers the top-left button containing "
-"the label"
-msgstr ""
-"Tooltip se zobrazí, když návštěvník webu najede myší na černé tlačítko s "
-"popiskou"
-
-#: src/app/edit.js:196 src/group/edit.js:281
-#: src/utils/editor/EditorModal.js:261
+#: src/app/edit.js:191 src/group/edit.js:134
+#: src/utils/editor/EditorModal.js:173
 msgid "Author"
 msgstr "Autor"
 
-#: src/app/edit.js:207 src/group/edit.js:292
-#: src/utils/editor/EditorModal.js:272
+#: src/app/edit.js:199 src/group/edit.js:141
+#: src/utils/editor/EditorModal.js:184
 msgid "License"
 msgstr "Licence"
 
-#: src/app/edit.js:219
+#: src/app/edit.js:209 src/dropin/edit.js:17 src/group/edit.js:151
+msgid "Application settings"
+msgstr "Nastavení aplikace"
+
+#: src/app/edit.js:216 src/dropin/components/settings.js:51
+#: src/group/edit.js:224
+msgid "Initial analysis tool"
+msgstr "Výchozí nástroj analýz"
+
+#: src/app/edit.js:222 src/dropin/components/settings.js:55
+#: src/group/edit.js:230
+msgid "Inspect"
+msgstr "Prozkoumávat"
+
+#: src/app/edit.js:226 src/dropin/components/settings.js:59
+#: src/group/edit.js:234
+msgid "Add point"
+msgstr "Přidat bod"
+
+#: src/app/edit.js:231 src/dropin/components/settings.js:63
+#: src/group/edit.js:239
+msgid "Add rectangle"
+msgstr "Přidat obdélník"
+
+#: src/app/edit.js:238 src/dropin/components/settings.js:67
+#: src/group/edit.js:246
+msgid "Add ellipse"
+msgstr "Přidat elipsu"
+
+#: src/app/edit.js:244 src/dropin/components/settings.js:70
+#: src/group/edit.js:252
+msgid "Edit"
+msgstr "Upravit"
+
+#: src/app/edit.js:254 src/group/edit.js:272
+msgid "Show fullscreen button"
+msgstr "Zobrazit tlačítko fullscreen"
+
+#: src/app/edit.js:264 src/dropin/components/settings.js:92
+#: src/group/edit.js:282
+msgid "Smooth thermograms"
+msgstr "Vyazování termogramu"
+
+#: src/app/edit.js:274 src/dropin/components/settings.js:99
+#: src/group/edit.js:292
+msgid "Smooth analysis graphs"
+msgstr "Vyhlazování grafů"
+
+#: src/app/edit.js:284
+msgid "Highlight the active file range"
+msgstr "Zvýrazňovat teplotní rozsah aktivního souboru"
+
+#: src/app/edit.js:294
+msgid "Allow analysis editing"
+msgstr "Povolit editaci analýz"
+
+#: src/app/edit.js:306
 msgid "Thermal display settings"
 msgstr "Statistiky používání"
 
-#: src/app/edit.js:224
+#: src/app/edit.js:312
 msgid "Thermal range"
 msgstr "Teplotní škála"
 
-#: src/app/edit.js:225
+#: src/app/edit.js:314
 msgid "Adjust the default thermal range."
 msgstr "Upravte teplotní škálu."
 
-#: src/app/edit.js:235
+#: src/app/edit.js:326 src/dropin/components/settings.js:18
+#: src/group/edit.js:157
 msgid "Colour palette"
 msgstr "Barevná paleta"
 
-#: src/app/edit.js:236
+#: src/app/edit.js:328
 msgid "Select the colour palette for the thermal display."
 msgstr "Zvolte barevnou paletu termografického zobrazení."
 
-#: src/app/edit.js:248
+#: src/app/edit.js:341
 msgid "Thermal Unit"
 msgstr "Teplotní jednotka"
 
-#: src/app/edit.js:249
+#: src/app/edit.js:343
 msgid "Select the unit for the thermal display."
 msgstr "Zvolte teplotní jednotku termografického zobrazení."
 
-#: src/app/edit.js:261
+#: src/app/edit.js:358
 msgid "Playback settings"
-msgstr "NAstavení přehrávání"
+msgstr "Nastavení přehrávání"
 
-#: src/app/edit.js:276
+#: src/app/edit.js:376 src/dropin/edit.js:25 src/group/edit.js:303
 msgid "Appearance settings"
 msgstr "Nastavení vzhledu"
 
-#: src/dropin/render.php:51 src/dropin/render.php:52
-msgid "Privacy"
-msgstr "Soukromí"
+#: src/dropin/components/settings.js:33 src/group/edit.js:166
+msgid "Temperature unit"
+msgstr "Teplotní jednotka"
 
-#: src/dropin/render.php:54
-msgid "This module stores anonymised usage data."
-msgstr "Tento modul ukládá anonymizovaná uživatelská data."
+#: src/dropin/components/settings.js:43 src/group/edit.js:181
+msgid "Thermogram opacity"
+msgstr "Průhlednost termogramu"
 
-#: src/dropin/render.php:55
-msgid "Why do we store the data?"
-msgstr "Proč data uchováváme?"
+#: src/dropin/components/settings.js:75
+msgid "Advanced palettes"
+msgstr "Pokročilé palety"
 
-#: src/dropin/render.php:57
-msgid "to know what browsers do our users use to access our app"
+#: src/dropin/components/settings.js:83 src/group/edit.js:262
+msgid "Highlight the selected file on hover"
+msgstr "Zvýraznit vybraný soubor při najetí myší"
+
+#: src/group/components/empty.js:8
+msgid "Group of IR images"
+msgstr "Skupina IR souborů"
+
+#: src/group/components/empty.js:10
+msgid "Select one or more thermal files in the sidebar or add them here."
+msgstr "Vyberte jeden čí více IR souborů v sidebaru a přidejte je sem."
+
+#: src/group/components/empty.js:20 src/group/edit.js:105
+msgid "Select thermal files"
+msgstr "Vybrat IR soubory"
+
+#: src/group/components/file.js:39
+msgid "Change visible image"
+msgstr "Změnit obrázek ve viditelném spektru"
+
+#: src/group/components/file.js:40
+msgid "Add visible image"
+msgstr "Přidat obrázek ve viditelném spektru"
+
+#: src/group/components/file.js:52
+msgid "Remove visible image"
+msgstr "Odstranit obrázek ve viditelném spektru"
+
+#: src/group/components/file.js:62
+msgid "Remove file"
+msgstr "Odstranit soubor"
+
+#: src/group/edit.js:95
+msgid "Thermal files"
+msgstr "Radiometrické soubory"
+
+#: src/group/edit.js:195
+msgid "Initial range minimum"
+msgstr "Minimum výchozího teplotního rozsahu"
+
+#: src/group/edit.js:199 src/group/edit.js:214
+msgid "Set both range endpoints to use an initial range."
 msgstr ""
-"abychom věděli, z jakých prohlížečů k naší aplikaci přistupují naši uživatelé"
+"Nastavte MIN i MAX teplotu, abyste u termogramu měli přednastavený teplotní "
+"rozsah."
 
-#: src/dropin/render.php:58
-msgid "to know what kind of files do our users work with"
-msgstr "abychom věděli, s jakými druhy souborů naši uživatelé pracují"
+#: src/group/edit.js:210
+msgid "Initial range maximum"
+msgstr "Výchozí teplotní rozsah"
 
-#: src/dropin/render.php:59
-msgid "from which locations do our users access our app"
-msgstr "z jakých lokalit naši uživatelé aplikaci používají"
+#~ msgid "Label tooltip"
+#~ msgstr "Tooltip popisky"
 
-#: src/dropin/render.php:61
-msgid ""
-"These information help us develop the <code>thermal-dropin-app</code> "
-"webcomponent and other parts of the <code>@labirthermal/webcomponents</code> "
-"library."
-msgstr ""
-"Tyto informace nám pomáhají vyvíjet webkomponentu <code>thermal-dropin-app</"
-"code> a další části knihovny <code>@labir/embed</code>."
+#~ msgid ""
+#~ "Label tooltip appears when the user hovers the top-left button containing "
+#~ "the label"
+#~ msgstr ""
+#~ "Tooltip se zobrazí, když návštěvník webu najede myší na černé tlačítko s "
+#~ "popiskou"
 
-#: src/dropin/render.php:62
-msgid "Where are the data stored?"
-msgstr "Kde data uchováváme?"
+#~ msgid "Privacy"
+#~ msgstr "Soukromí"
 
-#: src/dropin/render.php:63
+#~ msgid "This module stores anonymised usage data."
+#~ msgstr "Tento modul ukládá anonymizovaná uživatelská data."
+
+#~ msgid "Why do we store the data?"
+#~ msgstr "Proč data uchováváme?"
+
+#~ msgid "to know what browsers do our users use to access our app"
+#~ msgstr ""
+#~ "abychom věděli, z jakých prohlížečů k naší aplikaci přistupují naši "
+#~ "uživatelé"
+
+#~ msgid "to know what kind of files do our users work with"
+#~ msgstr "abychom věděli, s jakými druhy souborů naši uživatelé pracují"
+
+#~ msgid "from which locations do our users access our app"
+#~ msgstr "z jakých lokalit naši uživatelé aplikaci používají"
+
+#~ msgid ""
+#~ "These information help us develop the <code>thermal-dropin-app</code> "
+#~ "webcomponent and other parts of the <code>@labirthermal/webcomponents</"
+#~ "code> library."
+#~ msgstr ""
+#~ "Tyto informace nám pomáhají vyvíjet webkomponentu <code>thermal-dropin-"
+#~ "app</code> a další části knihovny <code>@labir/embed</code>."
+
+#~ msgid "Where are the data stored?"
+#~ msgstr "Kde data uchováváme?"
+
 #, php-format
-msgid ""
-"The data are stored on the domain <a href=\"%1$s\" target=\"_blank\">%1$s</"
-"a> and are being viewed only by administrators of this particular website."
-msgstr ""
-"Data jsou uchovávána na doméně <a href=\"%1$s\" target=\"_blank\">%1$s</a> a "
-"jsou nahlížena pouze administrátory této konkrétní webové stránky."
+#~ msgid ""
+#~ "The data are stored on the domain <a href=\"%1$s\" "
+#~ "target=\"_blank\">%1$s</a> and are being viewed only by administrators of "
+#~ "this particular website."
+#~ msgstr ""
+#~ "Data jsou uchovávána na doméně <a href=\"%1$s\" target=\"_blank\">%1$s</"
+#~ "a> a jsou nahlížena pouze administrátory této konkrétní webové stránky."
 
-#: src/dropin/render.php:64
-msgid "What data are being stored?"
-msgstr "Jaká data uchováváme?"
+#~ msgid "What data are being stored?"
+#~ msgstr "Jaká data uchováváme?"
 
-#: src/dropin/render.php:66
-msgid "Time when you upload a file"
-msgstr "Čas, kdy nahrajete soubor"
+#~ msgid "Time when you upload a file"
+#~ msgstr "Čas, kdy nahrajete soubor"
 
-#: src/dropin/render.php:67 thermal-display.php:228
-msgid "File name"
-msgstr "Název souboru"
+#~ msgid "File name"
+#~ msgstr "Název souboru"
 
-#: src/dropin/render.php:68
-msgid "File resolution"
-msgstr "Rozlišení souboru"
+#~ msgid "File resolution"
+#~ msgstr "Rozlišení souboru"
 
-#: src/dropin/render.php:69
-msgid "File timestamp"
-msgstr "Časová značka souboru"
+#~ msgid "File timestamp"
+#~ msgstr "Časová značka souboru"
 
-#: src/dropin/render.php:70
-msgid "File bytesize"
-msgstr "Velikost souboru v bytech"
+#~ msgid "File bytesize"
+#~ msgstr "Velikost souboru v bytech"
 
-#: src/dropin/render.php:71
-msgid "File frame count"
-msgstr "Počet snímků v souboru"
+#~ msgid "File frame count"
+#~ msgstr "Počet snímků v souboru"
 
-#: src/dropin/render.php:72
-msgid "Yor current browser parameters (`userAgent`)"
-msgstr "Parametry Vašeho prohlížeče (`userAgent`)"
+#~ msgid "Yor current browser parameters (`userAgent`)"
+#~ msgstr "Parametry Vašeho prohlížeče (`userAgent`)"
 
-#: src/dropin/render.php:73
-msgid "Your current browser size"
-msgstr "Rozlišení Vašeho prohlížeče"
+#~ msgid "Your current browser size"
+#~ msgstr "Rozlišení Vašeho prohlížeče"
 
-#: src/dropin/render.php:74
-msgid "Your current IP address"
-msgstr "Vaše současná IP adresa"
+#~ msgid "Your current IP address"
+#~ msgstr "Vaše současná IP adresa"
 
-#: src/dropin/render.php:76
-msgid "What we do not do?"
-msgstr "Co určitě neděláme?"
+#~ msgid "What we do not do?"
+#~ msgstr "Co určitě neděláme?"
 
-#: src/dropin/render.php:77
-msgid ""
-"We do not store the files you use here (we only store their parameters sucha "
-"as bytesize, framecount, resolution)."
-msgstr ""
-"Neukládáme soubory, které zde používáte (uchováváme pouze některé jejich "
-"parametry - bytovou velikost, rozlišení, počet snímků)"
+#~ msgid ""
+#~ "We do not store the files you use here (we only store their parameters "
+#~ "sucha as bytesize, framecount, resolution)."
+#~ msgstr ""
+#~ "Neukládáme soubory, které zde používáte (uchováváme pouze některé jejich "
+#~ "parametry - bytovou velikost, rozlišení, počet snímků)"
 
-#: src/dropin/render.php:78
-msgid ""
-"We do not store any information that could lead to your identification (all "
-"data are stored in an anonymised form)."
-msgstr ""
-"Data neukládáme tak, aby vedly k identifikaci Vaší osoby (všechna data "
-"ukládáme pouze v anonymizované podobě)."
+#~ msgid ""
+#~ "We do not store any information that could lead to your identification "
+#~ "(all data are stored in an anonymised form)."
+#~ msgstr ""
+#~ "Data neukládáme tak, aby vedly k identifikaci Vaší osoby (všechna data "
+#~ "ukládáme pouze v anonymizované podobě)."
 
-#: thermal-display.php:199 thermal-display.php:220
-msgid "Thermal display usage"
-msgstr "Statistiky používání termálního zobrazení"
+#~ msgid "Thermal display usage"
+#~ msgstr "Statistiky používání termálního zobrazení"
 
-#: thermal-display.php:200
-msgid "Thermal Display"
-msgstr "Thermal Display"
+#~ msgid "Download CSV"
+#~ msgstr "Stáhnout CSV"
 
-#: thermal-display.php:221
-msgid "Download CSV"
-msgstr "Stáhnout CSV"
+#~ msgid "Time"
+#~ msgstr "Čas"
 
-#: thermal-display.php:225
-msgid "Time"
-msgstr "Čas"
+#~ msgid "URL"
+#~ msgstr "URL"
 
-#: thermal-display.php:226
-msgid "URL"
-msgstr "URL"
+#~ msgid "IP"
+#~ msgstr "IP"
 
-#: thermal-display.php:227
-msgid "IP"
-msgstr "IP"
+#~ msgid "File size (MB)"
+#~ msgstr "Velikost souboru v bytech"
 
-#: thermal-display.php:229
-msgid "File size (MB)"
-msgstr "Velikost souboru v bytech"
+#~ msgid "Frames"
+#~ msgstr "Snímků"
 
-#: thermal-display.php:230
-msgid "Frames"
-msgstr "Snímků"
+#~ msgid "Resolution"
+#~ msgstr "Rozlišení souboru"
 
-#: thermal-display.php:231
-msgid "Resolution"
-msgstr "Rozlišení souboru"
+#~ msgid "File recorded at"
+#~ msgstr "Soubor zaznamenán"
 
-#: thermal-display.php:232
-msgid "File recorded at"
-msgstr "Soubor zaznamenán"
-
-#: thermal-display.php:233
-msgid "Browser"
-msgstr "Prohlížeč"
+#~ msgid "Browser"
+#~ msgstr "Prohlížeč"
 
 #~ msgid "Plugin Name"
 #~ msgstr "Název pluginu"
