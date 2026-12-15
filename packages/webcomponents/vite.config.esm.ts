@@ -31,7 +31,7 @@ export default defineConfig({
                 closeBundle() {
                     fs.copyFileSync(
                         path.resolve("./dist/lib/index.export.cjs"),
-                        path.resolve("../thermal-display/assets/embed.esm.js")
+                        path.resolve("../labirthermal/assets/labirthermal.esm.js")
                     );
 
                     console.log("@labirthermal/webcomponents build:esm copied into @labir/wordpress");
