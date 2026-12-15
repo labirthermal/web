@@ -31,8 +31,7 @@
     "webcomponent",
     "IR Camera",
     "embed",
-    "LRC",
-    "FLIR JPEG"
+    "LRC"
   ],
   "attributes": {
     "layout": {

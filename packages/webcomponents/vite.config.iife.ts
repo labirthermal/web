@@ -66,10 +66,10 @@ export default defineConfig({
 
                         fs.copyFileSync(
                             path.resolve("./dist/iife/labirthermal.iife.js"),
-                            path.resolve("../thermal-display/assets/labirthermal.iife.js")
+                            path.resolve("../labirthermal/assets/labirthermal.iife.js")
                         );
 
-                        console.log("IIFE build: @labirthermal/webcomponents build copied into @labir/wordpress");
+                        console.log("IIFE build: @labirthermal/webcomponents build copied into @labirthermal/wordpress");
 
                         /** Job 2: Copy IIFE into documentation package */
 

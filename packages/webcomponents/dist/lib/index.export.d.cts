@@ -5013,6 +5013,7 @@ export declare class FileCanvasElement extends AbstractFileConsumer {
   /** Disables GPU rendering and uses the CPU renderer instead. */
   disableGPU: boolean;
   onInstanceCreated(instance: ThermalFileInstance): void;
+  private scheduleMountSync;
   onFailure(): void;
   connectedCallback(): void;
   updated(_changedProperties: PropertyValues<FileCanvasElement>): void;

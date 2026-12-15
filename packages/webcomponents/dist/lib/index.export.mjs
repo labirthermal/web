@@ -13966,7 +13966,18 @@ var FileCanvasElement = class extends AbstractFileConsumer {
 		instance.onMount.add(this.UUID, () => {
 			this.mountedInstance = instance;
 			instance.draw();
+			this.requestUpdate();
 		});
+	}
+	async scheduleMountSync(instance) {
+		if (this.file !== instance && this.mountedInstance !== instance && this.container.value) {
+			this.unmountInstance();
+			instance.setPreferWebGl(!this.disableGPU);
+			await instance.mountToDom(this.container.value, true);
+			this.mountedInstance = instance;
+			await instance.draw();
+			this.requestUpdate();
+		}
 	}
 	onFailure() {}
 	connectedCallback() {
@@ -14024,14 +14035,6 @@ var FileCanvasElement = class extends AbstractFileConsumer {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-
-            }
-
-            &.is-loaded {
-        
-            }
-
-            &.is-success {
 
             }
 

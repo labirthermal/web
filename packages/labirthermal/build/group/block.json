@@ -1,10 +1,10 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "labirthermal/group",
+  "name": "thermal-display/group",
   "version": "0.1.0",
   "title": "Group of IR images",
-  "category": "labirthermal",
+  "category": "thermal",
   "icon": "file:./assets/icon.svg",
   "description": "Upload multiple IR images and analyse them in the browser.",
   "example": {},
@@ -22,7 +22,7 @@
       "margin": true
     }
   },
-  "textdomain": "labirthermal",
+  "textdomain": "thermal-display",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
@@ -31,8 +31,7 @@
   "keywords": [
     "webcomponent",
     "IR Camera",
-    "IR Files",
-    "FLIR JPEG",
+    "embed",
     "LRC"
   ],
   "attributes": {
