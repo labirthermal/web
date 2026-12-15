@@ -1,10 +1,10 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "thermal-display/wind-chill",
+	"name": "labirthermal/wind-chill",
 	"version": "0.1.0",
 	"title": "Wind chill calculator",
-	"category": "thermal",
+	"category": "labirthermal",
 	"icon": "file:./assets/icon.svg",
 	"description": "An interactive calculator of wind chill using the AAT model.",
 	"example": {},
@@ -22,7 +22,7 @@
 			"margin": true
 		}
 	},
-	"textdomain": "thermal-display",
+	"textdomain": "labirthermal",
 	"editorScript": "file:./index.js",
 	"editorStyle": "file:./index.css",
 	"style": "file:./style-index.css",
@@ -30,9 +30,9 @@
 	
 	"keywords": [
 		"webcomponent",
-		"IR Camera",
-		"embed",
-		"LRC"
+		"temperature",
+		"apparent temperature",
+		"wind chill"
 	],
 	"attributes": {
 		"layout": {

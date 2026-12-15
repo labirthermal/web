@@ -12,7 +12,6 @@ import {
 import { useCallback, useMemo, useState } from '@wordpress/element';
 
 import { __ } from '@wordpress/i18n';
-import { NotationsEditorLayout } from '../notationEditor/notationEditor';
 
 
 const formatFixed = (number, fixed) => {
@@ -68,8 +67,7 @@ export const EditorModal = ({
         analysis4,
         analysis5,
         analysis6,
-        analysis7,
-        notations
+        analysis7
     } = attributes;
 
     const [tab, setTab] = useState("analyses");
@@ -135,22 +133,6 @@ export const EditorModal = ({
             </>
         }];
 
-        if (duration > 0) {
-            result.push({
-                name: 'notations',
-                title: 'Notations',
-                className: 'tab-two',
-                children: <>
-                    <NotationsEditorLayout
-                        attributes={attributes}
-                        setAttributes={setAttributes}
-                        duration={duration}
-                        ms={ms}
-                    />
-                </>
-            });
-        }
-
         result.push({
             name: 'display',
             title: 'Display',
@@ -159,33 +141,6 @@ export const EditorModal = ({
 
                 <PanelRow>
                     <manager-palette-dropdown />
-                </PanelRow>
-
-                <PanelRow>
-                    <SelectControl
-                        label="Variant"
-                        value={variant}
-                        options={[
-                            {
-                                label: "Advanced analyser",
-                                value: "advanced"
-                            },
-                            {
-                                label: "Simple layout",
-                                value: "simple"
-                            },
-                            {
-                                label: "Lesson",
-                                value: "lesson"
-                            },
-                            {
-                                label: "Image without interface",
-                                value: "nogui"
-                            }
-                        ]}
-                        onChange={(value) => setAttributes({ variant: value })}
-                    />
-
                 </PanelRow>
 
 
@@ -205,45 +160,6 @@ export const EditorModal = ({
                     />
                 </PanelRow>}
 
-                <PanelRow>
-                    <CheckboxControl
-                        __nextHasNoMarginBottom
-                        checked={showhistogram}
-                        label="Show histogram"
-                        hint="Enable histogram display in the thermal scale?"
-                        onChange={(value) => { setAttributes({ showhistogram: value }) }}
-                    />
-                </PanelRow>
-
-                <PanelRow>
-                    <CheckboxControl
-                        __nextHasNoMarginBottom
-                        checked={showshare}
-                        label="Show share button"
-                        help="Display a button with instruction on embedding this file to other websites?"
-                        onChange={(value) => { setAttributes({ showshare: value }) }}
-                    />
-                </PanelRow>
-
-                <PanelRow>
-                    <CheckboxControl
-                        __nextHasNoMarginBottom
-                        checked={showlayout}
-                        label="Show layout button"
-                        help="Enable the user to change the application layout?"
-                        onChange={(value) => { setAttributes({ showlayout: value }) }}
-                    />
-                </PanelRow>
-
-                <PanelRow>
-                    <CheckboxControl
-                        __nextHasNoMarginBottom
-                        checked={interactiveanalysis}
-                        label="Interactive analysis"
-                        help="Should the visitor be able to edit analysis?"
-                        onChange={(value) => { setAttributes({ interactiveanalysis: value }) }}
-                    />
-                </PanelRow>
             </>
         });
 
@@ -255,7 +171,7 @@ export const EditorModal = ({
                 <TextControl
                     label={__(
                         'Author',
-                        'thermal-display'
+                        'labirthermal'
                     )}
                     value={author || ''}
                     onChange={(value) =>
@@ -266,7 +182,7 @@ export const EditorModal = ({
                 <TextControl
                     label={__(
                         'License',
-                        'thermal-display'
+                        'labirthermal'
                     )}
                     value={license || ''}
                     onChange={(value) =>
@@ -277,7 +193,7 @@ export const EditorModal = ({
                 <TextControl
                     label={__(
                         'Label',
-                        'thermal-display'
+                        'labirthermal'
                     )}
                     help="Label appears on the black button on top & left of the app."
                     value={label || ''}
@@ -296,7 +212,7 @@ export const EditorModal = ({
     console.log(attributes);
 
     return <Modal
-        title='File editor'
+        title='IR Analysis editor'
         onRequestClose={onClose}
         isFullScreen
         className='file-editor'
@@ -332,13 +248,6 @@ export const EditorModal = ({
                         autoclear={true}
                         batch={true}
                     >
-
-                        {Object.values(notations).length > 0 && Object.values(notations).map(notation => <notation-entry
-                            label={notation.label}
-                            slot="notation"
-                            from={notation.from}
-                            to={notation.to}
-                        />)}
 
                         <main class="file-editor-layout">
 

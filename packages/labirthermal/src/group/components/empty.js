@@ -5,10 +5,10 @@ import { __ } from '@wordpress/i18n';
 export default function Empty( { onSelect } ) {
 	return (
 		<Placeholder
-			label={ __( 'Group of IR images', 'thermal-display' ) }
+			label={ __( 'Group of IR images', 'labirthermal' ) }
 			instructions={ __(
 				'Select one or more thermal files in the sidebar or add them here.',
-				'thermal-display'
+				'labirthermal'
 			) }
 		>
 			<MediaUpload
@@ -17,7 +17,7 @@ export default function Empty( { onSelect } ) {
 				onSelect={ onSelect }
 				render={ ( { open } ) => (
 					<Button onClick={ open } variant="primary">
-						{ __( 'Select thermal files', 'thermal-display' ) }
+						{ __( 'Select thermal files', 'labirthermal' ) }
 					</Button>
 				) }
 			/>

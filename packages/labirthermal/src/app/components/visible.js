@@ -43,12 +43,12 @@ export default function Visible({
                     }}
                     variant="primary"
                 >
-                    {visible ? __("Change file", "thermal-display") : __("Upload or select a visible image", "thermal-display")}
+                    {visible ? __("Change file", "labirthermal") : __("Upload or select a visible image", "labirthermal")}
                 </Button>
                 {visible && <Button
                     variant="secondary"
                     onClick={remove}
-                >{__("Remove", "thermal-display")}</Button>}
+                >{__("Remove", "labirthermal")}</Button>}
             </>
         )}
     />

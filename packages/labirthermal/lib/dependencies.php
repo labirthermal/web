@@ -3,7 +3,7 @@
 /**
  * Registering and enqueuing assets for both admin and frontend
  * 
- * @package ThermalDisplay
+ * @package Labirthermal
  */
 
 $styles_name = "thermal_display_styles";
@@ -16,7 +16,7 @@ $version = "1.2.69";
 
 
 
-if (! function_exists("thermal_display_register_assets")) {
+if (! function_exists("labirthermal_display_register_assets")) {
 
     /**
      * Register assets
@@ -24,7 +24,7 @@ if (! function_exists("thermal_display_register_assets")) {
      * Uses @labirthermal/webcomponents package copied to the plugins's assets folder.
      * Once registered, styles may be enqueued separately on frontend and backend
      */
-    function thermal_display_register_assets()
+    function labirthermal_display_register_assets()
     {
 
         global $styles_name;
@@ -72,7 +72,7 @@ if (! function_exists("thermal_display_register_assets")) {
         wp_enqueue_style($styles_name);
     }
 
-    add_action('init', 'thermal_display_register_assets');
+    add_action('init', 'labirthermal_display_register_assets');
 }
 
 
@@ -80,12 +80,12 @@ if (! function_exists("thermal_display_register_assets")) {
 
 
 
-if (! function_exists("thermal_display_enqueue_frontend_assets")) {
+if (! function_exists("labirthermal_display_enqueue_frontend_assets")) {
 
     /**
      * Enqueue frontend assets
      */
-    function thermal_display_enqueue_frontend_assets()
+    function labirthermal_display_enqueue_frontend_assets()
     {
 
         global $script_name_iife;
@@ -107,20 +107,18 @@ if (! function_exists("thermal_display_enqueue_frontend_assets")) {
             global $styles_name;
             global $scripts_name_es;
 
-            // wp_enqueue_script_module( $scripts_name_es );
-
             wp_enqueue_script( $script_name_iife );
 
             wp_enqueue_style("thermal_display_wp_styles");
         }
     }
 
-    add_action('wp_enqueue_scripts', 'thermal_display_enqueue_frontend_assets');
+    add_action('wp_enqueue_scripts', 'labirthermal_display_enqueue_frontend_assets');
 }
 
 
 
-if (! function_exists("thermal_display_enqueue_editor_assets")) {
+if (! function_exists("labirthermal_display_enqueue_editor_assets")) {
 
 
     /**
@@ -128,7 +126,7 @@ if (! function_exists("thermal_display_enqueue_editor_assets")) {
      * 
      * In this moment, we use only styles. JS shall be added in a different way.
      */
-    function thermal_display_enqueue_editor_assets()
+    function labirthermal_display_enqueue_editor_assets()
     {
 
         global $styles_name;
@@ -140,22 +138,24 @@ if (! function_exists("thermal_display_enqueue_editor_assets")) {
         }
     }
 
-    add_action('enqueue_block_assets', 'thermal_display_enqueue_editor_assets', 40);
+    add_action('enqueue_block_assets', 'labirthermal_display_enqueue_editor_assets', 40);
 }
 
+if (! function_exists("labirthermal_display_head")) {
 
-function thermal_display_head()
-{
+    function labirthermal_display_head()
+    {
 
-?>
+    ?>
 
-    <script>
-        window.thermal_display_script_url = "<?= plugin_dir_url(__DIR__) . 'assets/embed.es.js'; ?>";
-    </script>
+        <script>
+            window.thermal_display_script_url = "<?= plugin_dir_url(__DIR__) . 'assets/embed.es.js'; ?>";
+        </script>
 
-<?php
+    <?php
+
+    }
+
+    add_action('admin_head', 'labirthermal_display_head');
 
 }
-
-// add_action( 'wp_head', 'thermal_display_head' );
-add_action('admin_head', 'thermal_display_head');

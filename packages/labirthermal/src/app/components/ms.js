@@ -131,7 +131,7 @@ export default function Ms({
         <Row>{formattedDuration}</Row>
         <br />
         <RangeControl
-            label={__("Time in MS", "thermal-display")}
+            label={__("Time in MS", "labirthermal")}
             value={value}
             unit="ms"
             min={0}
@@ -142,7 +142,7 @@ export default function Ms({
             }}
         />
         <InputControl
-            label={__("Frame number", "thermal-display")}
+            label={__("Frame number", "labirthermal")}
             value={frameInput ?? (frame === undefined ? undefined : frame + 1)}
             type="number"
             min={1}
@@ -174,7 +174,7 @@ export default function Ms({
                     }
                 }
             }}
-            help={__("Enter the frame number from 1 to", "thermal-display") + ` ${numFrames ?? 1} `}
+            help={__("Enter the frame number from 1 to", "labirthermal") + ` ${numFrames ?? 1} `}
         />
         <br />
 

@@ -34,7 +34,7 @@ export default function Change({
             variant="primary"
             size="compact"
         >
-            {thermal ? __("Change file", "thermal-display") : __("Upload or select a radiometric file", "thermal-display")}
+            {thermal ? __("Change file", "labirthermal") : __("Upload or select a radiometric file", "labirthermal")}
         </Button>
         }
     />

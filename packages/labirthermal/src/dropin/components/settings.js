@@ -10,12 +10,12 @@ export default function Settings( { attributes, setAttributes } ) {
 	return (
 		<>
 			<TextControl
-				label={ __( 'Label', 'thermal-display' ) }
+				label={ __( 'Label', 'labirthermal' ) }
 				value={ attributes.label ?? '' }
 				onChange={ ( label ) => setAttributes( { label } ) }
 			/>
 			<SelectControl
-				label={ __( 'Colour palette', 'thermal-display' ) }
+				label={ __( 'Colour palette', 'labirthermal' ) }
 				value={ attributes.palette }
 				options={ [
 					{ label: 'Iron', value: 'iron' },
@@ -30,7 +30,7 @@ export default function Settings( { attributes, setAttributes } ) {
 				onChange={ ( palette ) => setAttributes( { palette } ) }
 			/>
 			<SelectControl
-				label={ __( 'Temperature unit', 'thermal-display' ) }
+				label={ __( 'Temperature unit', 'labirthermal' ) }
 				value={ attributes.unit }
 				options={ [
 					{ label: 'Celsius', value: 'C' },
@@ -40,7 +40,7 @@ export default function Settings( { attributes, setAttributes } ) {
 				onChange={ ( unit ) => setAttributes( { unit } ) }
 			/>
 			<RangeControl
-				label={ __( 'Thermogram opacity', 'thermal-display' ) }
+				label={ __( 'Thermogram opacity', 'labirthermal' ) }
 				value={ attributes.opacity }
 				min={ 0 }
 				max={ 1 }
@@ -48,31 +48,31 @@ export default function Settings( { attributes, setAttributes } ) {
 				onChange={ ( opacity ) => setAttributes( { opacity } ) }
 			/>
 			<SelectControl
-				label={ __( 'Initial analysis tool', 'thermal-display' ) }
+				label={ __( 'Initial analysis tool', 'labirthermal' ) }
 				value={ attributes.tool }
 				options={ [
 					{
-						label: __( 'Inspect', 'thermal-display' ),
+						label: __( 'Inspect', 'labirthermal' ),
 						value: 'inspect',
 					},
 					{
-						label: __( 'Add point', 'thermal-display' ),
+						label: __( 'Add point', 'labirthermal' ),
 						value: 'add-point',
 					},
 					{
-						label: __( 'Add rectangle', 'thermal-display' ),
+						label: __( 'Add rectangle', 'labirthermal' ),
 						value: 'add-rect',
 					},
 					{
-						label: __( 'Add ellipse', 'thermal-display' ),
+						label: __( 'Add ellipse', 'labirthermal' ),
 						value: 'add-ellipsis',
 					},
-					{ label: __( 'Edit', 'thermal-display' ), value: 'edit' },
+					{ label: __( 'Edit', 'labirthermal' ), value: 'edit' },
 				] }
 				onChange={ ( tool ) => setAttributes( { tool } ) }
 			/>
 			<CheckboxControl
-				label={ __( 'Advanced palettes', 'thermal-display' ) }
+				label={ __( 'Advanced palettes', 'labirthermal' ) }
 				checked={ attributes.advancedpalettes }
 				onChange={ ( advancedpalettes ) =>
 					setAttributes( { advancedpalettes } )
@@ -81,7 +81,7 @@ export default function Settings( { attributes, setAttributes } ) {
 			<CheckboxControl
 				label={ __(
 					'Highlight the selected file on hover',
-					'thermal-display'
+					'labirthermal'
 				) }
 				checked={ attributes.autohighlight }
 				onChange={ ( autohighlight ) =>
@@ -89,14 +89,14 @@ export default function Settings( { attributes, setAttributes } ) {
 				}
 			/>
 			<CheckboxControl
-				label={ __( 'Smooth thermograms', 'thermal-display' ) }
+				label={ __( 'Smooth thermograms', 'labirthermal' ) }
 				checked={ attributes.smooththermograms }
 				onChange={ ( smooththermograms ) =>
 					setAttributes( { smooththermograms } )
 				}
 			/>
 			<CheckboxControl
-				label={ __( 'Smooth analysis graphs', 'thermal-display' ) }
+				label={ __( 'Smooth analysis graphs', 'labirthermal' ) }
 				checked={ attributes.smoothgraph }
 				onChange={ ( smoothgraph ) => setAttributes( { smoothgraph } ) }
 			/>

@@ -6,7 +6,7 @@ export default function Speed({
     setAttributes
 }) {
     return <SelectControl
-        label={__("Playback Speed", "thermal-display")}
+        label={__("Playback Speed", "labirthermal")}
         value={speed}
         options={[
             { label: "0.5x", value: 0.5 },

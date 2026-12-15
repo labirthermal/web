@@ -1,12 +1,12 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "thermal-display/file",
+  "name": "labirthermal/file",
   "version": "0.1.0",
-  "title": "IR image",
-  "category": "thermal",
+  "title": "IR File",
+  "category": "labirthermal",
   "icon": "file:./assets/icon.svg",
-  "description": "Display and analyse an uploaded IR image.",
+  "description": "Display and analyse a single IR file - FLIR JPEG or LRC.",
   "example": {},
   "supports": {
     "interactivity": false,
@@ -22,7 +22,7 @@
       "margin": true
     }
   },
-  "textdomain": "thermal-display",
+  "textdomain": "labirthermal",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
@@ -31,8 +31,10 @@
   "keywords": [
     "webcomponent",
     "IR Camera",
-    "embed",
-    "LRC"
+    "IR File",
+    "LRC",
+    "FLIR",
+    "JPEG"
   ],
   "attributes": {
     "layout": {
@@ -71,7 +73,7 @@
     },
     "label": {
       "type": "string",
-      "default": "IR file"
+      "default": "IR File"
     },
     "author": {
       "type": "string"

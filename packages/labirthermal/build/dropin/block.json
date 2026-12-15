@@ -1,12 +1,12 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "thermal-display/dropin",
+  "name": "labirthermal/dropin",
   "version": "0.1.0",
-  "title": "LabIR Edu Analyser",
-  "category": "thermal",
+  "title": "Inspector of IR Files",
+  "category": "labirthermal",
   "icon": "file:./assets/icon.svg",
-  "description": "An interactive analyser of user files.",
+  "description": "Visitor may analyse his own IR files in this interactive block.",
   "example": {},
   "supports": {
     "interactivity": false,
@@ -22,7 +22,7 @@
       "margin": true
     }
   },
-  "textdomain": "thermal-display",
+  "textdomain": "labirthermal",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
@@ -30,8 +30,10 @@
   "keywords": [
     "webcomponent",
     "IR Camera",
-    "embed",
-    "LRC"
+    "IR Files",
+    "LRC",
+    "FLIR",
+    "JPEG"
   ],
   "attributes": {
     "layout": {
@@ -41,7 +43,8 @@
       }
     },
     "label": {
-      "type": "string"
+      "type": "string",
+      "default": "IR Files Inspector"
     },
     "palette": {
       "type": "string",

@@ -1,4 +1,4 @@
-const scriptId = "labir_embed_lib_dynamical";
+const scriptId = "labirthermal_frontend_js";
 
 const homeUrl = window.location.origin;
 
@@ -15,7 +15,7 @@ export const createLibScriptElement = ( document ) => {
     const element = document.createElement( "script" );
     element.type = "module";
     element.id = scriptId;
-    element.innerHTML = `import '${homeUrl}/wp-content/plugins/thermal-display/assets/labirthermal.iife.js'`;
+    element.innerHTML = `import '${homeUrl}/wp-content/plugins/labirthermal/assets/labirthermal.iife.js'`;
 
     return element;
 

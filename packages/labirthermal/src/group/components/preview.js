@@ -45,7 +45,7 @@ export default function GroupPreview( { ID, attributes, setAttributes } ) {
 
 	return (
 		<Tooltip
-			text={ __( 'Click to edit', 'thermal-display' ) }
+			text={ __( 'Click to edit', 'labirthermal' ) }
 			delay={ 300 }
 			hideOnClick={ false }
 		>
@@ -86,7 +86,7 @@ export default function GroupPreview( { ID, attributes, setAttributes } ) {
 						<div>
 							{ __(
 								'Edit parameters in the sidebar.',
-								'thermal-display'
+								'labirthermal'
 							) }
 						</div>
 					</div>

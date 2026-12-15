@@ -14,7 +14,7 @@ export default function Edit( { attributes, setAttributes } ) {
 		<>
 			<InspectorControls>
 				<PanelBody
-					title={ __( 'Application settings', 'thermal-display' ) }
+					title={ __( 'Application settings', 'labirthermal' ) }
 				>
 					<Settings
 						attributes={ attributes }
@@ -22,7 +22,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 				<PanelBody
-					title={ __( 'Appearance settings', 'thermal-display' ) }
+					title={ __( 'Appearance settings', 'labirthermal' ) }
 					initialOpen={ false }
 				>
 					<AppearencePanel

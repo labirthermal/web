@@ -26,8 +26,8 @@ export default function Empty({
 
 
     return <Placeholder
-        label={__("IR image", "thermal-display")}
-        instructions={__("Upload or select a thermal file to see an advanced analyser application here.", "thermal-display")}
+        label={__("IR image", "labirthermal")}
+        instructions={__("Upload or select a thermal file to see an advanced analyser application here.", "labirthermal")}
         icon={<svg id="Vrstva_1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
             <defs>
                 <linearGradient id="Nepojmenovaný_přechod_12" data-name="Nepojmenovaný přechod 12" x1="452.4" y1="7.95" x2="-8.33" y2="364.12" gradientUnits="userSpaceOnUse">
@@ -71,7 +71,7 @@ export default function Empty({
                     }}
                     variant="primary"
                 >
-                    {__("Upload or select a radiometric file (LRC / FLIR JPEG)", "thermal-display")}
+                    {__("Upload or select a radiometric file (LRC / FLIR JPEG)", "labirthermal")}
                 </Button>
             )}
         />

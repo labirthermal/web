@@ -92,7 +92,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 			<MediaUploadCheck>
 				<InspectorControls>
 					<PanelBody
-						title={ __( 'Thermal files', 'thermal-display' ) }
+						title={ __( 'Thermal files', 'labirthermal' ) }
 						initialOpen
 					>
 						<MediaUpload
@@ -103,7 +103,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 								<Button onClick={ open } variant="primary">
 									{ __(
 										'Select thermal files',
-										'thermal-display'
+										'labirthermal'
 									) }
 								</Button>
 							) }
@@ -120,25 +120,25 @@ export default function EditGroup( { attributes, setAttributes } ) {
 					</PanelBody>
 
 					<PanelBody
-						title={ __( 'Information', 'thermal-display' ) }
+						title={ __( 'Information', 'labirthermal' ) }
 						initialOpen={ false }
 					>
 						<TextControl
-							label={ __( 'Label', 'thermal-display' ) }
+							label={ __( 'Label', 'labirthermal' ) }
 							value={ attributes.label || '' }
 							onChange={ ( value ) =>
 								setAttributes( { label: value } )
 							}
 						/>
 						<TextControl
-							label={ __( 'Author', 'thermal-display' ) }
+							label={ __( 'Author', 'labirthermal' ) }
 							value={ attributes.author || '' }
 							onChange={ ( value ) =>
 								setAttributes( { author: value } )
 							}
 						/>
 						<TextControl
-							label={ __( 'License', 'thermal-display' ) }
+							label={ __( 'License', 'labirthermal' ) }
 							value={ attributes.license || '' }
 							onChange={ ( value ) =>
 								setAttributes( { license: value } )
@@ -149,12 +149,12 @@ export default function EditGroup( { attributes, setAttributes } ) {
 					<PanelBody
 						title={ __(
 							'Application settings',
-							'thermal-display'
+							'labirthermal'
 						) }
 						initialOpen={ false }
 					>
 						<SelectControl
-							label={ __( 'Colour palette', 'thermal-display' ) }
+							label={ __( 'Colour palette', 'labirthermal' ) }
 							value={ attributes.palette }
 							options={ paletteOptions }
 							onChange={ ( value ) =>
@@ -164,7 +164,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<SelectControl
 							label={ __(
 								'Temperature unit',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ attributes.unit }
 							options={ [
@@ -179,7 +179,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<RangeControl
 							label={ __(
 								'Thermogram opacity',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ attributes.opacity }
 							min={ 0 }
@@ -193,11 +193,11 @@ export default function EditGroup( { attributes, setAttributes } ) {
 							type="number"
 							label={ __(
 								'Initial range minimum',
-								'thermal-display'
+								'labirthermal'
 							) }
 							help={ __(
 								'Set both range endpoints to use an initial range.',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ attributes.from ?? '' }
 							onChange={ ( value ) =>
@@ -208,11 +208,11 @@ export default function EditGroup( { attributes, setAttributes } ) {
 							type="number"
 							label={ __(
 								'Initial range maximum',
-								'thermal-display'
+								'labirthermal'
 							) }
 							help={ __(
 								'Set both range endpoints to use an initial range.',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ attributes.to ?? '' }
 							onChange={ ( value ) =>
@@ -222,34 +222,34 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<SelectControl
 							label={ __(
 								'Initial analysis tool',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ attributes.tool }
 							options={ [
 								{
-									label: __( 'Inspect', 'thermal-display' ),
+									label: __( 'Inspect', 'labirthermal' ),
 									value: 'inspect',
 								},
 								{
-									label: __( 'Add point', 'thermal-display' ),
+									label: __( 'Add point', 'labirthermal' ),
 									value: 'add-point',
 								},
 								{
 									label: __(
 										'Add rectangle',
-										'thermal-display'
+										'labirthermal'
 									),
 									value: 'add-rect',
 								},
 								{
 									label: __(
 										'Add ellipse',
-										'thermal-display'
+										'labirthermal'
 									),
 									value: 'add-ellipsis',
 								},
 								{
-									label: __( 'Edit', 'thermal-display' ),
+									label: __( 'Edit', 'labirthermal' ),
 									value: 'edit',
 								},
 							] }
@@ -260,7 +260,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Highlight the selected file on hover',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.autohighlight }
 							onChange={ ( value ) =>
@@ -270,7 +270,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Show fullscreen button',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.showfullscreen }
 							onChange={ ( value ) =>
@@ -280,7 +280,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Smooth thermograms',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.smooththermograms }
 							onChange={ ( value ) =>
@@ -290,7 +290,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Smooth analysis graphs',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.smoothgraph }
 							onChange={ ( value ) =>
@@ -300,7 +300,7 @@ export default function EditGroup( { attributes, setAttributes } ) {
 					</PanelBody>
 
 					<PanelBody
-						title={ __( 'Appearance settings', 'thermal-display' ) }
+						title={ __( 'Appearance settings', 'labirthermal' ) }
 						initialOpen={ false }
 					>
 						<AppearencePanel
