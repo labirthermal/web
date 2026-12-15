@@ -1,12 +1,12 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "thermal-display/group",
+  "name": "labirthermal/file",
   "version": "0.1.0",
-  "title": "Group of IR images",
-  "category": "thermal",
+  "title": "IR image",
+  "category": "labirthermal",
   "icon": "file:./assets/icon.svg",
-  "description": "Upload multiple IR images and analyse them in the browser.",
+  "description": "Display and analyse an uploaded IR image.",
   "example": {},
   "supports": {
     "interactivity": false,
@@ -22,7 +22,7 @@
       "margin": true
     }
   },
-  "textdomain": "thermal-display",
+  "textdomain": "labirthermal",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
@@ -31,7 +31,7 @@
   "keywords": [
     "webcomponent",
     "IR Camera",
-    "embed",
+    "IR File",
     "LRC"
   ],
   "attributes": {
@@ -41,20 +41,23 @@
         "type": "constrained"
       }
     },
-    "files": {
+    "advancedpalettes": {
+      "type": "boolean",
+      "default": true
+    },
+    "thermal": {
       "type": "string"
     },
-    "palette": {
-      "type": "string",
-      "default": "iron"
-    },
-    "unit": {
-      "type": "string",
-      "default": "C"
+    "visible": {
+      "type": "string"
     },
     "opacity": {
       "type": "number",
       "default": 1
+    },
+    "palette": {
+      "type": "string",
+      "default": "iron"
     },
     "from": {
       "type": "number"
@@ -62,16 +65,13 @@
     "to": {
       "type": "number"
     },
-    "tool": {
-      "type": "string",
-      "default": "inspect"
-    },
-    "autohighlight": {
-      "type": "boolean",
-      "default": false
+    "speed": {
+      "type": "number",
+      "default": 1
     },
     "label": {
-      "type": "string"
+      "type": "string",
+      "default": "IR file"
     },
     "author": {
       "type": "string"
@@ -79,18 +79,6 @@
     "license": {
       "type": "string",
       "default": "CC BY-SA 4.0"
-    },
-    "showfullscreen": {
-      "type": "boolean",
-      "default": false
-    },
-    "smooththermograms": {
-      "type": "boolean",
-      "default": false
-    },
-    "smoothgraph": {
-      "type": "boolean",
-      "default": false
     },
     "analysis1": {
       "type": "string"
@@ -124,6 +112,38 @@
     "corners": {
       "type": "string",
       "default": "default"
+    },
+    "ms": {
+      "type": "number",
+      "default": 0
+    },
+    "unit": {
+      "type": "string",
+      "default": "C"
+    },
+    "tool": {
+      "type": "string",
+      "default": "inspect"
+    },
+    "autohighlight": {
+      "type": "boolean",
+      "default": false
+    },
+    "interactiveanalysis": {
+      "type": "boolean",
+      "default": true
+    },
+    "showfullscreen": {
+      "type": "boolean",
+      "default": false
+    },
+    "smooththermograms": {
+      "type": "boolean",
+      "default": false
+    },
+    "smoothgraph": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

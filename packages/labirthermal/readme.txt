@@ -1,5 +1,5 @@
 === Copyright Date Block ===
-Contributors:      LabIR Edu - Thermal display
+Contributors:      LabIR Thermal - IR Files Blocks
 Tags:              block
 Tested up to:      6.6
 Stable tag:        0.1.0

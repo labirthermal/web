@@ -1,12 +1,12 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "thermal-display/dropin",
+  "name": "labirthermal/wind-chill",
   "version": "0.1.0",
-  "title": "LabIR Edu Analyser",
+  "title": "Wind chill calculator",
   "category": "thermal",
   "icon": "file:./assets/icon.svg",
-  "description": "An interactive analyser of user files.",
+  "description": "An interactive calculator of wind chill using the AAT model.",
   "example": {},
   "supports": {
     "interactivity": false,
@@ -22,16 +22,18 @@
       "margin": true
     }
   },
-  "textdomain": "thermal-display",
+  "textdomain": "labirthermal",
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
   "render": "file:./render.php",
   "keywords": [
     "webcomponent",
-    "IR Camera",
-    "embed",
-    "LRC"
+    "temperature",
+    "convertor",
+    "interactive",
+    "wind chill",
+    "apparent temperature"
   ],
   "attributes": {
     "layout": {
@@ -40,40 +42,18 @@
         "type": "constrained"
       }
     },
-    "label": {
-      "type": "string"
+    "t": {
+      "type": "number"
     },
-    "palette": {
+    "v": {
+      "type": "number"
+    },
+    "ha": {
+      "type": "number"
+    },
+    "vunits": {
       "type": "string",
-      "default": "iron"
-    },
-    "unit": {
-      "type": "string",
-      "default": "C"
-    },
-    "opacity": {
-      "type": "number",
-      "default": 1
-    },
-    "tool": {
-      "type": "string",
-      "default": "inspect"
-    },
-    "advancedpalettes": {
-      "type": "boolean",
-      "default": false
-    },
-    "autohighlight": {
-      "type": "boolean",
-      "default": false
-    },
-    "smooththermograms": {
-      "type": "boolean",
-      "default": false
-    },
-    "smoothgraph": {
-      "type": "boolean",
-      "default": false
+      "default": "mps"
     },
     "skin": {
       "type": "string",

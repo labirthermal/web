@@ -97,13 +97,12 @@ if (! function_exists("thermal_display_enqueue_frontend_assets")) {
          * The embed library conflicts somehow with other Wordpress plugins such as Leaflet.
         */
         if (
-            has_block("thermal-display/file")
-            || has_block("thermal-display/group")
-            || has_block("thermal-display/remote-browser")
-            || has_block("thermal-display/remote-group")
-            || has_block("thermal-display/wind-chill")
-            || has_block( "thermal-display/dropin" )
-            || has_block( "thermal-display/connected" )
+            has_block("labirthermal/file")
+            || has_block("labirthermal/group")
+            || has_block("labirthermal/remote-browser")
+            || has_block("labirthermal/remote-group")
+            || has_block("labirthermal/wind-chill")
+            || has_block( "labirthermal/dropin" )
         ) {
             global $styles_name;
             global $scripts_name_es;

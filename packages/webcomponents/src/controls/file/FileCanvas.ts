@@ -36,8 +36,31 @@ export class FileCanvasElement extends AbstractFileConsumer {
             () => {
                 this.mountedInstance = instance;
                 instance.draw();
+                this.requestUpdate();
             }
         );
+    }
+
+
+    private async scheduleMountSync(
+        instance: ThermalFileInstance
+    ) {
+        if ( 
+            this.file !== instance 
+            && this.mountedInstance !== instance 
+            && this.container.value 
+        ) {
+            // Clear the previous version 
+            this.unmountInstance();
+            // Set the renderer preference in advance before mounting
+            instance.setPreferWebGl(!this.disableGPU);
+            // Do the mount
+            await instance.mountToDom(this.container.value, true);
+            this.mountedInstance = instance;
+            await instance.draw();
+            // Request an update
+            this.requestUpdate();
+        }
     }
 
     public onFailure(): void { }
@@ -109,14 +132,6 @@ export class FileCanvasElement extends AbstractFileConsumer {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-
-            }
-
-            &.is-loaded {
-        
-            }
-
-            &.is-success {
 
             }
 
