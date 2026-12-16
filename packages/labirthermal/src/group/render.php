@@ -3,13 +3,20 @@
  * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
  */
 
-$files = $attributes['files'] ?? '';
-if ( $files !== '' ) :
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+$labirthermal_files = $attributes['files'] ?? '';
+if ( $labirthermal_files !== '' ) :
 ?>
-<div <?php echo get_block_wrapper_attributes(); ?>>
+<div <?php 
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress escapes the attribute values.
+	echo get_block_wrapper_attributes(); 	
+?>>
 	<thermal-group-app
 		locale="<?php echo esc_attr( get_locale() ); ?>"
-		group-files="<?php echo esc_attr( $files ); ?>"
+		group-files="<?php echo esc_attr( $labirthermal_files ); ?>"
 		palette="<?php echo esc_attr( $attributes['palette'] ?? 'iron' ); ?>"
 		unit="<?php echo esc_attr( $attributes['unit'] ?? 'C' ); ?>"
 		opacity="<?php echo esc_attr( $attributes['opacity'] ?? 1 ); ?>"
@@ -44,11 +51,11 @@ if ( $files !== '' ) :
 		<?php if ( ! empty( $attributes['autohighlight'] ) ) : ?>
 			autohighlight
 		<?php endif; ?>
-		<?php for ( $i = 1; $i <= 7; $i++ ) :
-			$key = 'analysis' . $i;
-			if ( isset( $attributes[ $key ] ) && $attributes[ $key ] !== '' ) :
+		<?php for ( $labirthermal_i = 1; $labirthermal_i <= 7; $labirthermal_i++ ) :
+			$labirthermal_key = 'analysis' . $labirthermal_i;
+			if ( isset( $attributes[ $labirthermal_key ] ) && $attributes[ $labirthermal_key ] !== '' ) :
 		?>
-			<?php echo esc_attr( $key ); ?>="<?php echo esc_attr( $attributes[ $key ] ); ?>"
+			<?php echo esc_attr( $labirthermal_key ); ?>="<?php echo esc_attr( $attributes[ $labirthermal_key ] ); ?>"
 		<?php
 			endif;
 		endfor;

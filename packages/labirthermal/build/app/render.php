@@ -3,13 +3,20 @@
  * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
  */
 
-$thermal = $attributes['thermal'] ?? '';
-if ( $thermal !== '' ) :
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+$labirthermal_thermal = $attributes['thermal'] ?? '';
+if ( $labirthermal_thermal !== '' ) :
 ?>
-<div <?php echo get_block_wrapper_attributes(); ?>>
+<div <?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress escapes the attribute values.
+	echo get_block_wrapper_attributes();
+	?>>
 	<thermal-file-app
 		locale="<?php echo esc_attr( get_locale() ); ?>"
-		thermal="<?php echo esc_attr( $thermal ); ?>"
+		thermal="<?php echo esc_attr( $labirthermal_thermal ); ?>"
 		palette="<?php echo esc_attr( $attributes['palette'] ?? 'iron' ); ?>"
 		unit="<?php echo esc_attr( $attributes['unit'] ?? 'C' ); ?>"
 		opacity="<?php echo esc_attr( $attributes['opacity'] ?? 1 ); ?>"
@@ -49,11 +56,11 @@ if ( $thermal !== '' ) :
 		<?php if ( ! empty( $attributes['smoothgraph'] ) ) : ?>
 			smooth-graph
 		<?php endif; ?>
-		<?php for ( $i = 1; $i <= 7; $i++ ) :
-			$key = 'analysis' . $i;
-			if ( isset( $attributes[ $key ] ) && $attributes[ $key ] !== '' ) :
+		<?php for ( $labirthermal_i = 1; $labirthermal_i <= 7; $labirthermal_i++ ) :
+			$labirthermal_key = 'analysis' . $labirthermal_i;
+			if ( isset( $attributes[ $labirthermal_key ] ) && $attributes[ $labirthermal_key ] !== '' ) :
 		?>
-			<?php echo esc_attr( $key ); ?>="<?php echo esc_attr( $attributes[ $key ] ); ?>"
+			<?php echo esc_attr( $labirthermal_key ); ?>="<?php echo esc_attr( $attributes[ $labirthermal_key ] ); ?>"
 		<?php
 			endif;
 		endfor;

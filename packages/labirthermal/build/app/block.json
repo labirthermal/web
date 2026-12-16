@@ -3,7 +3,7 @@
   "apiVersion": 3,
   "name": "labirthermal/file",
   "version": "0.1.0",
-  "title": "IR File",
+  "title": "IR file",
   "category": "labirthermal",
   "icon": "file:./assets/icon.svg",
   "description": "Display and analyse a single IR file - FLIR JPEG or LRC.",

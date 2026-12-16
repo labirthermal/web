@@ -2,8 +2,17 @@
 /**
  * @see https://github.com/WordPress/gutenberg/blob/trunk/docs/reference-guides/block-api/block-metadata.md#render
  */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
 ?>
-<div <?php echo get_block_wrapper_attributes(); ?>>
+
+
+<div <?php
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- WordPress escapes the attribute values.
+	echo get_block_wrapper_attributes();
+	?>>
 	<thermal-dropin-app
 		locale="<?php echo esc_attr( get_locale() ); ?>"
 		palette="<?php echo esc_attr( $attributes['palette'] ?? 'iron' ); ?>"

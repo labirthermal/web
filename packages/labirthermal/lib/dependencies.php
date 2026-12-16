@@ -6,7 +6,11 @@
  * @package Labirthermal
  */
 
-$script_name_iife = "labirthermal_iife_build";
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
+$labirthermal_script_name_iife = "labirthermal_iife_build";
 
 if (! function_exists("labirthermal_display_register_assets")) {
 
@@ -16,11 +20,11 @@ if (! function_exists("labirthermal_display_register_assets")) {
     function labirthermal_display_register_assets()
     {
 
-        global $script_name_iife;
+        global $labirthermal_script_name_iife;
 
         $script_path = plugin_dir_path(__DIR__) . 'assets/labirthermal.iife.js';
         wp_register_script(
-            $script_name_iife,
+            $labirthermal_script_name_iife,
             plugin_dir_url(__DIR__) . 'assets/labirthermal.iife.js',
             array(),
             filemtime($script_path),
@@ -42,7 +46,7 @@ if (! function_exists("labirthermal_display_enqueue_frontend_assets")) {
     function labirthermal_display_enqueue_frontend_assets()
     {
 
-        global $script_name_iife;
+        global $labirthermal_script_name_iife;
 
         /** 
          * Need to check whether the current content has blocks from this plugin. 
@@ -54,7 +58,7 @@ if (! function_exists("labirthermal_display_enqueue_frontend_assets")) {
             || has_block("labirthermal/wind-chill")
             || has_block( "labirthermal/dropin" )
         ) {
-            wp_enqueue_script( $script_name_iife );
+            wp_enqueue_script( $labirthermal_script_name_iife );
         }
     }
 

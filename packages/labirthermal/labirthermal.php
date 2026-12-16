@@ -2,7 +2,6 @@
 /**
  * Plugin Name:       LabIR Thermal - IR Files
  * Description:       Collection of blocks displaying various formats of IR images and recordings in interactive editors.
- * Tested up to:      7.2
  * Requires at least: 7.0
  * Requires PHP:      8.0
  * Version:           2.0.4
@@ -43,6 +42,7 @@ if ( ! function_exists( 'labirthermal_i18n_textdomain' ) ) {
 	 */
 	function labirthermal_i18n_textdomain( $mofile, $domain ) {
 		if ( 'labirthermal' === $domain && false !== strpos( $mofile, WP_LANG_DIR . '/plugins/' ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- This is a WordPress core hook.
 			$locale = apply_filters( 'plugin_locale', determine_locale(), $domain );
 			$mofile = WP_PLUGIN_DIR . '/' . dirname( plugin_basename( __FILE__ ) ) . '/languages/' . $domain . '-' . $locale . '.mo';
 		}
