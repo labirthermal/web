@@ -2,8 +2,9 @@
 /**
  * Plugin Name:       LabIR Thermal - IR Files
  * Description:       Collection of blocks displaying various formats of IR images and recordings in interactive editors.
- * Requires at least: 6.6
- * Requires PHP:      7.2
+ * Tested up to:      7.2
+ * Requires at least: 7.0
+ * Requires PHP:      8.0
  * Version:           2.0.4
  * Author:            Jan Jáchim, University of West Bohemia in Pilsen
  * License:           GPL-2.0-or-later
