@@ -57,7 +57,7 @@ The Wordpress editing experience is in English. Blocks themselves support the fo
 - Czech
 - Welsh
 
-The actual language of blocks is detected automatically from the browser locale. Visitors may wwitch the language in the GUI.
+The actual language of blocks is detected automatically from the browser locale. Visitors may switch the language in their GUI.
 
 == Installation ==
 
