@@ -26,6 +26,7 @@ if ( ! function_exists( 'labirthermal_load_textdomain' ) ) {
 	 * Load the textdomain for frontend and backend.
 	 */
 	function labirthermal_load_textdomain() {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Registers the path to bundled translations.
 		load_plugin_textdomain( 'labirthermal', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	}
 

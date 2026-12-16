@@ -24,7 +24,8 @@
 		"assets",
 		"lib",
 		"labirthermal.php",
-		"languages"
+		"languages",
+		"src"
 	],
 	"dependencies": {
 		"@wordpress/icons": "^18.0.0",
