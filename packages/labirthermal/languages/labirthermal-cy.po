@@ -13,7 +13,7 @@ msgstr ""
 "X-Poedit-KeywordsList: __\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-SearchPath-0: lib\n"
-"X-Poedit-SearchPath-1: thermal-display.php\n"
+"X-Poedit-SearchPath-1: labirthermal.php\n"
 "X-Poedit-SearchPath-2: src\n"
 "X-Poedit-SearchPathExcluded-0: build\n"
 

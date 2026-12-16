@@ -93,7 +93,7 @@ export default function Edit( { attributes, setAttributes } ) {
 			<MediaUploadCheck>
 				<InspectorControls>
 					<PanelBody
-						title={ __( 'Thermal file', 'thermal-display' ) }
+						title={ __( 'Thermal file', 'labirthermal' ) }
 						initialOpen={ true }
 					>
 						{ thermal && (
@@ -127,7 +127,7 @@ export default function Edit( { attributes, setAttributes } ) {
 										size="compact"
 										onClick={ () => setHasEditor( true ) }
 									>
-										{ __( 'Editor', 'thermal-display' ) }
+										{ __( 'Editor', 'labirthermal' ) }
 									</Button>
 								) }
 							</ButtonGroup>
@@ -135,7 +135,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					</PanelBody>
 
 					<PanelBody
-						title={ __( 'Visible file', 'thermal-display' ) }
+						title={ __( 'Visible file', 'labirthermal' ) }
 						initialOpen={ false }
 					>
 						<div>
@@ -153,7 +153,7 @@ export default function Edit( { attributes, setAttributes } ) {
 									__nextHasNoMarginBottom
 									label={ __(
 										'IR image opacity',
-										'thermal-display'
+										'labirthermal'
 									) }
 									help={ __(
 										'If a visible file is provided, you can set the initial transparency of the thermal file.',
@@ -172,14 +172,14 @@ export default function Edit( { attributes, setAttributes } ) {
 					</PanelBody>
 
 					<PanelBody
-						title={ __( 'Information', 'thermal-display' ) }
+						title={ __( 'Information', 'labirthermal' ) }
 						initialOpen={ false }
 					>
 						<TextControl
-							label={ __( 'Label', 'thermal-display' ) }
+							label={ __( 'Label', 'labirthermal' ) }
 							help={ __(
 								'Label appears on the black button on top & left of the app.',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ label || '' }
 							onChange={ ( value ) =>
@@ -188,7 +188,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 
 						<TextControl
-							label={ __( 'Author', 'thermal-display' ) }
+							label={ __( 'Author', 'labirthermal' ) }
 							value={ author || '' }
 							onChange={ ( value ) =>
 								setAttributes( { author: value } )
@@ -196,7 +196,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						/>
 
 						<TextControl
-							label={ __( 'License', 'thermal-display' ) }
+							label={ __( 'License', 'labirthermal' ) }
 							value={ license || '' }
 							onChange={ ( value ) =>
 								setAttributes( { license: value } )
@@ -207,41 +207,41 @@ export default function Edit( { attributes, setAttributes } ) {
 					<PanelBody
 						title={ __(
 							'Application settings',
-							'thermal-display'
+							'labirthermal'
 						) }
 						initialOpen={ false }
 					>
 						<SelectControl
 							label={ __(
 								'Initial analysis tool',
-								'thermal-display'
+								'labirthermal'
 							) }
 							value={ attributes.tool }
 							options={ [
 								{
-									label: __( 'Inspect', 'thermal-display' ),
+									label: __( 'Inspect', 'labirthermal' ),
 									value: 'inspect',
 								},
 								{
-									label: __( 'Add point', 'thermal-display' ),
+									label: __( 'Add point', 'labirthermal' ),
 									value: 'add-point',
 								},
 								{
 									label: __(
 										'Add rectangle',
-										'thermal-display'
+										'labirthermal'
 									),
 									value: 'add-rect',
 								},
 								{
 									label: __(
 										'Add ellipse',
-										'thermal-display'
+										'labirthermal'
 									),
 									value: 'add-ellipsis',
 								},
 								{
-									label: __( 'Edit', 'thermal-display' ),
+									label: __( 'Edit', 'labirthermal' ),
 									value: 'edit',
 								},
 							] }
@@ -252,7 +252,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Show fullscreen button',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.showfullscreen }
 							onChange={ ( value ) =>
@@ -262,7 +262,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Smooth thermograms',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.smooththermograms }
 							onChange={ ( value ) =>
@@ -272,7 +272,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Smooth analysis graphs',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.smoothgraph }
 							onChange={ ( value ) =>
@@ -282,7 +282,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Highlight the active file range',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.autohighlight }
 							onChange={ ( value ) =>
@@ -292,7 +292,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<CheckboxControl
 							label={ __(
 								'Allow analysis editing',
-								'thermal-display'
+								'labirthermal'
 							) }
 							checked={ attributes.interactiveanalysis }
 							onChange={ ( value ) =>
@@ -304,15 +304,15 @@ export default function Edit( { attributes, setAttributes } ) {
 					<PanelBody
 						title={ __(
 							'Thermal display settings',
-							'thermal-display'
+							'labirthermal'
 						) }
 						initialOpen={ false }
 					>
 						<Field
-							label={ __( 'Thermal range', 'thermal-display' ) }
+							label={ __( 'Thermal range', 'labirthermal' ) }
 							description={ __(
 								'Adjust the default thermal range.',
-								'thermal-display'
+								'labirthermal'
 							) }
 						>
 							<Range
@@ -323,10 +323,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						</Field>
 
 						<Field
-							label={ __( 'Colour palette', 'thermal-display' ) }
+							label={ __( 'Colour palette', 'labirthermal' ) }
 							description={ __(
 								'Select the colour palette for the thermal display.',
-								'thermal-display'
+								'labirthermal'
 							) }
 						>
 							<Palettes
@@ -338,10 +338,10 @@ export default function Edit( { attributes, setAttributes } ) {
 						</Field>
 
 						<Field
-							label={ __( 'Thermal Unit', 'thermal-display' ) }
+							label={ __( 'Thermal Unit', 'labirthermal' ) }
 							description={ __(
 								'Select the unit for the thermal display.',
-								'thermal-display'
+								'labirthermal'
 							) }
 						>
 							<Unit
@@ -356,7 +356,7 @@ export default function Edit( { attributes, setAttributes } ) {
 						<PanelBody
 							title={ __(
 								'Playback settings',
-								'thermal-display'
+								'labirthermal'
 							) }
 							initialOpen={ false }
 						>
@@ -373,7 +373,7 @@ export default function Edit( { attributes, setAttributes } ) {
 					) }
 
 					<PanelBody
-						title={ __( 'Appearance settings', 'thermal-display' ) }
+						title={ __( 'Appearance settings', 'labirthermal' ) }
 						initialOpen={ false }
 					>
 						<AppearencePanel

@@ -10,7 +10,7 @@ TypeScript packages for working with thermal-camera recordings:
 
 Other integrations:
 
-- `thermal-display` - a WordPress plugin using `@labirthermal/webcomponents` (see the [plugin README](./packages/thermal-display/readme.txt))
+- `labirthermal` - a WordPress plugin using `@labirthermal/webcomponents` (see the [plugin README](./packages/labirthermal/readme.txt))
 
 ## Features
 
